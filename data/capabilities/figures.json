@@ -1,0 +1,1413 @@
+{
+  "domain": "figures",
+  "label": "科研绘图与图件",
+  "skill": "research-figures",
+  "version": "4.0.0",
+  "summary": "把数据与机制变成能投稿的图：数据图必须由真实数据渲染，机制图必须同时承载分子机制、受累器官、实验动物与操作、胞内外信号分层四类信息；全流程锁 ≥300 dpi、最终尺寸字号 ≥7 pt、色盲友好与可编辑源文件，交付前用脚本读实测值而不是目视。",
+  "capabilities": [
+    {
+      "id": "figures.render",
+      "label": "出版级单图渲染",
+      "summary": "把清洗后的数据渲染成一张能直接排进稿子的图：先按目标栏宽与最终尺寸锁画布和字号，再定色板与坐标轴，最后同时导出矢量与 ≥300 dpi 位图，并留下可复跑脚本与数据来源。",
+      "triggers": [
+        "画一张图",
+        "按期刊要求出图",
+        "这张图分辨率不够",
+        "图里的字太小",
+        "出个柱状图",
+        "画图",
+        "作图"
+      ],
+      "inputs": [
+        "数据表（CSV/XLSX）与每列含义",
+        "目标期刊与栏宽（单栏 89 mm／双栏 183 mm）",
+        "图型意图（比较／趋势／分布／相关）",
+        "可编辑源文件要求（.py 或 .R）"
+      ],
+      "members": [
+        {
+          "skill": "matplotlib",
+          "verdict": "主用",
+          "best_at": [
+            "对象式 API 逐元素精修",
+            "rcParams 全局锁字号与线宽",
+            "一次导出 PDF/SVG/PNG"
+          ],
+          "limits": [
+            "默认样式不适合投稿",
+            "不做统计检验与 P 值计算"
+          ],
+          "take": [
+            "用 fig/ax 对象搭绘图底座",
+            "抄 rcParams 全套出版设置"
+          ]
+        },
+        {
+          "skill": "seaborn",
+          "verdict": "补强",
+          "best_at": [
+            "统计图与分面一行出图",
+            "自带分组箱线与小提琴",
+            "与 pandas 数据表直连"
+          ],
+          "limits": [
+            "默认主题偏演示风格",
+            "细节难改到期刊级"
+          ],
+          "take": [
+            "快速出探索图再迁底座",
+            "借 strip 点叠加思路"
+          ]
+        },
+        {
+          "skill": "figures-python",
+          "verdict": "补强",
+          "best_at": [
+            "栏宽英寸与配色常量现成",
+            "数据清单六列纪律",
+            "双格式落盘约定清楚"
+          ],
+          "limits": [
+            "仅一页说明文档偏薄",
+            "字体路径写死 macOS"
+          ],
+          "take": [
+            "抄 NATURE_COLORS 与清单表头",
+            "字体改通用回退链"
+          ]
+        },
+        {
+          "skill": "plotly",
+          "verdict": "兜底",
+          "best_at": [
+            "交互缩放与悬浮读数",
+            "可嵌入网页或报告",
+            "探索期改参数不必重画"
+          ],
+          "limits": [
+            "静态导出清晰度受限",
+            "期刊不接受交互图"
+          ],
+          "take": [
+            "只在探索期用终稿弃用",
+            "需要时导出静态再出版化"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "锁画布与字号",
+          "from": "matplotlib#rcParams",
+          "do": "按目标栏宽建 figure，字号按最终尺寸设定",
+          "detail": "先调 apply_style() 把 figure.figsize 锁成单栏 3.5 in 或双栏 7.0 in，font.size=8、axes.labelsize=8.5、刻度 7 pt；图缩到 89 mm 后任何文字都不得低于 7 pt，缩放前留 0.5 pt 余量。"
+        },
+        {
+          "step": "选色板并验灰度",
+          "from": "figures-python#配色常量",
+          "do": "按类别数选色板再导出灰度图自查",
+          "detail": "类别 ≤8 用 Okabe-Ito 八色（#E69F00／#56B4E9／#009E73／#F0E442／#0072B2／#D55E00／#CC79A7／#333333），连续量用 viridis 或 cividis；禁用 jet 与 rainbow，灰度转换后相邻类别仍须可分辨，关键类别另加形状或直接标注。"
+        },
+        {
+          "step": "绘图并标统计",
+          "from": "seaborn#统计图",
+          "do": "分组比较画个体点，误差棒与 n 写清楚",
+          "detail": "分组比较用箱线或小提琴叠加个体散点，误差棒注明 SD／SEM／95%CI 三者之一，样本量 n 写进图注；显著性标记用星号并在图注给出对应 P 值阈值，层级不超过 4 级。"
+        },
+        {
+          "step": "导出双格式",
+          "from": "matplotlib#savefig",
+          "do": "同一次生成同时落位图与矢量",
+          "detail": "savefig 同时给 600 dpi PNG 与矢量 PDF：PNG 供投稿系统预览与 Word 排版，PDF 供印刷与期刊 production；savefig.transparent=False、bbox='tight'，全程禁止导出 JPEG。"
+        },
+        {
+          "step": "读实测值归档",
+          "from": "scientific-visualization#检查清单",
+          "do": "用脚本读 dpi 与最小字号，不达标就重出",
+          "detail": "跑 check_figure.py 读 PNG 的 info['dpi'] 与 PDF 每个 span 的 size 最小值，dpi<300 或最小字号<7 pt 即判不合格并重出；读数连同数据来源写进 figure-audit.md，不接受肉眼判断。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "数据还要做检验或算 P 值",
+          "use": "先在 R 里跑完统计再回灌绘图",
+          "instead_of": "在 matplotlib 里手算 t 检验与 P 值",
+          "why": "统计口径统一在 R，图只负责呈现，避免两套算法给出不同结论"
+        },
+        {
+          "when": "只是要看趋势找人讨论",
+          "use": "plotly 交互图先看",
+          "instead_of": "直接出 600 dpi 终稿",
+          "why": "探索期一改参数就要重画，交互图省掉整轮返工"
+        }
+      ],
+      "gates": [
+        "位图实测 dpi ≥300（PIL 读 info['dpi']，不看绘图代码里的 dpi 参数）",
+        "PDF 内最小字号 ≥7 pt（PyMuPDF 遍历 span 取 size 最小值）",
+        "同图类别色 ≤8，灰度转换后相邻类别仍可区分",
+        "本图同时存在位图与矢量两个文件，且附生成脚本与数据来源"
+      ],
+      "outputs": [
+        "FigN.png（≥300 dpi 位图）",
+        "FigN.pdf（矢量）",
+        "图注（含 n／统计方法／误差棒含义）",
+        "生成脚本与数据来源记录"
+      ],
+      "kb": [
+        "matplotlib",
+        "figures-python",
+        "scientific-visualization"
+      ]
+    },
+    {
+      "id": "figures.statplot",
+      "label": "统计图族",
+      "summary": "生存曲线、森林图、ROC、列线图、热图、火山图这类有固定统计含义的图，先确认图型与统计方法匹配，再核数字自洽，最后一键出图并过重叠与字号门禁。",
+      "triggers": [
+        "画生存曲线",
+        "森林图怎么做",
+        "ROC 曲线",
+        "火山图",
+        "热图要不要聚类"
+      ],
+      "inputs": [
+        "统计结果表（HR／OR 及 95%CI、P 值、事件数）",
+        "样本量、分组定义与随访时间",
+        "图型与目标期刊风格",
+        "复跑要求（是否需要 .repro 包）"
+      ],
+      "members": [
+        {
+          "skill": "academic-figures",
+          "verdict": "主用",
+          "best_at": [
+            "40 种图型覆盖生存森林 ROC",
+            "PRISMA 与流程数字自洽校验",
+            "重叠与字号门禁带退出码"
+          ],
+          "limits": [
+            "不做无数据的纯示意图",
+            "无三维图与交互图"
+          ],
+          "take": [
+            "用其 --verify 重叠门禁",
+            "借 --repro 复跑包机制"
+          ]
+        },
+        {
+          "skill": "science-figures",
+          "verdict": "补强",
+          "best_at": [
+            "17 种图型一行命令出图",
+            "8 种期刊风格一键切换",
+            "中文自动检测 --cjk"
+          ],
+          "limits": [
+            "仅一页说明文档偏薄",
+            "复杂图形基本改不动"
+          ],
+          "take": [
+            "换刊时用风格预设对照",
+            "终稿仍走主用生成器"
+          ]
+        },
+        {
+          "skill": "seaborn",
+          "verdict": "补强",
+          "best_at": [
+            "箱线与小提琴上手快",
+            "分面按变量自动拆图",
+            "热图与相关矩阵现成"
+          ],
+          "limits": [
+            "显著性标注要另写",
+            "配色需换成色盲安全"
+          ],
+          "take": [
+            "先出稿再补门禁读数",
+            "分面逻辑借来拆子图"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "对表核数",
+          "from": "academic-figures#数据契约",
+          "do": "先让图上的数字与统计结果表逐项对上",
+          "detail": "出图前把结果表与正文数字逐行对账：HR 或 OR 的 95%CI、P 值、事件数、各组 n 至少抽 3 处复核；图型要能表达该统计量（ROC 需二分类结局、KM 需时间与结局两列），对不上先改表不出图。"
+        },
+        {
+          "step": "按图型选生成器",
+          "from": "academic-figures#图型",
+          "do": "同一份 JSON 数据喂给对应图型命令",
+          "detail": "生存、森林、ROC、列线图、热图、火山图分别用 gen_figure.py 的 km／forest／roc／nomogram／heatmap／volcano 图型，数据统一写成 JSON 并保留原始 CSV；一张图一个脚本，脚本内不写死本机绝对路径。"
+        },
+        {
+          "step": "套期刊风格",
+          "from": "science-figures#期刊风格",
+          "do": "一次锁宽度、字体与配色",
+          "detail": "用 --style nature｜lancet｜science｜cell｜nejm｜jama 一次锁栏宽与字体；中文刊走 cma 或 cn-core 预设并确认中文字体命中，字体回退链按 Noto Sans CJK→微软雅黑→黑体，出图后查无方框。"
+        },
+        {
+          "step": "过重叠门禁",
+          "from": "academic-figures#verify",
+          "do": "跑像素级重叠与字号门禁，有报错就返工",
+          "detail": "跑 --verify（像素级文字重叠，检出即 exit 2）与 audit_pdf.py --min-size 7 --fail-below；真实重叠计数必须为 0、PDF 内最小字号必须 ≥7 pt 才交付，修复机制未跑通不交付。"
+        },
+        {
+          "step": "同源出图注",
+          "from": "academic-figures#legend",
+          "do": "用同一份数据生成图注，避免图注与图脱节",
+          "detail": "用 gen_legend.py 吃同一份 data.json 生成图注，含各组 n、统计方法与检验名、误差棒含义、显著性标记阈值；图注首句直接陈述该图的主要发现，不写「结果见图」。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "一次要出多张统计图",
+          "use": "批跑生成器并留 .repro 复跑包",
+          "instead_of": "逐张手写 matplotlib",
+          "why": "图型多、门禁齐，复跑包能回答审稿人「这个 P 值怎么算的」"
+        },
+        {
+          "when": "图上要放统计检验结果",
+          "use": "R 算完把结果表交给生成器",
+          "instead_of": "在绘图脚本里现算",
+          "why": "统计一律在 R 里完成，绘图脚本只读结果表"
+        }
+      ],
+      "gates": [
+        "图型与统计方法匹配（ROC 仅二分类、KM 含风险表与删失）",
+        "数字对账抽 3 处与源表一致（效应量、95%CI、P 值、n）",
+        "重叠门禁真实重叠=0，PDF 最小字号 ≥7 pt",
+        "输出含 .audit.json 数字对账与同源生成的图注"
+      ],
+      "outputs": [
+        "统计图 PNG 与 PDF",
+        ".audit.json 数字对账侧车",
+        "图注与源数据 JSON",
+        "复跑包 repro/"
+      ],
+      "kb": [
+        "academic-figures",
+        "science-figures",
+        "seaborn"
+      ]
+    },
+    {
+      "id": "figures.panel",
+      "label": "多面板拼版",
+      "summary": "把多张子图拼成一张主图：先确认整图只回答一个 Result 级问题，再对齐坐标与间距、统一图例与 A／B／C 标注，最后做 PDF 几何碰撞审计，对齐差超过 1.5 pt 就返工。",
+      "triggers": [
+        "多张图拼成一张",
+        "加 ABC 标注",
+        "面板对齐",
+        "子图间距太大",
+        "拼版总图"
+      ],
+      "inputs": [
+        "各面板成图或绘图脚本",
+        "整图要回答的那一个科学问题",
+        "目标栏宽与最终尺寸",
+        "各面板承担的推断角色（不是各放一个指标）"
+      ],
+      "members": [
+        {
+          "skill": "scientific-visualization",
+          "verdict": "主用",
+          "best_at": [
+            "22 种以上期刊格式与栏宽",
+            "多图拼版与显著性标注",
+            "色盲友好配色与字号表"
+          ],
+          "limits": [
+            "预设覆盖不到小众刊",
+            "复杂版式仍需手写"
+          ],
+          "take": [
+            "栏宽与字号硬指标直接抄",
+            "GridSpec 拼版骨架"
+          ]
+        },
+        {
+          "skill": "nature-figure",
+          "verdict": "补强",
+          "best_at": [
+            "figure contract 先定证据链",
+            "1.5 pt 面板对齐容差",
+            "PDF 几何碰撞审计脚本"
+          ],
+          "limits": [
+            "只给方法与门禁清单",
+            "不代写具体绘图代码"
+          ],
+          "take": [
+            "对齐门与碰撞审计必跑",
+            "先写整图结论再拼版"
+          ]
+        },
+        {
+          "skill": "academic-figures",
+          "verdict": "补强",
+          "best_at": [
+            "composite 图型自带分栏",
+            "数字与图注同源生成"
+          ],
+          "limits": [
+            "版式自由度低于手写",
+            "复杂嵌套版式要拆图"
+          ],
+          "take": [
+            "简单拼版用它省时",
+            "复杂版式退回 GridSpec"
+          ]
+        },
+        {
+          "skill": "matplotlib",
+          "verdict": "兜底",
+          "best_at": [
+            "GridSpec 任意网格版面",
+            "共享坐标轴与图例",
+            "逐面板设宽的 width_ratios"
+          ],
+          "limits": [
+            "对齐全靠手算坐标",
+            "没有自动审计脚本"
+          ],
+          "take": [
+            "复杂版式落到 GridSpec",
+            "用 panel_letter 统一锚点"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "定整图问题",
+          "from": "nature-figure#figure contract",
+          "do": "先写清整图回答什么，再决定分几个面板",
+          "detail": "动版式前先写一句该图的核心结论与证据链，每个面板承担一个推断角色（如先证表型、再证通路、最后证回复）；同一面板不要塞两个互不相干的指标，面板数控制在 4～7 个。"
+        },
+        {
+          "step": "搭网格并锁宽",
+          "from": "scientific-visualization#多面板",
+          "do": "用 GridSpec 定行列与宽度比例，按栏宽换算英寸",
+          "detail": "用 GridSpec 定行列与 width_ratios／height_ratios，整图宽按双栏 183 mm（7.0 in）或单栏 89 mm 设定；比较型面板等宽等高，留白用 wspace／hspace 统一，面板字母 A／B／C 用 ax.text 在同一相对坐标放置。"
+        },
+        {
+          "step": "统一图例与字号",
+          "from": "matplotlib#legend",
+          "do": "整图一份图例，字号全图同一套",
+          "detail": "同类元素在整图只放一份共享图例（放不下时用 figure.legend 放顶部），面板字母 8～12 pt 加粗、轴标签 8～9 pt、刻度 7 pt；拼版后缩放会改字号，所以按最终尺寸反推设置。"
+        },
+        {
+          "step": "过对齐门",
+          "from": "nature-figure#panel alignment",
+          "do": "量面板矩形，超过 1.5 pt 容差就重排",
+          "detail": "比较型面板的最终裁剪矩形（共享边、宽、高、字母锚点、gutter）容差 1.5 pt；Python 用 require_matplotlib_panel_alignment()、R 用 patchwork manifest 记录；不等宽必须显式记录 panel-width 豁免理由。"
+        },
+        {
+          "step": "碰撞审计后导出",
+          "from": "nature-figure#render QA",
+          "do": "跑 PDF 几何审计，出现阻断项不发稿",
+          "detail": "跑 audit_figure_collisions.py 与 audit_pdf_text.py：出现 FIX BEFORE DELIVERY 即阻断导出，出现 NOT AUDITABLE 不得声称通过；导出整图 PDF／SVG 与各面板源图，图注逐面板一句话。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "面板之间要共享坐标轴",
+          "use": "用 GridSpec 的 sharex／sharey",
+          "instead_of": "每张子图各画一套坐标轴",
+          "why": "共享轴能保证刻度与范围完全一致，也少一处对齐误差"
+        }
+      ],
+      "gates": [
+        "面板字母为 A／B／C 大写、8～12 pt 加粗、锚点坐标一致",
+        "比较型面板最终裁剪矩形差 ≤1.5 pt（脚本量取或记录豁免）",
+        "整图共享图例只有一处，无重复图例",
+        "PDF 碰撞审计无 FIX BEFORE DELIVERY 项"
+      ],
+      "outputs": [
+        "整图 PDF 与 SVG",
+        "各面板源图与拼版脚本",
+        "图注（逐面板一句话）",
+        "对齐与碰撞审计记录"
+      ],
+      "kb": [
+        "scientific-visualization",
+        "nature-figure"
+      ]
+    },
+    {
+      "id": "figures.mechanism",
+      "label": "机制图（四要素硬门）",
+      "summary": "机制图不是流程图：一张图里必须同时出现分子级联、受累器官、实验动物与操作参数、胞内胞外信号分层四类信息，缺任一类即退回重画；证据分级用实线已报道、虚线本课题推断，图内不标文献编号。",
+      "triggers": [
+        "画机制图",
+        "信号通路图",
+        "机制示意图",
+        "通路图怎么画",
+        "把结果画成机制图"
+      ],
+      "inputs": [
+        "核心分子与级联（受体→接头→激酶→转录因子→效应分子）",
+        "受累器官与对应表型证据",
+        "动物模型与操作参数（品系／性别／SPF／造模／麻醉／坐标／剂量途径）",
+        "证据分级（已报道还是本课题推断）"
+      ],
+      "members": [
+        {
+          "skill": "medical-illustration",
+          "verdict": "主用",
+          "best_at": [
+            "百余原创矢量组件可组合",
+            "激活抑制三语义箭头现成",
+            "一条命令导出 PNG／PDF／TIFF"
+          ],
+          "limits": [
+            "svglib 不支持滤镜与透明",
+            "长弧线易失准需试渲染"
+          ],
+          "take": [
+            "组件库与箭头三语义直接搬",
+            "26 个学科示例改版式"
+          ]
+        },
+        {
+          "skill": "scientific-thinking-biology",
+          "verdict": "补强",
+          "best_at": [
+            "生物学层级与因果辨析",
+            "区分 marker 与 driver",
+            "机制链条的可转化性评估"
+          ],
+          "limits": [
+            "不产出任何图件成品",
+            "偏机制解释框架梳理"
+          ],
+          "take": [
+            "先校机制链条再动笔",
+            "按四层核对因果与位置"
+          ]
+        },
+        {
+          "skill": "figure-designer",
+          "verdict": "补强",
+          "best_at": [
+            "整图证据链与版式草图",
+            "标注与图例规则清单",
+            "问题按严重度分级"
+          ],
+          "limits": [
+            "只给设计建议不落图",
+            "不生成任何矢量图"
+          ],
+          "take": [
+            "画前先出文字版布局",
+            "用它做画后规则审计"
+          ]
+        },
+        {
+          "skill": "ai-figure-studio",
+          "verdict": "弃用",
+          "best_at": [
+            "OCR 活字化与语义分组",
+            "符号一律按 path 绘制",
+            "字体尺寸按包围盒反算"
+          ],
+          "limits": [
+            "依赖本机 Illustrator",
+            "产物 .ai 不可复现"
+          ],
+          "take": [
+            "只借符号用 path 的纪律"
+          ]
+        },
+        {
+          "skill": "scientific-schematics",
+          "verdict": "弃用",
+          "best_at": [
+            "生图与评审迭代闭环",
+            "版本化位图与评审日志",
+            "doc-type 阈值分级"
+          ],
+          "limits": [
+            "分子标签与箭头不可控",
+            "只出位图且需外部密钥"
+          ],
+          "take": [
+            "借评审阈值不借执行"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "列四类元素清单",
+          "from": "medical-illustration#taxonomy",
+          "do": "先把四类信息逐项写成清单再动笔",
+          "detail": "按 references/taxonomy.md 列出参与者、区室、事件链与调控关系，四类信息各写一栏：分子（如 TLR4、MyD88、NF-κB、NLRP3／ASC／Caspase-1、GSDMD、GPX4）、器官（脑肺肝肾心肠或血管内皮）、动物与操作、胞内外分层；每类少于 2 个具体元素说明文献读得不够。"
+        },
+        {
+          "step": "校机制链条",
+          "from": "scientific-thinking-biology#机制",
+          "do": "按分子到个体四层核对因果再画箭头",
+          "detail": "按分子→细胞→组织器官→个体四层核对：区分 marker 与 driver、相关与因果，只有文献或本课题数据支持的环节才画实线；推断环节画虚线并进图例，不许把两段不相干的通路硬接成一条。"
+        },
+        {
+          "step": "出文字版布局",
+          "from": "figure-designer#core procedure",
+          "do": "先写清每块放什么，再进绘图库",
+          "detail": "写文字版布局：中心占六成画细胞与亚细胞区室（膜外配体／糖萼、膜受体、胞质级联、核内转录四层自外向内），四周放受累器官面板、动物操作面板与图例；标出每块要放哪几个分子、箭头方向与证据等级。"
+        },
+        {
+          "step": "搭分层画布",
+          "from": "medical-illustration#workflow",
+          "do": "按横版大幅面分层叠画，先结构后分子",
+          "detail": "Canvas 取横版 2400×1700 px（约 8×5.7 in，300 dpi 后可直接排双栏）；先画基底膜与细胞间连接（ZO-1／Occludin／Claudin-5 等），再自外向内叠胞外配体或糖萼、膜受体、胞质级联、核内转录四层，层间留 40 px 不跨层连线。"
+        },
+        {
+          "step": "标证据分级",
+          "from": "medical-illustration#conventions",
+          "do": "用线型承载证据等级并配图例",
+          "detail": "实线=已报道、虚线=本课题推断、T 型=抑制，图例三行齐全且与线型一一对应；机制图内不标 [n] 参考文献编号（那是正文配图的做法），出处统一写进图注或独立证据表。"
+        },
+        {
+          "step": "导出自检四要素",
+          "from": "medical-illustration#硬约束",
+          "do": "导出后按四类逐条核对并留自检表",
+          "detail": "导出 formats=('svg','png','pdf')、dpi=300；自检三步：缩略图看整体布局，局部裁剪查中文方框与压字（CD8+ 不写 CD8⁺、I2 不写 I²），逐条核箭头语义；再按四要素表打勾，任一类为 0 即回退第一步重列清单。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "要表达的是步骤先后而不是因果机制",
+          "use": "改走 figures.flow 的流程协议",
+          "instead_of": "套机制图四要素硬画",
+          "why": "把流程塞进机制图会变成方框加箭头，四要素必然缺项"
+        },
+        {
+          "when": "想用文生图一次出机制图",
+          "use": "用组件库重画矢量",
+          "instead_of": "让生图模型直接出图",
+          "why": "生图无法保证分子名、箭头方向与四要素齐全，且改不动一个字"
+        }
+      ],
+      "gates": [
+        "分子机制：图内出现 ≥2 个具体分子或通路名，并带可读通断关系",
+        "受累器官：≥2 个器官面板，且与正文表型、取材部位一致",
+        "动物与操作：品系／性别／SPF／造模参数／麻醉／定位坐标／剂量途径至少 4 项可读",
+        "胞内外分层：胞外配体或糖萼→膜受体→胞质级联→核内转录四层可辨且不串层",
+        "证据图例三行（实线／虚线／T 型）齐全，图内无 [n] 文献编号"
+      ],
+      "outputs": [
+        "机制图 SVG／PNG／PDF（横版约 2400×1700 px）",
+        "四要素自检表（每类列出命中元素）",
+        "图注与证据出处表"
+      ],
+      "kb": [
+        "medical-illustration",
+        "scientific-thinking-biology",
+        "figure-designer"
+      ]
+    },
+    {
+      "id": "figures.schematic",
+      "label": "细胞与分子元件示意",
+      "summary": "机制图一次画不成时先做构件层：用矢量组件库拼出细胞、亚细胞器、受体、通路元件与组织切片，导出可再编辑的 SVG，供整图复用与跨图统一风格。",
+      "triggers": [
+        "画个细胞结构图",
+        "亚细胞器示意图",
+        "组织切片示意",
+        "通路元件图",
+        "矢量组件重画"
+      ],
+      "inputs": [
+        "要画的元件清单（细胞类型／细胞器／分子）",
+        "标注语言（中文／英文）与用词表",
+        "目标用途（论文／教学／PPT）与版式"
+      ],
+      "members": [
+        {
+          "skill": "medical-illustration",
+          "verdict": "主用",
+          "best_at": [
+            "组件含寄生虫与病原",
+            "26 个学科标杆示例可改",
+            "SVG 可进 Illustrator 再编辑"
+          ],
+          "limits": [
+            "组件风格统一但非写实",
+            "不支持滤镜与阴影"
+          ],
+          "take": [
+            "找同学科示例换组件",
+            "按元素清单拼画布"
+          ]
+        },
+        {
+          "skill": "drawio-reconstruction",
+          "verdict": "补强",
+          "best_at": [
+            "参考图高保真重建",
+            "可见元素清单逐条核",
+            "交付 .drawio 与 audit 报告"
+          ],
+          "limits": [
+            "保真优先会牺牲可编辑性",
+            "裁切图标依赖原图素材"
+          ],
+          "take": [
+            "复刻他人插图时用它",
+            "借元素清单核对方法"
+          ]
+        },
+        {
+          "skill": "figure-designer",
+          "verdict": "兜底",
+          "best_at": [
+            "先给文字版布局草图",
+            "标注与图例规则清单",
+            "完整性门双标签核查"
+          ],
+          "limits": [
+            "不做矢量绘制与导出",
+            "无导出与门禁能力"
+          ],
+          "take": [
+            "画前用它定版式草图",
+            "画后用它过规则清单"
+          ]
+        },
+        {
+          "skill": "document-illustrator",
+          "verdict": "弃用",
+          "best_at": [
+            "按文档主题生成配图",
+            "16:9 与 3:4 两版式",
+            "可顺带生成封面图"
+          ],
+          "limits": [
+            "装饰性配图非实验图",
+            "生成结果不可控不可复现"
+          ],
+          "take": [
+            "只借配色情绪板思路"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "列元件与区室",
+          "from": "medical-illustration#taxonomy",
+          "do": "按区室归类元件，先算坐标再落笔",
+          "detail": "按亚细胞、核酸、蛋白、细胞、组织器官、实验室六组列元件，每个元件写清类型与标签；先算画布坐标（组件以中心为锚点，面板跨度 x±w/2），再落笔，避免整体偏出画布。"
+        },
+        {
+          "step": "拼画布与连线",
+          "from": "medical-illustration#组件速查",
+          "do": "先大后小、先结构后分子地叠画",
+          "detail": "先画细胞边界与基底膜等大结构，再叠细胞器与分子，最后连线；激活用实线加箭头、抑制用 T 型、易位用虚线，一条关系只画一条线，跨区连线一律直线（curve 参数弧度远超直觉）。"
+        },
+        {
+          "step": "补中文标注",
+          "from": "medical-illustration#字形坑位",
+          "do": "用库函数出字并避开缺字形",
+          "detail": "文本一律走 text_el() 自动注册中文字体；SimHei 缺 ⁺（U+207A）与 ²（U+00B2），CD8⁺ 写成 CD8+、I² 写成 I2；英文加粗退化时用伪粗体 stroke≈0.9 加 paint-order。"
+        },
+        {
+          "step": "导出并留 spec",
+          "from": "medical-illustration#硬约束",
+          "do": "导出三格式并保存组件坐标 spec",
+          "detail": "c.export(stem, formats=('svg','png','pdf'), dpi=300)，SVG 内禁 filter、CSS style 块、textPath 与 mask，需要层次感用实色近似（浅底加深描边）；同时保存 JSON spec 或绘图脚本，改版时改组件不改像素。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "元件要在别处复用",
+          "use": "单独存成组件 SVG 再组合",
+          "instead_of": "每次都整图重画",
+          "why": "复用同一元件才能跨图保持线宽与风格一致"
+        }
+      ],
+      "gates": [
+        "同图组件风格一致（线宽、圆角、字体同源）",
+        "中文标注无方框（⁺／² 已改写为 +／2）",
+        "SVG 内无 filter、style 块、textPath、mask",
+        "同时导出 300 dpi PNG 与矢量 PDF，并附绘图脚本或 spec"
+      ],
+      "outputs": [
+        "各元件与整体示意图 SVG",
+        "300 dpi PNG 预览与矢量 PDF",
+        "组件与坐标 spec（JSON 或脚本）"
+      ],
+      "kb": [
+        "medical-illustration",
+        "figure-designer"
+      ]
+    },
+    {
+      "id": "figures.flow",
+      "label": "流程与方法示意",
+      "summary": "实验流程、PRISMA 筛选、技术路线、算法框架这类有严格先后与计数的图，先用文本定拓扑再出图；PRISMA 各阶段计数必须与检索记录自洽，对不上就不出图。",
+      "triggers": [
+        "画实验流程图",
+        "PRISMA 流程图",
+        "技术路线图",
+        "方法框架图",
+        "流程图怎么画"
+      ],
+      "inputs": [
+        "流程节点与先后关系",
+        "PRISMA 各阶段计数（识别／去重／筛选／纳入）",
+        "目标版式（A4 横纵、单双栏）"
+      ],
+      "members": [
+        {
+          "skill": "markdown-mermaid-writing",
+          "verdict": "主用",
+          "best_at": [
+            "文本即源可 diff 可复现",
+            "Mermaid 自动排布拓扑",
+            "图与正文同仓管理"
+          ],
+          "limits": [
+            "排版美化能力有限",
+            "出版级还要转矢量重绘"
+          ],
+          "take": [
+            "先写 Mermaid 定拓扑",
+            "把源文本一起交付"
+          ]
+        },
+        {
+          "skill": "academic-figures",
+          "verdict": "补强",
+          "best_at": [
+            "PRISMA 带数字自洽校验",
+            "diagram 图型直接出图",
+            "数字对不上就拒出图"
+          ],
+          "limits": [
+            "流程节点自由度低",
+            "异形版式仍要手改"
+          ],
+          "take": [
+            "PRISMA 一定走它",
+            "借其数字校验逻辑"
+          ]
+        },
+        {
+          "skill": "fireworks-tech-graph",
+          "verdict": "补强",
+          "best_at": [
+            "SVG 为唯一真源",
+            "语义连接线与碰撞校验",
+            "一条业务边一条线"
+          ],
+          "limits": [
+            "面向技术架构类图",
+            "不画任何统计图表"
+          ],
+          "take": [
+            "连线语义化与校验"
+          ]
+        },
+        {
+          "skill": "scientific-drawing",
+          "verdict": "兜底",
+          "best_at": [
+            "技术路线图版式与配色",
+            "每框不超过 10 字原则",
+            "基金路线图尺寸建议"
+          ],
+          "limits": [
+            "既无脚本也无门禁",
+            "默认仅 300 dpi 位图"
+          ],
+          "take": [
+            "基金路线图借其版式",
+            "阈值与门禁须另补"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "定拓扑",
+          "from": "markdown-mermaid-writing#workflow",
+          "do": "先用文本写节点与边，再谈美化",
+          "detail": "用 Mermaid 或大纲写清节点、先后与分支条件，一个节点一件事，主干不分叉超过 2 层；节点总数控制在 20 个以内，超过说明该拆成两张图或改用表格。"
+        },
+        {
+          "step": "核 PRISMA 计数",
+          "from": "academic-figures#prisma",
+          "do": "四阶段数字先自洽再出图",
+          "detail": "PRISMA 按识别、去重、题录筛选、全文筛选、纳入五个框核数：识别条数减重复等于待筛，逐级排除数与剩余数之和必须回到总数；任一处对不上先改检索记录，不出图。"
+        },
+        {
+          "step": "出出版级图",
+          "from": "academic-figures#diagram",
+          "do": "用图型命令出图并锁版式",
+          "detail": "流程类用 diagram 或 prisma 图型生成，框内文字每行不超过 10 字，箭头单向并带条件标签（如排除：重复或剔除：不符合纳入标准）；导出 PDF 与 SVG，另存源文本或 JSON。"
+        },
+        {
+          "step": "校连线语义",
+          "from": "fireworks-tech-graph#check",
+          "do": "跑校验，查重复边与错位箭头",
+          "detail": "用其 check 逻辑核对：一条关系只画一条连线、箭头指向与文字描述一致、节点不重叠；视觉核验不可用时必须显式声明跳过，不得默认通过。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "评审只要求看清流程",
+          "use": "Mermaid 文本图即可",
+          "instead_of": "上矢量绘图软件精修",
+          "why": "文本图能进版本库、改一次不用重画"
+        }
+      ],
+      "gates": [
+        "PRISMA 四阶段计数自洽（识别减重复减排除等于纳入）",
+        "框内每行 ≤10 字，箭头单向且带条件标签",
+        "节点数 ≤20，主干分叉不超过 2 层",
+        "导出 PDF／SVG 并附源文本（.md／.mmd／.json）"
+      ],
+      "outputs": [
+        "流程图 PDF 与 PNG",
+        "源文本（Mermaid 或 JSON）",
+        "PRISMA 计数对照表"
+      ],
+      "kb": [
+        "markdown-mermaid-writing",
+        "academic-figures",
+        "fireworks-tech-graph"
+      ]
+    },
+    {
+      "id": "figures.vector",
+      "label": "可编辑矢量与参考图重建",
+      "summary": "交付要能被别人打开改字改框：用 .drawio 或语义化 SVG 出图，节点与文字都是对象不是像素；重建他人插图先建可见元素清单，再逐块复刻并交出 audit。",
+      "triggers": [
+        "要可编辑的图",
+        "导出 drawio",
+        "照这张图重画",
+        "SVG 能改字吗",
+        "矢量源文件"
+      ],
+      "inputs": [
+        "参考图或手绘草图",
+        "必须保留的节点与文字",
+        "目标编辑器（draw.io／Illustrator／Inkscape）"
+      ],
+      "members": [
+        {
+          "skill": "drawio-reconstruction",
+          "verdict": "主用",
+          "best_at": [
+            "先建可见元素清单再复刻",
+            "check_drawio 机械校验",
+            "按介质选文字或裁图"
+          ],
+          "limits": [
+            "保真优先时牺牲可编辑",
+            "裁切素材依赖原图"
+          ],
+          "take": [
+            "重建流程与元素清单",
+            "audit 报告一并交付"
+          ]
+        },
+        {
+          "skill": "fireworks-tech-graph",
+          "verdict": "补强",
+          "best_at": [
+            "JSON 生成 SVG 唯一真源",
+            "内置碰撞与语义校验",
+            "可导出 PNG 与 HTML"
+          ],
+          "limits": [
+            "风格模板偏技术图",
+            "不支持手绘质感效果"
+          ],
+          "take": [
+            "validate 与 check 两道校验"
+          ]
+        },
+        {
+          "skill": "medical-illustration",
+          "verdict": "兜底",
+          "best_at": [
+            "SVG 导出可进 Illustrator",
+            "组件库现成可改字",
+            "原创矢量无版权风险"
+          ],
+          "limits": [
+            "面向生物医学题材",
+            "组件与主题强耦合"
+          ],
+          "take": [
+            "生物图优先用它出矢量"
+          ]
+        },
+        {
+          "skill": "Illustrator",
+          "verdict": "弃用",
+          "best_at": [
+            "ExtendScript 控制桌面 AI",
+            "读写当前文档与图层",
+            "可跑小步脚本改选区"
+          ],
+          "limits": [
+            "需本机装 Illustrator",
+            "换台机器完全跑不了"
+          ],
+          "take": [
+            "仅本机有人值守时可选"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "建元素清单",
+          "from": "drawio-reconstruction#workflow",
+          "do": "先把可见元素逐条编号再动手",
+          "detail": "逐个记下 id、包围盒、内容、介质（原生形状／文字／位图裁切）与样式，状态标 pending／done／needs-fix；清单没列全就开始画，最后必然漏角标与虚线。"
+        },
+        {
+          "step": "按介质落元素",
+          "from": "drawio-reconstruction#介质分工",
+          "do": "结构用原生元素，插画用裁图",
+          "detail": "文字与结构一律用原生元素（可改字可重排），复杂插画与风格特异图标用 PNG 裁切保留原貌，只有简单干净的图标才 SVG 重绘；用通用图标替换风格特异图标属阻断性缺陷。"
+        },
+        {
+          "step": "校验再交付",
+          "from": "drawio-reconstruction#check",
+          "do": "跑校验脚本，逐条对清单",
+          "detail": "跑 check_drawio.py 与 batch_verify.py，核对节点数、边数与清单一致；导出 PNG 预览要求 ≥300 dpi 且与矢量版一致，交付 .drawio 或 .svg 源文件加 audit 报告。"
+        },
+        {
+          "step": "SVG 语义化出品",
+          "from": "fireworks-tech-graph#validate",
+          "do": "手写 SVG 时用它做质量闸",
+          "detail": "从 JSON 生成 SVG 后跑 validate 与 check：校验元素标识唯一、marker 引用有效、无碰撞、连线语义唯一；导出 PNG 时按 300 dpi 以上渲染，交付同时给 SVG 源与 PNG 预览。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "对方要拿回去自己改",
+          "use": "交 .drawio 源文件",
+          "instead_of": "只交 PDF 加 PNG",
+          "why": "PDF 里的文字别人改不动，drawio 里点一下就能改"
+        }
+      ],
+      "gates": [
+        ".drawio 或 SVG 内文字为可选对象而非轮廓路径",
+        "节点数与边数同元素清单逐条对齐",
+        "PNG 预览 ≥300 dpi 且与矢量版版式一致",
+        "无「通用图标顶替风格特异图标」的降级"
+      ],
+      "outputs": [
+        ".drawio 或 .svg 源文件",
+        "PNG 预览图",
+        "元素清单与 audit 报告"
+      ],
+      "kb": [
+        "drawio-reconstruction",
+        "fireworks-tech-graph"
+      ]
+    },
+    {
+      "id": "figures.imaging",
+      "label": "医学影像与病理切片处理",
+      "summary": "影像、病理、显微镜照片进图前必做三件事：解码与去标识化、按需裁剪加比例尺、染色归一化后出图；患者数据全程留在本机，不走任何外部上传接口。",
+      "triggers": [
+        "处理 DICOM",
+        "影像图去标识",
+        "病理切片切图",
+        "加比例尺",
+        "显微镜照片调色"
+      ],
+      "inputs": [
+        "原始 DICOM／全片图像／显微照片",
+        "去标识化要求与伦理批件号",
+        "出图版式（单图或多图对照）与目标倍率"
+      ],
+      "members": [
+        {
+          "skill": "pydicom",
+          "verdict": "主用",
+          "best_at": [
+            "DICOM 读写与像素提取",
+            "匿名化改写患者标签",
+            "转 PNG／TIFF 常用位图"
+          ],
+          "limits": [
+            "不做图像配准与融合",
+            "私有压缩格式要额外解码器"
+          ],
+          "take": [
+            "先匿名再导出像素",
+            "按窗宽窗位导位图"
+          ]
+        },
+        {
+          "skill": "histolab",
+          "verdict": "补强",
+          "best_at": [
+            "全片切片取块与组织检测",
+            "H&E 染色归一化",
+            "固定 seed 可复现取块"
+          ],
+          "limits": [
+            "只吃 WSI 常用格式",
+            "取块坐标仍需人工核"
+          ],
+          "take": [
+            "RandomTiler 固定 seed",
+            "染色归一后再出图"
+          ]
+        },
+        {
+          "skill": "imaging-data-commons",
+          "verdict": "兜底",
+          "best_at": [
+            "公共肿瘤影像数据检索",
+            "按集合下载与元数据查询",
+            "数据引用与出处标注"
+          ],
+          "limits": [
+            "只是数据入口通道",
+            "不含绘图与处理能力"
+          ],
+          "take": [
+            "追溯公开数据来源",
+            "写进图注与数据清单"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "去标识化",
+          "from": "pydicom#anonymize",
+          "do": "先把患者标识清掉，再谈出图",
+          "detail": "用 pydicom 读入后清空 PatientName、PatientID、PatientBirthDate、StudyDate 等直接与准标识字段，保留检查模态与层厚；去标识后另存副本，原始文件只读不动，清空清单写进去标识化记录表。"
+        },
+        {
+          "step": "取块与归一",
+          "from": "histolab#tiler",
+          "do": "按目标倍率取块，染色图先归一",
+          "detail": "全片图用 RandomTiler 或 GridTiler 按目标倍率取块，tile_size 与 level 写进脚本并固定 seed；H&E 图先做染色归一化再拼图，避免同一张图里两块颜色不一致，取块位置人工核一遍。"
+        },
+        {
+          "step": "裁剪与加比例尺",
+          "from": "pydicom#mask",
+          "do": "分割出关注区再裁，标好比例尺",
+          "detail": "关注区用点或框提示做零样本分割，导出掩膜裁剪后人工复核边界；每张显微或影像图必须加比例尺与倍率标注（如 50 μm、×200），多图对照时倍率与窗宽窗位保持一致。"
+        },
+        {
+          "step": "导出与归档",
+          "from": "pydicom#pixel",
+          "do": "出无损位图并写数据来源",
+          "detail": "导出 PNG 或无损 TIFF，位图 ≥300 dpi；图注写明数据来源（本院队列或公共数据集及其编号）、伦理批件号、染色方法与倍率；公共数据用 imaging-data-commons 检索时一并记录集合标识。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "影像需要发给外部合作者",
+          "use": "先本地去标识再传",
+          "instead_of": "把原始 DICOM 直接发出去",
+          "why": "原始头文件带患者标识，传出去就收不回来"
+        }
+      ],
+      "gates": [
+        "DICOM 患者姓名／ID／日期等标签已清空并留记录",
+        "每张影像或切片图有比例尺与倍率标注",
+        "位图 ≥300 dpi、切片用无损 TIFF 或 PNG",
+        "图注含数据来源、伦理批件号与染色方法"
+      ],
+      "outputs": [
+        "去标识化影像 PNG／TIFF",
+        "比例尺与倍率标注说明",
+        "去标识化记录表"
+      ],
+      "kb": [
+        "pydicom",
+        "histolab"
+      ]
+    },
+    {
+      "id": "figures.style",
+      "label": "配色与期刊风格",
+      "summary": "全组图统一视觉：先定一套色盲友好且灰度可辨的色板与字体回退链，再按目标期刊锁栏宽、字号与线宽，最后产出一份可复用的样式文件，让所有图同一副长相。",
+      "triggers": [
+        "配色方案",
+        "色盲友好配色",
+        "期刊风格模板",
+        "统一字体",
+        "图太花"
+      ],
+      "inputs": [
+        "目标期刊与其作者指南",
+        "图的类别数与是否需要连续色标",
+        "中英文标注要求与字体可用情况"
+      ],
+      "members": [
+        {
+          "skill": "figures-python",
+          "verdict": "主用",
+          "best_at": [
+            "三套配色常量直接可用",
+            "450 dpi 与尺寸约定现成",
+            "数据清单表头规范"
+          ],
+          "limits": [
+            "只有一页说明文档",
+            "字体路径写死 macOS"
+          ],
+          "take": [
+            "抄色板再改字体链",
+            "沿用清单六列表头"
+          ]
+        },
+        {
+          "skill": "scientific-visualization",
+          "verdict": "补强",
+          "best_at": [
+            "期刊栏宽与字号对照表",
+            "明确禁用 jet 与 rainbow",
+            "Okabe-Ito 八色给全"
+          ],
+          "limits": [
+            "预设多但缺少门禁",
+            "配色仍要按刊物微调"
+          ],
+          "take": [
+            "栏宽字号表直接查",
+            "十坑清单当检查项"
+          ]
+        },
+        {
+          "skill": "science-figures",
+          "verdict": "补强",
+          "best_at": [
+            "8 种期刊风格一键切换",
+            "中文自动检测 --cjk",
+            "默认 300 dpi 出 PNG／SVG／PDF"
+          ],
+          "limits": [
+            "风格预设粒度较粗",
+            "不能细调线宽与字距"
+          ],
+          "take": [
+            "换刊时快速对照用",
+            "终稿再用样式文件统一"
+          ]
+        },
+        {
+          "skill": "scientific-drawing",
+          "verdict": "兜底",
+          "best_at": [
+            "技术路线图三套配色",
+            "每框不超 10 字原则",
+            "A4 横纵画布建议"
+          ],
+          "limits": [
+            "无脚本也没有校验",
+            "配色偏演示类场景"
+          ],
+          "take": [
+            "只用于非数据图场合"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "定色板",
+          "from": "scientific-visualization#配色",
+          "do": "按类别数选色板并验证色盲与灰度",
+          "detail": "类别 ≤8 用 Okabe-Ito 八色，连续量用 viridis／cividis，发散量用 RdBu_r 且以 0 为中心；禁用 jet 与 rainbow，导出灰度图确认相邻类别仍可区分，关键类别另加形状或直接标注。"
+        },
+        {
+          "step": "定字体链",
+          "from": "figures-python#字体",
+          "do": "写中文回退链并打印实际命中字体",
+          "detail": "sans-serif 回退链写 Noto Sans CJK SC→Microsoft YaHei→SimHei→Arial→Helvetica→DejaVu Sans，导入时打印实际命中的中文字体；确认无方框后再批量出图，避免每张图各自踩坑。"
+        },
+        {
+          "step": "写样式文件",
+          "from": "figures-python#rcParams",
+          "do": "把设置固化成一份可复用文件",
+          "detail": "把 figure.figsize、savefig.dpi=600、font.size=8、axes.labelsize=8.5、刻度 7、线宽 0.8、去上右框、legend.frameon=False、prop_cycle 写进一个样式文件，全项目 import 同一份，不各图重设。"
+        },
+        {
+          "step": "出配色样张",
+          "from": "scientific-visualization#检查清单",
+          "do": "留彩色与灰度两版样张备查",
+          "detail": "交付附彩色与灰度两版配色样张，样张注明色号、类别数、是否通过灰度可辨测试；换刊时只改样式文件不重画图，并在样式说明里写明字体回退链与命中结果。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "期刊没有指定色板",
+          "use": "默认 Okabe-Ito 八色",
+          "instead_of": "用软件默认配色",
+          "why": "默认配色色盲不友好，且两组颜色灰度接近"
+        }
+      ],
+      "gates": [
+        "同图类别色 ≤8 且来自 Okabe-Ito 或期刊色板",
+        "灰度转换后相邻类别仍可区分，并有记录",
+        "英文 Arial／Helvetica、中文宋体或黑体，无缺字",
+        "线宽 0.5～1.0 pt，仅保留左下坐标轴，网格 α≤0.3 或不用"
+      ],
+      "outputs": [
+        "fig_style.py 或 theme_pub.R 样式文件",
+        "彩色与灰度配色样张",
+        "样式说明（字体回退链与命中字体）"
+      ],
+      "kb": [
+        "figures-python",
+        "scientific-visualization",
+        "science-figures"
+      ]
+    },
+    {
+      "id": "figures.audit",
+      "label": "图表终检与交付",
+      "summary": "交图前跑一遍机械核对：文件格式与实测 dpi、PDF 内最小字号、字体与缺字、配色可辨性、图注四要素、图上数字与源数据对账，逐项给读数并按严重度排修复顺序。",
+      "triggers": [
+        "图件终检",
+        "投稿前检查图",
+        "图注要写什么",
+        "图分辨率够吗",
+        "交付前自查"
+      ],
+      "inputs": [
+        "成图文件（PNG／PDF／EPS／TIFF）",
+        "生成脚本与源数据",
+        "图注草稿",
+        "目标期刊图件要求"
+      ],
+      "members": [
+        {
+          "skill": "nature-figure",
+          "verdict": "主用",
+          "best_at": [
+            "validate 与 audit 三件套",
+            "FIX BEFORE DELIVERY 阻断",
+            "panel 对齐 1.5 pt 门"
+          ],
+          "limits": [
+            "面向 Nature 系格式",
+            "不覆盖中文刊细则"
+          ],
+          "take": [
+            "碰撞与对齐门必跑",
+            "有阻断项即不交付"
+          ]
+        },
+        {
+          "skill": "scientific-visualization",
+          "verdict": "补强",
+          "best_at": [
+            "13 项终检清单齐全",
+            "字号与配色下限明确",
+            "十坑清单可当核对项"
+          ],
+          "limits": [
+            "清单靠人工逐条执行",
+            "没有自动脚本支撑"
+          ],
+          "take": [
+            "清单逐项打勾核对",
+            "十坑清单当反例库"
+          ]
+        },
+        {
+          "skill": "academic-figures",
+          "verdict": "补强",
+          "best_at": [
+            "重叠像素门禁 exit 2",
+            "复跑包与 audit 侧车",
+            "字号门禁可配阈值"
+          ],
+          "limits": [
+            "围绕其自身输出设计",
+            "外部工具产的图不适用"
+          ],
+          "take": [
+            "借其重叠门与复跑包",
+            "字号阈值设 7 pt"
+          ]
+        },
+        {
+          "skill": "figure-designer",
+          "verdict": "兜底",
+          "best_at": [
+            "问题按严重度分级",
+            "给出前三项行动建议",
+            "通用规则六项审计"
+          ],
+          "limits": [
+            "只做设计层审计意见",
+            "不核对数据一致性"
+          ],
+          "take": [
+            "用它排修复优先级"
+          ]
+        }
+      ],
+      "protocol": [
+        {
+          "step": "读实测值",
+          "from": "nature-figure#render QA",
+          "do": "逐图跑脚本读 dpi 与最小字号",
+          "detail": "PNG 用 PIL 读 info['dpi']，PDF 用 PyMuPDF 遍历所有 span 取 size 最小值，EPS／TIFF 同样核一遍；dpi<300 或最小字号<7 pt 直接判不合格，不许拿「看起来清楚」替代读数。"
+        },
+        {
+          "step": "核字体与缺字",
+          "from": "scientific-visualization#字体",
+          "do": "查字体名与缺字形方框",
+          "detail": "核对 PDF 内嵌字体名是否为 Arial／Helvetica 与宋体或黑体，中文图放大查验有无方框字；机制图里 CD8⁺、I² 这类上标若显示为方框，改写成 CD8+、I2 后重出。"
+        },
+        {
+          "step": "核图注四要素",
+          "from": "academic-figures#legend",
+          "do": "图注按四项逐条打勾",
+          "detail": "图注必须写清 n（各组样本量）、统计方法与检验名、误差棒含义（SD／SEM／95%CI）、显著性标记阈值；首句陈述该图主要发现，补一句数据来源与去标识化说明（若有影像）。"
+        },
+        {
+          "step": "数字对账",
+          "from": "academic-figures#audit",
+          "do": "抽图上数字回查源数据",
+          "detail": "从图上随机抽 3 处数字（均值、P 值、HR、事件数）与源 CSV 或统计结果表逐一对上；出现图上写 0.03 而表里 0.003 这类错位即整图返工，对账结果写进 .audit.json。"
+        },
+        {
+          "step": "出报告并排优先级",
+          "from": "figure-designer#audit",
+          "do": "把问题分级写成终检报告",
+          "detail": "按 CRITICAL（不能投）／MAJOR（要改）／MINOR（可留）分级，报告含每项读数与阈值、结论与复检命令；成图、脚本、数据来源三件套缺一即不交付，复跑包 repro/ 一并给出。"
+        }
+      ],
+      "decide": [
+        {
+          "when": "只剩一天要投稿",
+          "use": "先修 CRITICAL 项再审",
+          "instead_of": "按报告从头改到尾",
+          "why": "字号与 dpi 不达标会被直接退稿，其余多为观感问题"
+        }
+      ],
+      "gates": [
+        "逐图给出 dpi 与最小字号实测读数（PNG 读 info、PDF 遍历 span）",
+        "图注含 n／统计方法／误差棒含义／显著性阈值四项",
+        "图上数字抽 3 处与源数据一致",
+        "成图加脚本加数据来源三件套齐全，缺一不交付"
+      ],
+      "outputs": [
+        "figure-audit.md 终检报告",
+        "修复清单（CRITICAL／MAJOR／MINOR）",
+        "复跑包 repro/（命令、依赖版本、数据副本）"
+      ],
+      "kb": [
+        "nature-figure",
+        "scientific-visualization",
+        "academic-figures"
+      ]
+    }
+  ]
+}

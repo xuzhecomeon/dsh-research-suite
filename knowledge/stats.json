@@ -1,0 +1,247 @@
+{
+ "generatedAt": "2026-11-24T10:30:00.808Z",
+ "byDomain": {
+  "writing": 64,
+  "polish": 16,
+  "figures": 37,
+  "stats": 34,
+  "ideation": 44,
+  "review": 24,
+  "slides": 34,
+  "literature": 34,
+  "format": 42,
+  "data": 50,
+  "toolbox": 172
+ },
+ "byTier": {
+  "support": 120,
+  "peripheral": 199,
+  "core": 232
+ },
+ "byLanguage": {
+  "en": 424,
+  "mixed": 37,
+  "zh": 90
+ },
+ "removed": [
+  {
+   "dir": "wos_search",
+   "name": "wos-search",
+   "domain": "data",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "tencent-docs",
+   "name": "tencent-docs",
+   "domain": "figures",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "tencent-saas-docs",
+   "name": "tencent-saas-docs",
+   "domain": "figures",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "workbuddy-smartsheet",
+   "name": "workbuddy-smartsheet",
+   "domain": "figures",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "xmed-figure",
+   "name": "xmed-figure",
+   "domain": "figures",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "aers-reference",
+   "name": "aers-reference",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "brief-compose",
+   "name": "brief-compose",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "doc-typeset",
+   "name": "doc-typeset",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "doi_validation",
+   "name": "doi-validation",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "format-extract",
+   "name": "format-extract",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "html-review",
+   "name": "html-review",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "html-to-doc",
+   "name": "html-to-doc",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "pdf_processing",
+   "name": "pdf-processing",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "wecom-wedrive-reference",
+   "name": "wecom-wedrive-reference",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "workbuddy-pdf",
+   "name": "workbuddy-pdf",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "workbuddy-sheet-generation",
+   "name": "workbuddy-sheet-generation",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "workbuddy-sheetagent",
+   "name": "workbuddy-sheetagent",
+   "domain": "format",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "ima-mcp",
+   "name": "ima-mcp",
+   "domain": "literature",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "ima-skill",
+   "name": "ima-skill",
+   "domain": "literature",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "institutional_access",
+   "name": "institutional-access",
+   "domain": "literature",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "life-sciences-literature-search",
+   "name": "life-sciences-literature-search",
+   "domain": "literature",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "oa_download",
+   "name": "oa-download",
+   "domain": "literature",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "library-office-edit",
+   "name": "library-office-edit",
+   "domain": "slides",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "openmaic-convert-pptx__skillhub",
+   "name": "openmaic-convert-pptx__skillhub",
+   "domain": "slides",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "ppt-implement",
+   "name": "ppt-implement",
+   "domain": "slides",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "tencent-private-docs",
+   "name": "tencent-private-docs",
+   "domain": "slides",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "workbuddy-local-office-edit",
+   "name": "workbuddy-local-office-edit",
+   "domain": "slides",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "workbuddy-pptx",
+   "name": "workbuddy-pptx",
+   "domain": "slides",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "airs-segment-anything-model",
+   "name": "airs-segment-anything-model",
+   "domain": "toolbox",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "get-available-resources",
+   "name": "get-available-resources",
+   "domain": "toolbox",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "web-access",
+   "name": "web-access",
+   "domain": "toolbox",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "library",
+   "name": "library",
+   "domain": "writing",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "tdoc-orchestrator",
+   "name": "tdoc-orchestrator",
+   "domain": "writing",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  },
+  {
+   "dir": "workbuddy-office-routing",
+   "name": "workbuddy-office-routing",
+   "domain": "writing",
+   "why": "不在 2026-11 新版科研 Skill 合集中"
+  }
+ ],
+ "removedTotal": 34,
+ "skipped": [],
+ "skills": 551,
+ "excludedTotal": 0,
+ "researchSkills": 551,
+ "domains": 11,
+ "assets": {
+  "files": 2593,
+  "bytes": 23022100,
+  "skillsOmitted": 0
+ },
+ "nameDuplicates": [
+  "scientific-visualization×2",
+  "docx×2"
+ ]
+}

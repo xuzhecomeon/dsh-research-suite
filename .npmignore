@@ -1,0 +1,5 @@
+.tmp-tests/
+.tmp-docx-fixtures/
+.dsh-research/
+node_modules/
+*.tgz

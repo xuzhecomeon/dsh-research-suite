@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22.x, 24.x]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      # 包本身零运行时依赖；npm ci 只用于复现 lockfile（若无 lockfile 则跳过）
+      - name: Install
+        run: |
+          if [ -f package-lock.json ]; then npm ci --ignore-scripts; else npm install --no-audit --no-fund --ignore-scripts; fi
+
+      # 结构 / 账本 / 能力卡 / 打包白名单：每一条都必须真通过，不再用 `|| true` 兜底
+      - name: Package + capability + ledger checks
+        run: |
+          node scripts/verify-package.mjs
+          node scripts/verify-capabilities.mjs all
+          node scripts/verify-ledger.mjs all
+          node scripts/selftest.mjs
+
+      - name: Unit and integration tests
+        run: |
+          node scripts/test-paper.mjs
+          node scripts/test-verify.mjs
+          node scripts/test-docx.mjs
+          node scripts/test-project.mjs
+          node scripts/test-litsearch.mjs
+
+      # 路由评测：门槛是"不许比 v4.0.0 退步"，而不是假装已经达标。
+      # top1/top3 的已知差距写在 README「Honest capability boundary」里，不用 CI 掩盖。
+      - name: Route evaluation gate (no regression)
+        run: node scripts/ci-match-gate.mjs
+
+      - name: License audit (non-blocking, writes summary)
+        run: node scripts/audit-licenses.mjs
+
+      - name: npm pack dry run
+        run: npm pack --dry-run > pack-dry-run.txt 2>&1 && tail -5 pack-dry-run.txt

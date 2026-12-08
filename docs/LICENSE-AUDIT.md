@@ -1,0 +1,419 @@
+# 语料许可审计（自动生成）
+
+生成命令：`node scripts/audit-licenses.mjs`｜生成时间：2026-12-08T12:13:48.093Z
+
+## 结论
+
+- 技能全文：**551** 篇；带许可/来源声明 **268** 篇（48.6%）；**无声明 283** 篇。
+- 技能自带资产：**314** 组（脚本/模板/参考），随技能一并分发，许可随原技能。
+- 插件自有代码（`lib/` `data/` `skills/` `references/` `scripts/` `docs/`）按根目录 MIT 分发。
+
+> 这份清单不构成许可授权：没有声明的条目，其权利仍属原作者，本包不主张任何权利，也无法替你取得授权。
+> 公开发布前请对无声明条目做三选一：补署名与许可、替换为自有文本、或从发布包中剔除。
+
+## 无声明条目（前 200 条，全量见脚本输出 JSON）
+
+- `knowledge\skills\data\arf-explain-diff.md`
+- `knowledge\skills\data\arf-paper-version.md`
+- `knowledge\skills\data\r-pharmacology-singlecell-mr.md`
+- `knowledge\skills\figures\ai-figure-studio.md`
+- `knowledge\skills\figures\aris-auto-review-loop-llm.md`
+- `knowledge\skills\figures\aris-figure-description.md`
+- `knowledge\skills\figures\aris-figure-spec.md`
+- `knowledge\skills\figures\aris-mermaid-diagram.md`
+- `knowledge\skills\figures\aris-paper-figure.md`
+- `knowledge\skills\figures\aris-paper-illustration-image2.md`
+- `knowledge\skills\figures\aris-paper-illustration.md`
+- `knowledge\skills\figures\aris-pixel-art.md`
+- `knowledge\skills\figures\csv-data-summarizer.md`
+- `knowledge\skills\figures\document-illustrator.md`
+- `knowledge\skills\figures\drawio-reconstruction.md`
+- `knowledge\skills\figures\figures-diagram.md`
+- `knowledge\skills\figures\figures-python.md`
+- `knowledge\skills\figures\fireworks-tech-graph.md`
+- `knowledge\skills\figures\infographics.md`
+- `knowledge\skills\figures\nature-figure.md`
+- `knowledge\skills\figures\scholar-conceptual.md`
+- `knowledge\skills\figures\science-figures.md`
+- `knowledge\skills\figures\scientific-drawing.md`
+- `knowledge\skills\figures\scientific-figure-making.md`
+- `knowledge\skills\figures\scientific-illustrator-agent.md`
+- `knowledge\skills\figures\sfkislev-flue-illustrator.md`
+- `knowledge\skills\figures\xiantao-plot-api.md`
+- `knowledge\skills\format\academic-reference-enhancer.md`
+- `knowledge\skills\format\arf-paper-website.md`
+- `knowledge\skills\format\arf-pdf-to-markdown.md`
+- `knowledge\skills\format\arf-review-paper-checks.md`
+- `knowledge\skills\format\arf-review-paper-code.md`
+- `knowledge\skills\format\aris-citation-audit.md`
+- `knowledge\skills\format\aris-citation-crosscheck.md`
+- `knowledge\skills\format\aris-formula-derivation.md`
+- `knowledge\skills\format\aris-overleaf-sync.md`
+- `knowledge\skills\format\aris-paper-compile.md`
+- `knowledge\skills\format\bib-search-citation.md`
+- `knowledge\skills\format\citation-manager.md`
+- `knowledge\skills\format\find-paper-references.md`
+- `knowledge\skills\format\format-references-endnote.md`
+- `knowledge\skills\format\format-references-zotero.md`
+- `knowledge\skills\format\geng-academic-fraud-detector.md`
+- `knowledge\skills\format\huggingface-paper-publisher.md`
+- `knowledge\skills\format\latex-output.md`
+- `knowledge\skills\format\nature-ref-verifier.md`
+- `knowledge\skills\format\paper-reference-formatter.md`
+- `knowledge\skills\format\pdfkit-py.md`
+- `knowledge\skills\format\qinyan-citation.md`
+- `knowledge\skills\format\reference-verification.md`
+- `knowledge\skills\format\scholar-analyze.md`
+- `knowledge\skills\format\scholar-auto-research.md`
+- `knowledge\skills\format\scholar-citation.md`
+- `knowledge\skills\format\scholar-lit-review.md`
+- `knowledge\skills\ideation\arf-review-grant.md`
+- `knowledge\skills\ideation\aris-ablation-planner.md`
+- `knowledge\skills\ideation\aris-claims-drafting.md`
+- `knowledge\skills\ideation\aris-embodiment-description.md`
+- `knowledge\skills\ideation\aris-experiment-plan.md`
+- `knowledge\skills\ideation\aris-grant-proposal.md`
+- `knowledge\skills\ideation\aris-idea-creator.md`
+- `knowledge\skills\ideation\aris-idea-discovery-robot.md`
+- `knowledge\skills\ideation\aris-idea-discovery.md`
+- `knowledge\skills\ideation\aris-invention-structuring.md`
+- `knowledge\skills\ideation\aris-jurisdiction-format.md`
+- `knowledge\skills\ideation\aris-meta-apply.md`
+- `knowledge\skills\ideation\aris-novelty-check.md`
+- `knowledge\skills\ideation\aris-patent-novelty-check.md`
+- `knowledge\skills\ideation\aris-patent-pipeline.md`
+- `knowledge\skills\ideation\aris-patent-review.md`
+- `knowledge\skills\ideation\aris-prior-art-search.md`
+- `knowledge\skills\ideation\aris-research-refine-pipeline.md`
+- `knowledge\skills\ideation\aris-research-refine.md`
+- `knowledge\skills\ideation\aris-specification-writing.md`
+- `knowledge\skills\ideation\basic-research-design-extractor.md`
+- `knowledge\skills\ideation\clinical-research-design-extractor.md`
+- `knowledge\skills\ideation\qinyan-topic-analysis.md`
+- `knowledge\skills\ideation\scholar-brainstorm.md`
+- `knowledge\skills\ideation\scholar-causal.md`
+- `knowledge\skills\ideation\scholar-data.md`
+- `knowledge\skills\ideation\scholar-design.md`
+- `knowledge\skills\ideation\scholar-idea.md`
+- `knowledge\skills\ideation\scholar-simulate.md`
+- `knowledge\skills\literature\aris-alphaxiv.md`
+- `knowledge\skills\literature\aris-arxiv.md`
+- `knowledge\skills\literature\aris-comm-lit-review.md`
+- `knowledge\skills\literature\aris-exa-search.md`
+- `knowledge\skills\literature\aris-firecrawl-search.md`
+- `knowledge\skills\literature\aris-gemini-search.md`
+- `knowledge\skills\literature\aris-keenable-search.md`
+- `knowledge\skills\literature\aris-openalex.md`
+- `knowledge\skills\literature\aris-research-lit.md`
+- `knowledge\skills\literature\aris-semantic-scholar.md`
+- `knowledge\skills\literature\ars-deep-research.md`
+- `knowledge\skills\literature\ars-sr-screener.md`
+- `knowledge\skills\literature\biomed-literature-pipeline.md`
+- `knowledge\skills\literature\huggingface-papers.md`
+- `knowledge\skills\literature\literature-review-writing.md`
+- `knowledge\skills\literature\nature-downloader.md`
+- `knowledge\skills\literature\nature-paper-xray.md`
+- `knowledge\skills\literature\ps-deep-research.md`
+- `knowledge\skills\literature\qinyan-paper-search.md`
+- `knowledge\skills\literature\reference-retrieval-skill.md`
+- `knowledge\skills\literature\research-deep.md`
+- `knowledge\skills\literature\scholar-lit-review-hypothesis.md`
+- `knowledge\skills\literature\scholar-monitor.md`
+- `knowledge\skills\polish\academic-polish-s.md`
+- `knowledge\skills\polish\anti-defensive-writing-en.md`
+- `knowledge\skills\polish\anti-defensive-writing.md`
+- `knowledge\skills\polish\arf-voice-builder.md`
+- `knowledge\skills\polish\humanizer.md`
+- `knowledge\skills\polish\nature-paper-trans.md`
+- `knowledge\skills\polish\nature-polishing.md`
+- `knowledge\skills\polish\no-ai-slop.md`
+- `knowledge\skills\polish\paper-deweight-fd.md`
+- `knowledge\skills\polish\paper-polisherskill.md`
+- `knowledge\skills\polish\qinyan-paper-polish.md`
+- `knowledge\skills\polish\scholar-polish.md`
+- `knowledge\skills\review\academic-pre-review-committee.md`
+- `knowledge\skills\review\arf-review-pap.md`
+- `knowledge\skills\review\arf-review-paper-light.md`
+- `knowledge\skills\review\arf-review-paper.md`
+- `knowledge\skills\review\aris-auto-review-loop-minimax.md`
+- `knowledge\skills\review\aris-auto-review-loop.md`
+- `knowledge\skills\review\aris-experiment-audit.md`
+- `knowledge\skills\review\aris-integrity-forensics.md`
+- `knowledge\skills\review\aris-kill-argument.md`
+- `knowledge\skills\review\aris-paper-claim-audit.md`
+- `knowledge\skills\review\aris-rebuttal.md`
+- `knowledge\skills\review\aris-research-review.md`
+- `knowledge\skills\review\aris-resubmit-pipeline.md`
+- `knowledge\skills\review\ars-academic-paper-reviewer.md`
+- `knowledge\skills\review\ars-academic-pipeline.md`
+- `knowledge\skills\review\nature-paper-card.md`
+- `knowledge\skills\review\nature-response.md`
+- `knowledge\skills\review\nature-reviewer.md`
+- `knowledge\skills\review\paper-audit.md`
+- `knowledge\skills\review\rebuttal-guidance.md`
+- `knowledge\skills\review\scholar-ethics.md`
+- `knowledge\skills\slides\arf-explorable-beamer.md`
+- `knowledge\skills\slides\arf-explorable-deck.md`
+- `knowledge\skills\slides\arf-explorable-pptx.md`
+- `knowledge\skills\slides\aris-paper-poster-html.md`
+- `knowledge\skills\slides\aris-paper-poster.md`
+- `knowledge\skills\slides\aris-paper-slides.md`
+- `knowledge\skills\slides\aris-paper-talk.md`
+- `knowledge\skills\slides\aris-slides-polish.md`
+- `knowledge\skills\slides\codex-ppt.md`
+- `knowledge\skills\slides\dashi-ppt.md`
+- `knowledge\skills\slides\elegant-ppt-builder.md`
+- `knowledge\skills\slides\frontend-slides.md`
+- `knowledge\skills\slides\html-ppt.md`
+- `knowledge\skills\slides\latex-defense-zh.md`
+- `knowledge\skills\slides\latex-posters.md`
+- `knowledge\skills\slides\nature-image2ppt.md`
+- `knowledge\skills\slides\nature-paper2ppt.md`
+- `knowledge\skills\slides\paper-slide-deck.md`
+- `knowledge\skills\slides\ppt-design-skill.md`
+- `knowledge\skills\slides\ppt-image-first.md`
+- `knowledge\skills\slides\sglk998.md`
+- `knowledge\skills\slides\slidep-pptx-notes.md`
+- `knowledge\skills\stats\aris-analyze-results.md`
+- `knowledge\skills\stats\data-analysis-pro.md`
+- `knowledge\skills\stats\estimate-analysis.md`
+- `knowledge\skills\stats\ima-lit-meta-ppt.md`
+- `knowledge\skills\stats\local-r-clinical-stats.md`
+- `knowledge\skills\stats\nature-statistics.md`
+- `knowledge\skills\stats\r-aging-cohort-databases.md`
+- `knowledge\skills\stats\r-clinical-prediction-model.md`
+- `knowledge\skills\stats\r-machine-learning-interpretability.md`
+- `knowledge\skills\stats\r-medical-research-master.md`
+- `knowledge\skills\stats\r-medical-stats.md`
+- `knowledge\skills\stats\r-mendelian-randomization.md`
+- `knowledge\skills\stats\r-nhanes-analysis.md`
+- `knowledge\skills\stats\r-propensity-score-methods.md`
+- `knowledge\skills\stats\r-real-world-evidence.md`
+- `knowledge\skills\stats\r-trajectory-models.md`
+- `knowledge\skills\stats\scholar-code-review.md`
+- `knowledge\skills\stats\scholar-eda.md`
+- `knowledge\skills\stats\scholar-init.md`
+- `knowledge\skills\stats\scholar-ling.md`
+- `knowledge\skills\stats\scholar-safety.md`
+- `knowledge\skills\toolbox\arf-audit-analysis.md`
+- `knowledge\skills\toolbox\aris-dse-loop.md`
+- `knowledge\skills\toolbox\aris-experiment-bridge.md`
+- `knowledge\skills\toolbox\aris-experiment-queue.md`
+- `knowledge\skills\toolbox\aris-feishu-notify.md`
+- `knowledge\skills\toolbox\aris-interview-cheatsheet.md`
+- `knowledge\skills\toolbox\aris-lean-formalize.md`
+- `knowledge\skills\toolbox\aris-meta-optimize.md`
+- `knowledge\skills\toolbox\aris-monitor-experiment.md`
+- `knowledge\skills\toolbox\aris-proof-checker.md`
+- `knowledge\skills\toolbox\aris-qzcli.md`
+- `knowledge\skills\toolbox\aris-research-implement-feature.md`
+- `knowledge\skills\toolbox\aris-research-pipeline.md`
+- `knowledge\skills\toolbox\aris-research-wiki.md`
+- `knowledge\skills\toolbox\aris-run-experiment.md`
+- `knowledge\skills\toolbox\aris-serverless-modal.md`
+- `knowledge\skills\toolbox\aris-system-profile.md`
+- `knowledge\skills\toolbox\aris-training-check.md`
+
+## 有声明条目
+
+- `knowledge\skills\data\adaptyv.md`：license: MIT
+- `knowledge\skills\data\alphafold-database.md`：license: Unknown
+- `knowledge\skills\data\alphagenome.md`：license: MIT
+- `knowledge\skills\data\bindingdb-database.md`：license: CC-BY-3.0
+- `knowledge\skills\data\brenda-database.md`：license: Unknown
+- `knowledge\skills\data\cbioportal-database.md`：license: LGPL-3.0
+- `knowledge\skills\data\chembl-database.md`：license: Unknown
+- `knowledge\skills\data\clinpgx-database.md`：license: Unknown
+- `knowledge\skills\data\clinvar-database.md`：license: Unknown
+- `knowledge\skills\data\cobrapy.md`：license: GPL-2.0 license
+- `knowledge\skills\data\cosmic-database.md`：license: Unknown
+- `knowledge\skills\data\database-lookup.md`：license: MIT
+- `knowledge\skills\data\datacommons-client.md`：license: Unknown
+- `knowledge\skills\data\depmap.md`：license: CC-BY-4.0
+- `knowledge\skills\data\dnanexus-integration.md`：license: MIT
+- `knowledge\skills\data\drugbank-database.md`：license: Unknown
+- `knowledge\skills\data\ena-database.md`：license: Unknown
+- `knowledge\skills\data\ensembl-database.md`：license: Unknown
+- `knowledge\skills\data\folklore-variant-evidence.md`：license: MIT
+- `knowledge\skills\data\gene-database.md`：license: Unknown
+- `knowledge\skills\data\genomic-coordinates.md`：license: MIT
+- `knowledge\skills\data\genomic-intelligence.md`：license: MIT
+- `knowledge\skills\data\geo-database.md`：license: Unknown
+- `knowledge\skills\data\ginkgo-cloud-lab.md`：license: MIT license
+- `knowledge\skills\data\glycoengineering.md`：license: Unknown
+- `knowledge\skills\data\gnomad-database.md`：license: CC0-1.0
+- `knowledge\skills\data\gtex-database.md`：license: CC-BY-4.0
+- `knowledge\skills\data\gwas-database.md`：license: Unknown
+- `knowledge\skills\data\hmdb-database.md`：license: HMDB is offered to the public as a freely available resource. Use and re-distribution of the data, in whole or in part, for commercial purposes require
+- `knowledge\skills\data\interpro-database.md`：license: CC0-1.0
+- `knowledge\skills\data\jaspar-database.md`：license: CC0-1.0
+- `knowledge\skills\data\kegg-database.md`：license: Non-academic use of KEGG requires a commercial license
+- `knowledge\skills\data\latchbio-integration.md`：license: MIT
+- `knowledge\skills\data\metabolomics-workbench-database.md`：license: Unknown
+- `knowledge\skills\data\ncats-arax.md`：license: MIT
+- `knowledge\skills\data\onekgpd.md`：license: MIT
+- `knowledge\skills\data\ontology-term-resolution.md`：license: MIT
+- `knowledge\skills\data\opentargets-database.md`：license: Unknown
+- `knowledge\skills\data\pathogen-variant-surveillance.md`：license: MIT
+- `knowledge\skills\data\pdb-database.md`：license: Unknown
+- `knowledge\skills\data\primekg.md`：license: Unknown
+- `knowledge\skills\data\pubchem-database.md`：license: Unknown
+- `knowledge\skills\data\reactome-database.md`：license: Unknown
+- `knowledge\skills\data\scientific-thinking-biology.md`：license: MIT
+- `knowledge\skills\data\string-database.md`：license: Unknown
+- `knowledge\skills\data\uniprot-database.md`：license: Unknown
+- `knowledge\skills\data\zinc-database.md`：license: Unknown
+- `knowledge\skills\figures\academic-figures.md`：author: docsor1212
+- `knowledge\skills\figures\figure-designer.md`：license: CC-BY-NC-SA-4.0
+- `knowledge\skills\figures\generate-image.md`：license: MIT
+- `knowledge\skills\figures\imaging-data-commons.md`：license: This skill is provided under the MIT License. IDC data itself has individual licensing (mostly CC-BY, some CC-NC) that must be respected when using the
+- `knowledge\skills\figures\markdown-mermaid-writing.md`：license: Apache-2.0
+- `knowledge\skills\figures\matplotlib.md`：license: https://github.com/matplotlib/matplotlib/tree/main/LICENSE
+- `knowledge\skills\figures\nature-reader.md`：author: Community contribution, refactored into static/dynamic layers
+- `knowledge\skills\figures\plotly.md`：license: MIT license
+- `knowledge\skills\figures\scientific-schematics.md`：license: MIT license
+- `knowledge\skills\figures\scientific-visualization-3.md`：license: MIT license
+- `knowledge\skills\figures\scientific-visualization.md`：license: MIT
+- `knowledge\skills\figures\seaborn.md`：license: BSD-3-Clause license
+- `knowledge\skills\figures\wnmc-figure.md`：author: 王睿；license: 免费使用（可自由用于论文、教学与商业用途）
+- `knowledge\skills\format\citation-management.md`：license: MIT License
+- `knowledge\skills\format\docx-2.md`：license: Proprietary. LICENSE.txt has complete terms
+- `knowledge\skills\format\docx.md`：license: Proprietary. LICENSE.txt has complete terms
+- `knowledge\skills\format\liteparse.md`：license: Apache-2.0
+- `knowledge\skills\format\markitdown.md`：license: MIT
+- `knowledge\skills\format\nature-citation.md`：author: Yuan1z skill, refactored into static/dynamic layers
+- `knowledge\skills\format\nature-literature-pipeline.md`：license: MIT；author: Jiahao8595
+- `knowledge\skills\format\nature-paper2word.md`：license: MIT
+- `knowledge\skills\format\openalex-database.md`：license: Unknown
+- `knowledge\skills\format\pdf.md`：license: Proprietary. LICENSE.txt has complete terms
+- `knowledge\skills\format\pubmed-database.md`：license: Unknown
+- `knowledge\skills\format\pyzotero.md`：license: MIT License
+- `knowledge\skills\format\thesis-format-zh.md`：author: zhaohe
+- `knowledge\skills\format\wang-paper-ct.md`：author: QClaw
+- `knowledge\skills\format\xlsx.md`：author: "zxh"
+- `knowledge\skills\ideation\benchling-integration.md`：license: MIT
+- `knowledge\skills\ideation\experimental-design.md`：license: MIT license
+- `knowledge\skills\ideation\hypogenic.md`：license: MIT
+- `knowledge\skills\ideation\hypothesis-generation.md`：license: MIT
+- `knowledge\skills\ideation\idea-evaluator.md`：license: CC-BY-NC-SA-4.0
+- `knowledge\skills\ideation\labarchive-integration.md`：license: MIT
+- `knowledge\skills\ideation\nature-experiment-log.md`：license: MIT；author: Jiahao8595
+- `knowledge\skills\ideation\nature-proposal-writer.md`：license: MIT
+- `knowledge\skills\ideation\opentrons-integration.md`：license: MIT
+- `knowledge\skills\ideation\pylabrobot.md`：license: MIT
+- `knowledge\skills\ideation\research-grants.md`：license: MIT license
+- `knowledge\skills\ideation\scientific-brainstorming.md`：license: MIT
+- `knowledge\skills\ideation\tech-paper-template.md`：license: CC-BY-NC-SA-4.0
+- `knowledge\skills\ideation\uspto-database.md`：license: Unknown
+- `knowledge\skills\ideation\venue-templates.md`：license: MIT license
+- `knowledge\skills\literature\biorxiv-database.md`：license: Unknown
+- `knowledge\skills\literature\deep-research.md`：license: CC-BY-NC-SA-4.0
+- `knowledge\skills\literature\exa-search.md`：license: MIT
+- `knowledge\skills\literature\last30days.md`：author: mvanhorn；license: MIT
+- `knowledge\skills\literature\literature-close-read.md`：license: MIT
+- `knowledge\skills\literature\medical-imaging-review.md`：author: user
+- `knowledge\skills\literature\minimax-xlsx.md`：license: MIT
+- `knowledge\skills\literature\paper-lookup.md`：license: MIT
+- `knowledge\skills\literature\paper-search-pro-m7pa.md`：license: Apache-2.0
+- `knowledge\skills\literature\paperclip.md`：license: MIT
+- `knowledge\skills\literature\paperzilla.md`：license: MIT
+- `knowledge\skills\polish\humanizer-zh.md`：source: 基于 blader/humanizer v3.0.0 和 Humanizer-zh PR 39 的结构修订；参考 hardikpandya/stop-slop
+- `knowledge\skills\polish\paper-polish.md`：license: CC-BY-NC-SA-4.0
+- `knowledge\skills\polish\stop-slop.md`：author: Hardik Pandya (https://hvpandya.com)
+- `knowledge\skills\polish\wb-academic-polish.md`：author:
+- `knowledge\skills\review\peer-review.md`：license: MIT
+- `knowledge\skills\review\pre-submission-reviewer.md`：license: CC-BY-NC-SA-4.0
+- `knowledge\skills\review\scientific-critical-thinking.md`：license: MIT license
+- `knowledge\skills\slides\alice-ppt-generator.md`：author: WindAlice
+- `knowledge\skills\slides\guizang-ppt-skill.md`：author: op7418
+- `knowledge\skills\slides\huashu-design.md`：author: "花叔"
+- `knowledge\skills\slides\pathml.md`：license: MIT
+- `knowledge\skills\slides\ppt-beautify.md`：author: "美图设计室"
+- `knowledge\skills\slides\ppt-design.md`：author: "美图设计室"
+- `knowledge\skills\slides\ppt-master.md`：copyright: "Copyright (c) 2025-2026 Hugo He"；license: "MIT"
+- `knowledge\skills\slides\pptx-generator.md`：license: MIT-0
+- `knowledge\skills\slides\pptx-posters.md`：license: MIT
+- `knowledge\skills\slides\pptx.md`：license: Proprietary. LICENSE.txt has complete terms
+- `knowledge\skills\slides\scientific-slides.md`：license: MIT license
+- `knowledge\skills\slides\slides.md`：author: claudekit
+- `knowledge\skills\stats\clinical-decision-support.md`：license: MIT
+- `knowledge\skills\stats\exploratory-data-analysis.md`：license: MIT
+- `knowledge\skills\stats\fda-database.md`：license: Unknown
+- `knowledge\skills\stats\pkpd-modeling.md`：license: MIT
+- `knowledge\skills\stats\pymc.md`：license: Apache License, Version 2.0
+- `knowledge\skills\stats\relsa-severity-assessment.md`：license: MIT
+- `knowledge\skills\stats\scikit-learn.md`：license: BSD-3-Clause license
+- `knowledge\skills\stats\scikit-survival.md`：license: MIT
+- `knowledge\skills\stats\shap.md`：license: MIT
+- `knowledge\skills\stats\statistical-analysis.md`：license: MIT license
+- `knowledge\skills\stats\statistical-power.md`：license: MIT license
+- `knowledge\skills\stats\statsmodels.md`：license: BSD-3-Clause license
+- `knowledge\skills\stats\umap-learn.md`：license: BSD-3-Clause license
+- `knowledge\skills\toolbox\13c-metabolic-flux.md`：license: MIT
+- `knowledge\skills\toolbox\aeon.md`：license: BSD-3-Clause license
+- `knowledge\skills\toolbox\airs-academic-plotting.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-ara-compiler.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-ara-research-manager.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-ara-rigor-reviewer.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-autoresearch.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-brainstorming-research-ideas.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-creative-thinking-for-research.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-experiment-tracking-swanlab.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-ml-paper-writing.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-ml-training-recipes.md`：author: dailycafi；license: MIT
+- `knowledge\skills\toolbox\airs-mlflow.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-presenting-conference-talks.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-pytorch-lightning.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-systems-paper-writing.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-tensorboard.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\airs-weights-and-biases.md`：author: Orchestra Research；license: MIT
+- `knowledge\skills\toolbox\analytical-method-validation.md`：license: MIT
+- `knowledge\skills\toolbox\anndata.md`：license: BSD-3-Clause license
+- `knowledge\skills\toolbox\arbor.md`：license: MIT license
+- `knowledge\skills\toolbox\arboreto.md`：license: BSD-3-Clause license
+- `knowledge\skills\toolbox\astropy.md`：license: BSD-3-Clause license
+- `knowledge\skills\toolbox\bids.md`：license: https://creativecommons.org/licenses/by/4.0/
+- `knowledge\skills\toolbox\biopython.md`：license: Biopython License Agreement
+- `knowledge\skills\toolbox\bioservices.md`：license: GPLv3 license
+- `knowledge\skills\toolbox\bulk-rnaseq.md`：license: MIT
+- `knowledge\skills\toolbox\cantera.md`：license: MIT
+- `knowledge\skills\toolbox\cellprofiler.md`：license: MIT
+- `knowledge\skills\toolbox\cellxgene-census.md`：license: MIT
+- `knowledge\skills\toolbox\cirq.md`：license: Apache-2.0 license
+- `knowledge\skills\toolbox\consciousness-council.md`：license: MIT license
+- `knowledge\skills\toolbox\dask.md`：license: BSD-3-Clause license
+- `knowledge\skills\toolbox\datalad.md`：license: MIT
+- `knowledge\skills\toolbox\datamol.md`：license: Apache-2.0 license
+- `knowledge\skills\toolbox\deepchem.md`：license: MIT license
+- `knowledge\skills\toolbox\deepspot-m.md`：license: PolyForm-Noncommercial-1.0.0
+- `knowledge\skills\toolbox\deeptools.md`：license: BSD license
+- `knowledge\skills\toolbox\denario.md`：license: GPL-3.0 license
+- `knowledge\skills\toolbox\diffdock.md`：license: MIT license
+- `knowledge\skills\toolbox\esm.md`：license: MIT license
+- `knowledge\skills\toolbox\etetoolkit.md`：license: GPL-3.0-or-later
+- `knowledge\skills\toolbox\flowio.md`：license: BSD-3-Clause license
+- `knowledge\skills\toolbox\flowkit.md`：license: MIT
+- `knowledge\skills\toolbox\fluidsim.md`：license: MIT
+- `knowledge\skills\toolbox\geniml.md`：license: MIT
+- `knowledge\skills\toolbox\geomaster.md`：license: MIT License
+- `knowledge\skills\toolbox\geopandas.md`：license: MIT
+- `knowledge\skills\toolbox\gget.md`：license: BSD-2-Clause license
+- `knowledge\skills\toolbox\gtars.md`：license: MIT
+- `knowledge\skills\toolbox\histolab.md`：license: Apache-2.0 license
+- `knowledge\skills\toolbox\iso-13485-certification.md`：license: MIT license
+- `knowledge\skills\toolbox\lab-hardware-cad.md`：license: MIT
+- `knowledge\skills\toolbox\lamindb.md`：license: Apache-2.0 license
+- `knowledge\skills\toolbox\mageck.md`：license: MIT
+- `knowledge\skills\toolbox\marine-carbonate-chemistry.md`：license: MIT
+- `knowledge\skills\toolbox\matchms.md`：license: Apache-2.0
+- `knowledge\skills\toolbox\matlab.md`：license: MIT
+- `knowledge\skills\toolbox\medchem.md`：license: Apache-2.0 license
+- `knowledge\skills\toolbox\molecular-dynamics.md`：license: MIT
+- `knowledge\skills\toolbox\molfeat.md`：license: Apache-2.0 license
+- `knowledge\skills\toolbox\monarch-database.md`：license: CC0-1.0
+- `knowledge\skills\toolbox\networkx.md`：license: 3-clause BSD license
+- `knowledge\skills\toolbox\neurokit2.md`：license: MIT
+- `knowledge\skills\toolbox\neuropixels-analysis.md`：license: MIT license
+- `knowledge\skills\toolbox\nextflow.md`：license: Apache-2.0
+- `knowledge\skills\toolbox\nmrglue.md`：license: MIT
+

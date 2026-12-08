@@ -1,0 +1,64 @@
+{
+  "run": {
+    "enabled": true,
+    "requireConsent": true,
+    "allowNetwork": false,
+    "workdir": ".dsh-research/run",
+    "timeoutMs": 120000,
+    "maxOutputBytes": 1048576,
+    "note": "v4.0.0：默认开启执行（仍要求 confirm:true 与包白名单）；执行半径 .dsh-research/run/<runId>，临时目录钉在 runDir 内"
+  },
+  "runtimes": {
+    "r": null,
+    "python": null
+  },
+  "allowedPackages": {
+    "r": [
+      "base",
+      "stats",
+      "survival",
+      "lme4",
+      "pROC",
+      "metafor",
+      "ggplot2",
+      "tableone",
+      "rms",
+      "survminer"
+    ],
+    "python": [
+      "pandas",
+      "numpy",
+      "scipy",
+      "statsmodels",
+      "matplotlib",
+      "sklearn",
+      "lifelines",
+      "seaborn"
+    ]
+  },
+  "denyPathPatterns": [
+    "patient",
+    "患者",
+    "病历",
+    "phi",
+    "idcard",
+    "身份证"
+  ],
+  "notes": "run.enabled=false 时 research_run 必须拒绝并给出开启指引",
+  "denyPhiColumns": [
+    "姓名",
+    "name",
+    "patient",
+    "住院号",
+    "门诊号",
+    "病案号",
+    "身份证",
+    "idcard",
+    "手机",
+    "phone",
+    "地址",
+    "address",
+    "出生日期",
+    "birth"
+  ]
+}
