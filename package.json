@@ -83,6 +83,8 @@
     "test:paper": "node scripts/test-paper.mjs",
     "test:docx": "node scripts/test-docx.mjs",
     "test:project": "node scripts/test-project.mjs",
-    "test:litsearch": "node scripts/test-litsearch.mjs"
+    "test:litsearch": "node scripts/test-litsearch.mjs",
+    "audit:licenses": "node scripts/audit-licenses.mjs",
+    "eval:test": "node scripts/eval-match.mjs --set test"
   }
 }

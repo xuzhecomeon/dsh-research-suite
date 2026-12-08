@@ -49,7 +49,7 @@ node scripts/selftest.mjs
 - `verify-capabilities.mjs`：10 个域的能力卡是否合 `docs/CAPABILITY-SPEC.md` §3.1，包括技能名是否真在 `knowledge/catalog.json` 里（防编造）、`detail` 是否够 40 字、能力数是否落在域区间内。
 - `verify-ledger.mjs`：`data/ledger/<domain>.json` 是否把该域 `knowledge/catalog.json` 里的每个源技能都判定了（一条不多一条不少）、`verdict` 是否四类之一、`fused` 的每条是否能在 `data/capabilities/<domain>.json` 的 `members[].skill` 里核到。源清单默认读包内 catalog，所以 CI 上可跑。
 - `verify-package.mjs`：`package.json` 必填字段与 `files` 白名单实际存在性、`main` 文件、`cordis.patch.yml` 结构、入口是否 import 了 `@deepseek-ai/*`、`skills/*.md` 的 frontmatter 与编码、所有 `data/`+`knowledge/` 的 JSON 可解析性、catalog 里每个 `file` 是否真实存在、**资产目录与 catalog 的 `assets.files/bytes` 是否逐条一致**、**账本 JSON 结构**、**catalog 里有没有带引号的技能名**、版本一致（`package.json` / `CHANGELOG.md` / 能力卡）、`references/` 编号连续、`docs/` 无空文件、包体统计。
-- `selftest.mjs`：不启动 DSH 的加载期 smoke test——用假 ctx 调 `apply()`，验入口契约、技能是否内联 `content`、12 个工具的形态与真实执行、策略段铁律、数据面完整性。
+- `selftest.mjs`：不启动 DSH 的加载期 smoke test——用假 ctx 调 `apply()`，验入口契约、技能是否内联 `content`、16 个工具的形态与真实执行、策略段铁律、数据面完整性。
 
 **不要**在校验脚本里调 `npm`——包体清单由 CI 单独跑 `npm pack --dry-run`，避免本地 npm 配置污染结果。
 
@@ -115,7 +115,7 @@ npm pack dsh-research-suite@3.0.1                      # 从 registry 拉真包
 tar -xzf dsh-research-suite-3.0.1.tgz -C <空目录>      # 解包后跑四件套，必须全过
 ```
 
-2026-11-07 实测：registry 上的 tarball `12,671,464 B / 4584 files / unpacked 16.2 MB / MIT`；解包后 `selftest 全部项`、`104 capabilities`、`551 entries`、`verify-package 0 errors` 全部通过。
+2026-11-07 实测：registry 上的 tarball `12,671,464 B / 4584 files / unpacked 16.2 MB / MIT`；解包后 `selftest 全部项`、`107 capabilities`、`551 entries`、`verify-package 0 errors` 全部通过。
 
 无 scope 的包默认就是 public。当前 `package.json` **没有** `publishConfig` 字段；如果希望把发布策略显式写进包（也避免以后误加 scope 后行为变化），可以补一段：
 
@@ -277,7 +277,7 @@ npm deprecate dsh-research-suite@3.0.0 "3.0.0 存在 XXX 问题，请升级到 3
 - [ ] 两份 README 里的能力卡总数已从占位符替换成真实数字（`grep -rn 'CAP_TOTAL' README*.md` 零命中）
 - [ ] 版本四处一致（`package.json` = `4.0.0` / `CHANGELOG.md` 最新 `## 4.0.0` / 能力卡 `version` / git tag `v4.0.0`）
 - [ ] `CHANGELOG.md` 的 `3.0.0` 段已写清本次变更（知识层重建、10 域、账本、资产、Config 移除）
-- [ ] 本地 `install_bundle` 装一遍，重启后 `research_suite_status` 通过，12 个工具都在、11 个技能都在
+- [ ] 本地 `install_bundle` 装一遍，重启后 `research_suite_status` 通过，16 个工具都在、11 个技能都在
 - [ ] 发完 `npm view dsh-research-suite version` 是新版本
 - [ ] 上架社区市场前：GitHub 仓库公开、创建满 1 天、已加 topic `dsh-plugin`、仓库根有 `package.json` + `cordis.patch.yml`（见 §九）
 - [ ] 市场条目：v2 时已提 PR #12199（`data/plugins/xuzhecomeon__dsh-research-suite.yml`），**插件名没变，不重提**；合并后条目描述里的数字如需更新，另开一个改一个文件的 PR（551 技能 / `data/capabilities/*.json` 合计 107 张能力卡 / 11 技能 / 16 工具）

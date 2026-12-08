@@ -152,6 +152,30 @@ async function main() {
   // ---------------- searchPubmed ----------------
   console.log('\n[searchPubmed]');
 
+  await checkAsync('超时/网络错误自动重试一次（第二次成功则整体成功）', async () => {
+    let n = 0;
+    const flaky = async (url) => {
+      n += 1;
+      if (n === 1) throw Object.assign(new Error('boom'), { name: 'TypeError' });
+      return String(url).includes('esearch.fcgi') ? pubmedEsearch() : pubmedEsummary();
+    };
+    const lit = createLitSearch({}, { fetchImpl: flaky, email: 't@example.org' });
+    const res = await lit.searchPubmed({ query: 'heat stroke[tiab]', retmax: 2 });
+    assert(res.ok === true, `重试后应成功：${JSON.stringify(res)}`);
+    assert(n >= 2, `应至少调用 2 次（实际 ${n}）`);
+  });
+
+  await checkAsync('中文 query 返回 notes 提示改用英文/MeSH', async () => {
+    const fetchImpl = routeFetch([
+      { match: 'esearch.fcgi', reply: pubmedEsearch({ count: '0', ids: [] }) },
+    ]);
+    const lit = createLitSearch({}, { fetchImpl, email: 't@example.org' });
+    const res = await lit.searchPubmed({ query: '热射病 大鼠' });
+    assert(res.ok === true, '应成功');
+    assert(Array.isArray(res.notes) && res.notes.length >= 1, `应带 notes：${JSON.stringify(res.notes)}`);
+    assert(res.notes.join('').includes('PubMed'), 'notes 应说明 PubMed 对中文支持弱');
+  });
+
   await checkAsync('搜索正常返回：count/items/字段齐全，且 query 是实际发出的 term', async () => {
     const fetchImpl = routeFetch([
       { match: 'esearch.fcgi', reply: pubmedEsearch() },

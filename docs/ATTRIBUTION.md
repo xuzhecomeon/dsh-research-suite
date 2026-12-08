@@ -31,3 +31,10 @@
 ## 四、第三方运行时依赖
 
 本插件**不依赖任何第三方 npm 运行时依赖**：`dependencies` 为空，唯一的 peer 是 DSH 宿主自身（`@deepseek-ai/dsh`，标记为 optional）。技能里提到的 R、Python、pandoc、LibreOffice、EndNote 等属于**使用者环境**，不是本包的依赖，也不会被本包自动安装。
+
+
+---
+
+## v4 补充：可审计的现状
+
+上面的描述是编目口径；**可审计口径**见 `docs/LICENSE-AUDIT.md`（由 `node scripts/audit-licenses.mjs` 生成）与 `docs/THIRD-PARTY-NOTICES.md`。最近一次审计：551 篇中 268 篇有许可/来源声明，283 篇没有。对外分发前逐篇处理，别把「已编目」当成「已授权」。

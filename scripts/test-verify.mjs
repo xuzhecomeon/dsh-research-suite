@@ -355,6 +355,22 @@ async function main() {
     eq(defaultPreview.violations.length, 0, '安全脚本不应有 violations');
     eq(defaultPreview.policy.enabled, true, 'policy.enabled');
   });
+  // v4：脚本引用的数据文件也要过 PHI 表头扫描
+  const phiDir = path.join(process.cwd(), '.tmp-tests');
+  fs.mkdirSync(phiDir, { recursive: true });
+  const phiCsv = path.join(phiDir, 'records.csv');
+  fs.writeFileSync(phiCsv, '姓名,年龄\n张三,52\n', 'utf8');
+  const phiRel = path.relative(process.cwd(), phiCsv).split(path.sep).join('/');
+  const phiCode = `d <- read.csv("${phiRel}")\nprint(nrow(d))`;
+  const phiPreview = await verify.runScript({ kind: 'r', code: phiCode });
+  check('脚本引用的数据文件表头含 PHI 列时拒绝', () => {
+    assert(phiPreview.violations.some((x) => x.kind === 'phi_in_data'), `应命中 phi_in_data：${JSON.stringify(phiPreview.violations)}`);
+  });
+  const phiAllowed = await verify.runScript({ kind: 'r', code: phiCode, allowPhi: true });
+  check('allowPhi:true 可显式放行数据文件 PHI 检查', () => {
+    assert(!phiAllowed.violations.some((x) => x.kind === 'phi_in_data'), `allowPhi 后不应再有 phi_in_data：${JSON.stringify(phiAllowed.violations)}`);
+  });
+
   check('预览不创建执行目录', () => {
     assert(!fs.existsSync(runRoot), `预览不应创建 ${runRoot}`);
   });
