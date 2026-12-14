@@ -1,34 +1,38 @@
 {
   "domain": "stats",
-  "version": "3.3.0",
+  "version": "4.1.0",
   "entries": [
     {
       "dir": "aris-analyze-results",
       "name": "aris-analyze-results",
       "verdict": "out-of-scope",
       "why": "机器学习实验结果对比表，非科研统计分析",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Analyze ML experiment results, compute statistics, generate comparison tables and insights. Use when user says \"analyze results\", \"compare\", or needs to interpr"
     },
     {
       "dir": "clinical-decision-support",
       "name": "clinical-decision-support",
       "verdict": "index-only",
       "why": "CDS 文档与 GRADE 属文档型产出，仅作索引",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Prepares and validates research-only clinical decision-support evaluation, evidence-profile, cohort, survival, biomarker/model, privacy, and governance artifact"
     },
     {
       "dir": "data-analysis-pro",
       "name": "data-analysis-pro",
       "verdict": "deprecated",
       "why": "商业 KPI 与 HTML 仪表盘，与学术统计不匹配",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "End-to-end data analysis assistant. Covers data processing, insight generation, report writing, and data visualization workflows. Always approaches tasks from a"
     },
     {
       "dir": "estimate-analysis",
       "name": "estimate-analysis",
       "verdict": "index-only",
-      "why": "统计方法实现，与本域卡重叠；按需直读其代码与前提假设",
-      "cards": []
+      "why": "统计方法实现，与本域卡重叠；按需直读其代码与前提假设；本条 estimate-analysis：Estimate treatment effects and contrasts",
+      "cards": [],
+      "source_excerpt": "Estimate treatment effects and contrasts from fitted models: compute marginal means, pairwise and custom contrasts, effect sizes with confidence intervals, then"
     },
     {
       "dir": "exploratory-data-analysis",
@@ -38,14 +42,16 @@
       "cards": [
         "stats.baseline",
         "stats.clean"
-      ]
+      ],
+      "source_excerpt": "Performs bounded, local exploratory analysis of explicitly supported scientific files. Supports redacted CSV/TSV/JSON profiles; optional NumPy, HDF5, FASTA/FAST"
     },
     {
       "dir": "fda-database",
       "name": "fda-database",
       "verdict": "out-of-scope",
       "why": "openFDA 接口查询需联网，属数据获取不属统计",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Query openFDA API for drugs, devices, adverse events, recalls, regulatory submissions (510k, PMA), substance identification (UNII), for FDA regulatory data anal"
     },
     {
       "dir": "ima-lit-meta-ppt",
@@ -54,7 +60,8 @@
       "why": "唯一实现随机效应合并与森林图的技能，Meta 卡主用",
       "cards": [
         "stats.meta"
-      ]
+      ],
+      "source_excerpt": "从 IMA 知识库批量获取文献，提取图表与结构化数据，执行自实现 Meta 分析，产出中文综述、Excel 文献清单与科研汇报 PPT。适用于\"基于我的知识库写综述/做 meta 分析/做汇报 PPT\"类任务。"
     },
     {
       "dir": "local-r-clinical-stats",
@@ -63,7 +70,8 @@
       "why": "本机 R 执行通道与 locale 处理，清洗卡补强",
       "cards": [
         "stats.clean"
-      ]
+      ],
+      "source_excerpt": "直接调用本机已安装的 R 4.5.2 执行临床科研统计与绘图（不是生成代码给人跑，而是自己跑完并把统计结果与统计图交付）。本机 R 有一个隐蔽的 locale 阻断点必须先处理，否则 R 完全无法加载任何包。触发场景：需要用 R 做描述性统计、基线表（tableone/gtsummary）、组间比较、Logistic/"
     },
     {
       "dir": "nature-statistics",
@@ -73,21 +81,24 @@
       "cards": [
         "stats.twogroup",
         "stats.reportaudit"
-      ]
+      ],
+      "source_excerpt": "Audit or improve manuscript statistical reporting, including experimental units, replication, uncertainty, tests, and figure statistics. Use for 统计审查、统计方法小节、图注统"
     },
     {
       "dir": "pkpd-modeling",
       "name": "pkpd-modeling",
       "verdict": "index-only",
-      "why": "统计方法实现，与本域卡重叠；按需直读其代码与前提假设",
-      "cards": []
+      "why": "统计方法实现，与本域卡重叠；按需直读其代码与前提假设；本条 pkpd-modeling：Pharmacokinetic and pharmacodynamic mode",
+      "cards": [],
+      "source_excerpt": "Pharmacokinetic and pharmacodynamic modelling and simulation - non-compartmental analysis, compartmental and population PK, PK/PD and exposure-response, TMDD, P"
     },
     {
       "dir": "pymc",
       "name": "pymc",
       "verdict": "index-only",
       "why": "贝叶斯 Python 执行栈与统计一律 R 冲突，仅索引",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Builds and checks Bayesian models with PyMC, including hierarchical models, NUTS MCMC, variational inference, mutable-data predictions, posterior predictive che"
     },
     {
       "dir": "r-aging-cohort-databases",
@@ -100,7 +111,8 @@
         "stats.survival",
         "stats.survey",
         "stats.missing"
-      ]
+      ],
+      "source_excerpt": "七大老年数据库（HRS 家族 + CHARLS）数据挖掘 R 语言实战技能。覆盖公共老年队列数据的获取与注册、Harmonized 数据（跨库可比变量体系）的使用、CHARLS 原始数据（.dta）与 Codebook 对照、变量构建与编码表核查，以及全套统计分析流程：tableone 基线差异、单因素/多因素 Cox"
     },
     {
       "dir": "r-clinical-prediction-model",
@@ -113,7 +125,8 @@
         "stats.diagnostic",
         "stats.missing",
         "stats.power"
-      ]
+      ],
+      "source_excerpt": "临床预测模型（诊断模型 / 预后模型）R 语言全流程实战技能。覆盖：数据质量核查（含\"0 值实为缺失码\"陷阱）、建模人群与验证人群拆分、单因素/多因素变量筛选（含 Lasso）、Logistic 与 Cox 建模、列线图（诊断概率 / 中位生存时间 / 1-3-5 年生存率 / 动态交互式 / 反推评分公式）、区分度（"
     },
     {
       "dir": "r-machine-learning-interpretability",
@@ -123,7 +136,8 @@
       "cards": [
         "stats.prediction",
         "stats.interpret"
-      ]
+      ],
+      "source_excerpt": "临床机器学习建模与可解释性研究（R 语言）实战技能。覆盖二分类 8 模型（Logistic / 决策树 / 随机森林 / XGBoost / LightGBM / KNN / SVM / 神经网络）与生存数据 6 模型（RSF / CoxBoost / survivalsvm / GBM / Lasso-Cox / C"
     },
     {
       "dir": "r-medical-research-master",
@@ -134,7 +148,8 @@
         "stats.mr",
         "stats.corr",
         "stats.reportaudit"
-      ]
+      ],
+      "source_excerpt": "R 语言医学统计与科研全流程总纲技能（九大领域一体化总入口）。当用户提出任何医学统计、临床科研数据分析、论文图表制作、科研绘图、统计方法选择、代码排错需求时，先加载本技能以定位应调用的子技能：临床预测模型 / 机器学习与可解释性 / 孟德尔随机化 / 七大老年数据库 / 倾向得分方法 / 网络药理学与单细胞 / 真实世"
     },
     {
       "dir": "r-medical-stats",
@@ -159,7 +174,8 @@
         "stats.corr",
         "stats.clean",
         "stats.reportaudit"
-      ]
+      ],
+      "source_excerpt": "R 语言医学统计与科研绘图通用引擎（双模式）。模式A【直接执行】：自动完成环境自检、读取用户数据、按需求执行统计分析并输出投稿级别的统计图与统计表，统计图默认交付可编辑 SVG（文本保持为 <text> 元素，可在 Illustrator/Inkscape 中改字号、改颜色、改标注）。模式B【生成代码】：当运行环境无法"
     },
     {
       "dir": "r-mendelian-randomization",
@@ -168,7 +184,8 @@
       "why": "两样本 MR 九步与多效性四检，MR 卡主用",
       "cards": [
         "stats.mr"
-      ]
+      ],
+      "source_excerpt": "孟德尔随机化（Mendelian Randomization）R 语言全流程实战技能。覆盖两样本 MR 标准流程（暴露/结局数据读取、p<5e-8 筛选、LD clump、等位基因协调 harmonise_data、IVW/MR-Egger/加权中位数/加权众数估计、OR 转换）、四层水平多效性检验（MR-Egger"
     },
     {
       "dir": "r-nhanes-analysis",
@@ -178,7 +195,8 @@
       "cards": [
         "stats.regression",
         "stats.survey"
-      ]
+      ],
+      "source_excerpt": "NHANES（美国国家健康与营养调查）数据挖掘 R 语言实战技能。覆盖复杂抽样权重的正确处理（svydesign + options(survey.lonely.psu=\"adjust\") + nest=TRUE + 权重变量选择 + 多周期合并权重除以周期数）、加权描述与检验（svymean/svyby/svytte"
     },
     {
       "dir": "r-propensity-score-methods",
@@ -187,7 +205,8 @@
       "why": "ATT/ATE/ATO 反事实框架与匹配细节",
       "cards": [
         "stats.psm"
-      ]
+      ],
+      "source_excerpt": "倾向得分方法（Propensity Score Methods）R 语言全流程实战技能。覆盖混杂偏倚的识别与应对体系、反事实框架与潜在结局、倾向得分的计算与四大用法（PSM 匹配 / PS 分层 / IPTW 加权 / PS 作为协变量回归）、Robins 与 Hernán 两种权重公式、ATT/ATE/ATO 估计量"
     },
     {
       "dir": "r-real-world-evidence",
@@ -197,7 +216,8 @@
       "cards": [
         "stats.psm",
         "stats.survey"
-      ]
+      ],
+      "source_excerpt": "真实世界研究（RWE）R 语言实战技能。覆盖倾向得分匹配与加权的进阶方法：cobalt 平衡性诊断（love.plot 以 SMD<0.1 为阈值、bal.plot 重叠性检查）、重叠加权 Overlap Weighting（PSweight，估计 ATO、天然规避极端权重、报告 ESS）、克隆删失加权 Clone-C"
     },
     {
       "dir": "r-trajectory-models",
@@ -207,14 +227,16 @@
       "cards": [
         "stats.multigroup",
         "stats.trajectory"
-      ]
+      ],
+      "source_excerpt": "纵向数据轨迹模型（组基轨迹模型 GBTM / 潜类别增长模型 LCGM / 多变量轨迹 GBMTM）R 语言实战技能。覆盖宽转长的多变量多时间点整形（pivot_longer + .value + names_pattern）、gbmt 包与 lcmm 包两条技术路线、模型选择的四项核心指标（AIC/BIC/CIC/S"
     },
     {
       "dir": "relsa-severity-assessment",
       "name": "relsa-severity-assessment",
       "verdict": "index-only",
-      "why": "统计方法实现，与本域卡重叠；按需直读其代码与前提假设",
-      "cards": []
+      "why": "统计方法实现，与本域卡重叠；按需直读其代码与前提假设；本条 relsa-severity-assessment：Supports multivariate severity assessmen",
+      "cards": [],
+      "source_excerpt": "Supports multivariate severity assessment and exploratory endpoint-time score forecasting for laboratory animal studies using the RELSA (RELative Severity Asses"
     },
     {
       "dir": "scholar-code-review",
@@ -223,7 +245,8 @@
       "why": "脚本只读审计与可复现检查，清洗卡兜底",
       "cards": [
         "stats.clean"
-      ]
+      ],
+      "source_excerpt": "Systematic multi-agent code review of all analysis scripts produced in a project. 6 specialized agents review for: (1) correctness & logic errors, (2) robustnes"
     },
     {
       "dir": "scholar-eda",
@@ -234,21 +257,24 @@
         "stats.baseline",
         "stats.trajectory",
         "stats.missing"
-      ]
+      ],
+      "source_excerpt": "Conduct exploratory data analysis (EDA) before hypothesis testing. Run when the user has a dataset and needs to load data, build the analytic sample, diagnose m"
     },
     {
       "dir": "scholar-init",
       "name": "scholar-init",
       "verdict": "out-of-scope",
       "why": "项目脚手架与安全扫描，建议归工程或 data 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Initialize a new research project directory for open-scholar-skill. Creates the standard layout (data/raw, data/interim, data/processed, materials, output, .cla"
     },
     {
       "dir": "scholar-ling",
       "name": "scholar-ling",
       "verdict": "out-of-scope",
       "why": "社会语言学统计，非医学与临床统计场景",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Design and analyze studies in sociolinguistics, language variation, acoustic phonetics, discourse analysis, language contact, and computational linguistics. Cov"
     },
     {
       "dir": "scholar-safety",
@@ -257,6 +283,10 @@
       "why": "PII 扫描与上传分级，清洗卡补强",
       "cards": [
         "stats.clean"
+      ],
+      "source_excerpt": "Real-time data privacy and leakage protection layer for AI-assisted research. Before any file is read by Claude Code and transmitted to Anthropic's API, proacti",
+      "borrowedBy": [
+        "ideation.ethics"
       ]
     },
     {
@@ -267,7 +297,8 @@
       "cards": [
         "stats.interpret",
         "stats.diagnostic"
-      ]
+      ],
+      "source_excerpt": "Supports machine learning in Python with scikit-learn. Applies when working with supervised learning (classification, regression), unsupervised learning (cluste"
     },
     {
       "dir": "scikit-survival",
@@ -277,7 +308,8 @@
       "cards": [
         "stats.survival",
         "stats.prediction"
-      ]
+      ],
+      "source_excerpt": "Builds, evaluates, and audits right-censored or competing-risk survival workflows with scikit-survival, including leakage-safe preprocessing, model selection, p"
     },
     {
       "dir": "shap",
@@ -286,7 +318,8 @@
       "why": "SHAP 理论与图型体系，解释卡补强",
       "cards": [
         "stats.interpret"
-      ]
+      ],
+      "source_excerpt": "Explain and audit machine-learning predictions with SHAP. Use for selecting SHAP explainers and maskers, computing and validating feature attributions, handling"
     },
     {
       "dir": "statistical-analysis",
@@ -300,14 +333,16 @@
         "stats.meta",
         "stats.power",
         "stats.corr"
-      ]
+      ],
+      "source_excerpt": "Guided statistical analysis for research data - test selection, assumption checking, effect sizes, power analysis, Bayesian alternatives, and APA-formatted repo"
     },
     {
       "dir": "statistical-power",
       "name": "statistical-power",
       "verdict": "index-only",
-      "why": "统计方法实现，与本域卡重叠；按需直读其代码与前提假设",
-      "cards": []
+      "why": "统计方法实现，与本域卡重叠；按需直读其代码与前提假设；本条 statistical-power：Calculates sample sizes and statistical",
+      "cards": [],
+      "source_excerpt": "Calculates sample sizes and statistical power for study planning. Applies when someone asks \"how many subjects/samples/replicates do I need\", wants an a priori"
     },
     {
       "dir": "statsmodels",
@@ -318,14 +353,16 @@
         "stats.multigroup",
         "stats.regression",
         "stats.survey"
-      ]
+      ],
+      "source_excerpt": "Fits and diagnoses Python statistical models including OLS, GLM, discrete and mixed models, ARIMA and SARIMAX. Supports coefficient inference, marginal effects,"
     },
     {
       "dir": "umap-learn",
       "name": "umap-learn",
       "verdict": "out-of-scope",
       "why": "降维可视化工具，应归绘图或机器学习域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Applies UMAP-learn to nonlinear dimensionality reduction, 2D/3D embeddings, clustering preprocessing, supervised or semi-supervised UMAP, DensMAP, AlignedUMAP,"
     }
   ]
 }

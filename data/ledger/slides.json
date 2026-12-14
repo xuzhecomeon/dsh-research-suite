@@ -1,27 +1,30 @@
 {
   "domain": "slides",
-  "version": "3.3.0",
+  "version": "4.1.0",
   "entries": [
     {
       "dir": "alice-ppt-generator",
       "name": "alice-ppt-generator",
       "verdict": "index-only",
       "why": "面向商业汇报的页序与结论页，学术证据链不匹配；仅场景选择表可参考，无阈值可搬",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "根据主题与结构化内容自动生成专业 PPT 报告，支持标题页、目录、章节页、图文排版与结论总结，适用于汇报、方案说明和项目复盘。"
     },
     {
       "dir": "arf-explorable-beamer",
       "name": "explorable-beamer",
       "verdict": "index-only",
       "why": "LaTeX beamer 出 PDF，与可编辑 pptx 交付冲突；一帧一概念理念已被 arf-explorable-pptx 完整覆盖，重复收录",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Build a LaTeX beamer slide deck in the explorable-explanation style (Nicky Case) — one idea per frame, assertion titles, a concrete running example, TikZ/pgfplo"
     },
     {
       "dir": "arf-explorable-deck",
       "name": "explorable-deck",
       "verdict": "index-only",
       "why": "Quarto reveal.js 只产 HTML，同理念的 pptx 版本更贴合本域交付",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Build a Quarto reveal.js slide deck in the explorable-explanation style (Nicky Case) — one idea per slide, assertion titles, a concrete running example, run-tim"
     },
     {
       "dir": "arf-explorable-pptx",
@@ -31,21 +34,24 @@
       "cards": [
         "slides.conference-defense",
         "slides.speaker-notes"
-      ]
+      ],
+      "source_excerpt": "Build a PowerPoint (.pptx) slide deck in the explorable-explanation style (Nicky Case) — one idea per frame, assertion titles, a concrete running example, stage"
     },
     {
       "dir": "aris-paper-poster",
       "name": "aris-paper-poster",
       "verdict": "deprecated",
       "why": "正文自认 DEPRECATED，仅作为肌肉记忆重定向，无正文内容",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "DEPRECATED — superseded by /paper-poster-html. Kept only as a redirect for muscle memory; do not use for new posters."
     },
     {
       "dir": "aris-paper-poster-html",
       "name": "aris-paper-poster-html",
       "verdict": "out-of-scope",
       "why": "会议海报单页 HTML 与印刷 PDF，属海报域；幻灯是时间叙事，判定标准不同",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "DEFAULT poster pipeline — build an academic conference poster (ICML/NeurIPS/ICLR/CVPR/...) as a single HTML/CSS file with measurement-driven hard gates, real pa"
     },
     {
       "dir": "aris-paper-slides",
@@ -56,7 +62,8 @@
         "slides.conference-defense",
         "slides.speaker-notes",
         "slides.consistency"
-      ]
+      ],
+      "source_excerpt": "Generate conference presentation slides (beamer LaTeX → PDF + editable PPTX) from a compiled paper, with speaker notes and full talk script. Use when user says"
     },
     {
       "dir": "aris-paper-talk",
@@ -65,7 +72,8 @@
       "why": "并入能力卡 slides.journal-club：其做法作为融合协议里的取法来源",
       "cards": [
         "slides.journal-club"
-      ]
+      ],
+      "source_excerpt": "End-to-end conference talk pipeline: paper → slide outline → Beamer + PPTX → per-page polish → assurance checks (claim / citation / anonymity) → final export an"
     },
     {
       "dir": "aris-slides-polish",
@@ -74,14 +82,16 @@
       "why": "并入能力卡 slides.auto-build：其做法作为融合协议里的取法来源",
       "cards": [
         "slides.auto-build"
-      ]
+      ],
+      "source_excerpt": "Per-page Codex review + targeted python-pptx / Beamer fixes for academic talk slides. Use AFTER /paper-slides (or any externally generated PPTX/Beamer) when the"
     },
     {
       "dir": "codex-ppt",
       "name": "codex-ppt",
       "verdict": "deprecated",
       "why": "每页整张生成图，文字不可编辑，且需图像生成后端；明确说明不适用于需逐文本框编辑的场景",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Generate visually unified image-based PPT/PPTX decks from articles, reports, papers, notes, or outlines."
     },
     {
       "dir": "dashi-ppt",
@@ -90,7 +100,8 @@
       "why": "HTML 页可导出可编辑 PPTX（export-editable-pptx 或 npm run export:pptx），每页 3 模板方案＋1 bespoke 可选不重样",
       "cards": [
         "slides.web-deck"
-      ]
+      ],
+      "source_excerpt": "制作 PPT、演示文稿、幻灯片、汇报材料时使用。Dashi PPT 基于预置视觉主题组合页面,生成可离线打开、可在浏览器编辑的 HTML 演示,支持导出 PPTX / PDF 文件。"
     },
     {
       "dir": "elegant-ppt-builder",
@@ -100,7 +111,8 @@
       "cards": [
         "slides.deck-system",
         "slides.auto-build"
-      ]
+      ],
+      "source_excerpt": "This skill should be used when the user wants to create a beautiful, visually-rich PowerPoint deck. It generates .pptx files with complex visual elements (gradi"
     },
     {
       "dir": "frontend-slides",
@@ -109,14 +121,16 @@
       "why": "动画与转场丰富适合公开演讲，且能把 pptx 反向转成网页讲解版用于传播",
       "cards": [
         "slides.web-deck"
-      ]
+      ],
+      "source_excerpt": "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PP"
     },
     {
       "dir": "guizang-ppt-skill",
       "name": "guizang-ppt-skill",
       "verdict": "deprecated",
       "why": "只交付单 HTML 文件，无 pptx 导出；杂志风与瑞士风配色不进学术母版，交付物格式不符",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "生成横向翻页网页 PPT（单 HTML 文件），含 WebGL 背景、章节幕封、数据大字报、图片网格等模板。提供两种风格：① \"电子杂志 × 电子墨水\"（衬线 + 流体背景 + 暖色） ② \"瑞士国际主义\"（无衬线 + 网格点阵 + IKB/柠檬黄/柠檬绿/安全橙高亮）。当用户需要制作分享 / 演讲 / 发布会风格的网"
     },
     {
       "dir": "html-ppt",
@@ -126,7 +140,8 @@
       "cards": [
         "slides.speaker-notes",
         "slides.web-deck"
-      ]
+      ],
+      "source_excerpt": "HTML PPT Studio — author professional static HTML presentations in many styles, layouts, and animations, all driven by templates. Use when the user asks for a p"
     },
     {
       "dir": "huashu-design",
@@ -135,7 +150,8 @@
       "why": "并入能力卡 slides.deck-system：其做法作为融合协议里的取法来源",
       "cards": [
         "slides.deck-system"
-      ]
+      ],
+      "source_excerpt": "花叔Design——用HTML做高保真原型、幻灯片、动画、可视化与专家评审。任何新设计100%先出三个方向初稿给用户选（指定风格/品牌也不豁免），选定后才执行。触发词：做原型、PPT、幻灯片、动画、设计风格、评审、做个HTML页面、UI mockup、导出MP4/GIF、做个好看的。生产级Web App/需后端的系统不"
     },
     {
       "dir": "latex-defense-zh",
@@ -144,14 +160,16 @@
       "why": "章前目录高亮当前章、21 个质量门码含溢出与数字溯源，溢出修复顺序为删字→拆页→换版式→缩图",
       "cards": [
         "slides.conference-defense"
-      ]
+      ],
+      "source_excerpt": "Chinese thesis defense deck builder for existing XeLaTeX PhD or master thesis repositories. Extracts chapters, figures, equations, tables and publications read-"
     },
     {
       "dir": "latex-posters",
       "name": "latex-posters",
       "verdict": "out-of-scope",
       "why": "beamerposter/tikzposter 学术海报，属海报域；本域只做按分钟推进的幻灯叙事",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Creates research posters in LaTeX using beamerposter, tikzposter, or baposter. Use for conference posters, academic presentations, multi-column scientific layou"
     },
     {
       "dir": "nature-image2ppt",
@@ -160,7 +178,8 @@
       "why": "纯图源兜底：图片、截图、扫描 PDF 重建为对象级可编辑 pptx，page_jobs.json 记页面状态可续跑",
       "cards": [
         "slides.figure-refit"
-      ]
+      ],
+      "source_excerpt": "Reconstruct slide images, screenshots, scanned PDFs, or image-only PPTX files as object-level editable PowerPoint. Use for 图片转可编辑PPT、截图还原PPT and diagram reconst"
     },
     {
       "dir": "nature-paper2ppt",
@@ -170,7 +189,8 @@
       "cards": [
         "slides.journal-club",
         "slides.consistency"
-      ]
+      ],
+      "source_excerpt": "Create or improve a Chinese academic PPTX from a scientific paper or research reading notes, with source figures and speaker notes. Use for 论文做PPT、文献汇报、组会PPT an"
     },
     {
       "dir": "paper-slide-deck",
@@ -180,28 +200,32 @@
       "cards": [
         "slides.figure-refit",
         "slides.web-deck"
-      ]
+      ],
+      "source_excerpt": "Generate professional slide deck images from academic papers and content. Creates comprehensive outlines with style instructions, auto-detects figures from PDFs"
     },
     {
       "dir": "pathml",
       "name": "pathml",
       "verdict": "out-of-scope",
       "why": "计算病理 WSI 工具包（CODEX/Vectra、核分割、图构建），与幻灯无关，属明显错分",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Supports local computational pathology research with PathML: slide loading and tiling, preprocessing and QC, h5path storage, multiplex quantification, spatial g"
     },
     {
       "dir": "ppt-beautify",
       "name": "ppt-beautify",
       "verdict": "deprecated",
       "why": "美图设计室 designkit CLI，需登录与付费美豆，导出展示型不可逐元素编辑",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "美化现有PPT中的页面，调整字体、配色、版式和视觉层级。适用于PPT美化、PPT排版。美图设计室提供。当用户需要“PPT美化”或描述中的等价能力时使用。当前对话已完成 PPT 时，用户要求导出、下载、获取 PPT 文件或可编辑版本也必须使用本 Skill。"
     },
     {
       "dir": "ppt-design",
       "name": "ppt-design",
       "verdict": "deprecated",
       "why": "同为美图 designkit 外部付费服务，生成依赖账号与额度，不可作为可复现主路径",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "根据文字、数据或参考图生成可编辑PPT，完成信息整理与页面设计。适用于PPT设计、汇报页制作。美图设计室提供。当用户需要“PPT设计”或描述中的等价能力时使用。当前对话已完成 PPT 时，用户要求导出、下载、获取 PPT 文件或可编辑版本也必须使用本 Skill。"
     },
     {
       "dir": "ppt-design-skill",
@@ -211,14 +235,16 @@
       "cards": [
         "slides.deck-system",
         "slides.auto-build"
-      ]
+      ],
+      "source_excerpt": "Design, generate, review, and revise editable PowerPoint presentations through a rigorous brief-to-PNG workflow using the public pptx-designer Python library."
     },
     {
       "dir": "ppt-image-first",
       "name": "ppt-image-first",
       "verdict": "deprecated",
       "why": "逐页生成整张页图，文字不可编辑；四道确认门成本高，与可编辑 pptx 交付冲突",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Build presentation plans for PPT / slides / decks through a conversation-first workflow, then propose multiple visual directions with preview images before writ"
     },
     {
       "dir": "ppt-master",
@@ -227,7 +253,8 @@
       "why": "六路由串行且 design_spec 先于生成，BLOCKING 门不许跨阶段捆绑，失败要修源件不许静默降级",
       "cards": [
         "slides.auto-build"
-      ]
+      ],
+      "source_excerpt": "AI-driven presentation workflow for generating editable PPTX decks and slides, reconstructing page visuals, creating reusable Brand/Style/Layout/Deck workspaces"
     },
     {
       "dir": "pptx",
@@ -239,7 +266,8 @@
         "slides.figure-refit",
         "slides.speaker-notes",
         "slides.consistency"
-      ]
+      ],
+      "source_excerpt": "Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; rea"
     },
     {
       "dir": "pptx-generator",
@@ -248,14 +276,16 @@
       "why": "JSON 顶层五键驱动 11 种页型，仅依赖 python-pptx 即产出可编辑 pptx，逐页报告错误并跳坏页",
       "cards": [
         "slides.auto-build"
-      ]
+      ],
+      "source_excerpt": "专业 PPT 生成器。11 种幻灯片类型、5 套配色、图表/表格/时间线/图片支持。JSON 驱动，生成标准可编辑 PPTX。PPT、幻灯片、演示文稿、PowerPoint。"
     },
     {
       "dir": "pptx-posters",
       "name": "pptx-posters",
       "verdict": "out-of-scope",
       "why": "HTML/CSS 海报导出 PDF 或 PPTX，只在用户明确要 pptx 海报时用，属海报域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Creates and audits editable scientific posters in macro-free PowerPoint (.pptx) from author-approved local content and assets. Used when the requested deliverab"
     },
     {
       "dir": "scientific-slides",
@@ -265,10 +295,11 @@
       "cards": [
         "slides.conference-defense",
         "slides.figure-refit"
-      ]
+      ],
+      "source_excerpt": "Builds slide decks and presentations for research talks. Used for making PowerPoint slides, conference presentations, seminar talks, research presentations, the"
     },
     {
-      "dir": "sglk998__skillhub",
+      "dir": "sglk998",
       "name": "论文汇报PPT制作",
       "verdict": "fused",
       "why": "17～20 页三段式页序、五档字号与四组卡片色值、母版封面与结尾页原样保留，是本域中文组会主路径",
@@ -276,7 +307,8 @@
         "slides.journal-club",
         "slides.deck-system",
         "slides.consistency"
-      ]
+      ],
+      "source_excerpt": "当用户需要为学术论文（中文/英文、量化/质性均可）生成组会文献汇报PPT时使用此技能。触发词包括：文献汇报、组会PPT、学术PPT、论文汇报、生成PPT、毕业论文答辩PPT、开题报告PPT、make a presentation for this paper、create slides for my group mee"
     },
     {
       "dir": "slidep-pptx-notes",
@@ -285,14 +317,16 @@
       "why": "证明备注只写进 cNvPr descr 时 notesSlides part 数为零即假交付，给真备注 XML 四件套与读回验收口径",
       "cards": [
         "slides.speaker-notes"
-      ]
+      ],
+      "source_excerpt": "为 slidep 生成的 PPTX 注入真实 PowerPoint 备注区讲稿（speaker notes）。解决 slidep notes 属性不生成 notesSlides part、zip 级 OOXML 注入后 python-pptx 读不到、descr 双重转义三大问题。触发词：PPT 备注、讲稿、speak"
     },
     {
       "dir": "slides",
       "name": "slides",
       "verdict": "deprecated",
       "why": "claudekit 营销与 pitch 型 HTML 演示，用文案公式与 Chart.js，题材与交付格式都不符学术汇报",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies."
     }
   ]
 }

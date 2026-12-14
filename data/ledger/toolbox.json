@@ -1,1210 +1,1478 @@
 {
   "domain": "toolbox",
-  "version": "3.3.0",
+  "version": "4.1.0",
   "entries": [
     {
       "dir": "13c-metabolic-flux",
       "name": "13c-metabolic-flux",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 13c-metabolic-flux：Estimates intracellular metabolic fluxes",
+      "cards": [],
+      "source_excerpt": "Estimates intracellular metabolic fluxes from steady-state carbon-13 isotope-tracing measurements using validated atom maps, mfapy isotope simulation, constrain"
     },
     {
       "dir": "aeon",
       "name": "aeon",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aeon：This skill should be used for time serie",
+      "cards": [],
+      "source_excerpt": "This skill should be used for time series machine learning tasks including classification, regression, clustering, forecasting, anomaly detection, segmentation,"
     },
     {
       "dir": "airs-academic-plotting",
       "name": "airs-academic-plotting",
       "verdict": "index-only",
       "why": "airs 工具族成员，科研绘图·可视化类，仅索引备用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Generates publication-quality figures for ML papers from research context. Given a paper section or description, extracts system components and relationships to"
     },
     {
       "dir": "airs-ara-compiler",
       "name": "airs-ara-compiler",
       "verdict": "index-only",
       "why": "airs 工具族成员，实验记录·实验平台类，仅索引备用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Compiles any research input — PDF papers, GitHub repositories, experiment logs, code directories, or raw notes — into a complete Agent-Native Research Artifact"
     },
     {
       "dir": "airs-ara-research-manager",
       "name": "airs-ara-research-manager",
       "verdict": "index-only",
       "why": "airs 工具族成员，论文撰写·润色·去AI味类，仅索引备用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Records research provenance as a post-task epilogue, scanning conversation history at the end of a coding or research session to extract decisions, experiments,"
     },
     {
       "dir": "airs-ara-rigor-reviewer",
       "name": "airs-ara-rigor-reviewer",
       "verdict": "index-only",
       "why": "airs 工具族成员，审稿·投稿·回复审稿人类，仅索引备用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Performs ARA Seal Level 2 semantic epistemic review on Agent-Native Research Artifacts, scoring six dimensions (evidence relevance, falsifiability, scope calibr"
     },
     {
       "dir": "airs-autoresearch",
       "name": "airs-autoresearch",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 airs-autoresearch：Orchestrates end-to-end autonomous AI re",
+      "cards": [],
+      "source_excerpt": "Orchestrates end-to-end autonomous AI research projects using a two-loop architecture. The inner loop runs rapid experiment iterations with clear optimization t"
     },
     {
       "dir": "airs-brainstorming-research-ideas",
       "name": "airs-brainstorming-research-ideas",
       "verdict": "index-only",
-      "why": "被 ideation 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "why": "被 ideation 域能力卡引用（见该域账本），本域不重复列卡；本条 airs-brainstorming-research-ideas：Guides researchers through structured id",
+      "cards": [],
+      "source_excerpt": "Guides researchers through structured ideation frameworks to discover high-impact research directions. Use when exploring new problem spaces, pivoting between p",
+      "borrowedBy": [
+        "ideation.topic"
+      ]
     },
     {
       "dir": "airs-creative-thinking-for-research",
       "name": "airs-creative-thinking-for-research",
       "verdict": "index-only",
       "why": "airs 工具族成员，AI研究方法·科学计算（宽口径）类，仅索引备用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Applies cognitive science frameworks for creative thinking to CS and AI research ideation. Use when seeking genuinely novel research directions by leveraging co"
     },
     {
       "dir": "airs-experiment-tracking-swanlab",
       "name": "airs-experiment-tracking-swanlab",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 airs-experiment-tracking-swanlab：Provides guidance for experiment trackin",
+      "cards": [],
+      "source_excerpt": "Provides guidance for experiment tracking with SwanLab. Use when you need open-source run tracking, local or self-hosted dashboards, and lightweight media loggi"
     },
     {
       "dir": "airs-ml-paper-writing",
       "name": "airs-ml-paper-writing",
       "verdict": "index-only",
       "why": "airs 工具族成员，论文撰写·润色·去AI味类，仅索引备用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM. Use when drafting papers from research repos, structuring arguments, verifying ci"
     },
     {
       "dir": "airs-ml-training-recipes",
       "name": "airs-ml-training-recipes",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 airs-ml-training-recipes：Battle-tested PyTorch training recipes f",
+      "cards": [],
+      "source_excerpt": "Battle-tested PyTorch training recipes for all domains — LLMs, vision, diffusion, medical imaging, protein/drug discovery, spatial omics, genomics. Covers train"
     },
     {
       "dir": "airs-mlflow",
       "name": "airs-mlflow",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 airs-mlflow：Track ML experiments, manage model regis",
+      "cards": [],
+      "source_excerpt": "Track ML experiments, manage model registry with versioning, deploy models to production, and reproduce experiments with MLflow - framework-agnostic ML lifecycl"
     },
     {
       "dir": "airs-presenting-conference-talks",
       "name": "airs-presenting-conference-talks",
       "verdict": "index-only",
       "why": "airs 工具族成员，PPT·海报·学术汇报类，仅索引备用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Generates conference presentation slides (Beamer LaTeX PDF and editable PPTX) from a compiled paper with speaker notes and talk script. Use when preparing oral"
     },
     {
       "dir": "airs-pytorch-lightning",
       "name": "airs-pytorch-lightning",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 airs-pytorch-lightning：High-level PyTorch framework with Traine",
+      "cards": [],
+      "source_excerpt": "High-level PyTorch framework with Trainer class, automatic distributed training (DDP/FSDP/DeepSpeed), callbacks system, and minimal boilerplate. Scales from lap"
     },
     {
       "dir": "airs-systems-paper-writing",
       "name": "airs-systems-paper-writing",
       "verdict": "index-only",
       "why": "airs 工具族成员，论文撰写·润色·去AI味类，仅索引备用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Comprehensive guide for writing systems papers targeting OSDI, SOSP, ASPLOS, NSDI, and EuroSys. Provides paragraph-level structural blueprints, writing patterns"
     },
     {
       "dir": "airs-tensorboard",
       "name": "airs-tensorboard",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 airs-tensorboard：Visualize training metrics, debug models",
+      "cards": [],
+      "source_excerpt": "Visualize training metrics, debug models with histograms, compare experiments, visualize model graphs, and profile performance with TensorBoard - Google's ML vi"
     },
     {
       "dir": "airs-weights-and-biases",
       "name": "airs-weights-and-biases",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 airs-weights-and-biases：Track ML experiments with automatic logg",
+      "cards": [],
+      "source_excerpt": "Track ML experiments with automatic logging, visualize training in real-time, optimize hyperparameters with sweeps, and manage model registry with W&B - collabo"
     },
     {
       "dir": "analytical-method-validation",
       "name": "analytical-method-validation",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 analytical-method-validation：Plans, executes, and documents validatio",
+      "cards": [],
+      "source_excerpt": "Plans, executes, and documents validation, verification, and transfer of analytical procedures under the governing framework - ICH Q2(R2) and Q14, USP <1220>/<1"
     },
     {
       "dir": "anndata",
       "name": "anndata",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 anndata：Handles annotated matrices in single-cel",
+      "cards": [],
+      "source_excerpt": "Handles annotated matrices in single-cell analysis, .h5ad and Zarr files, and integration with the scverse ecosystem. This is the data format skill—for analysis"
     },
     {
       "dir": "arbor",
       "name": "arbor",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 arbor：Applies Arbor Hypothesis Tree Refinement",
+      "cards": [],
+      "source_excerpt": "Applies Arbor Hypothesis Tree Refinement to research artifacts with repeatable evaluators, including model training, agent harnesses, data synthesis and benchma"
     },
     {
       "dir": "arboreto",
       "name": "arboreto",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 arboreto：Infers candidate gene regulatory network",
+      "cards": [],
+      "source_excerpt": "Infers candidate gene regulatory networks from bulk or single-cell expression data using AertsLab Arboreto GRNBoost2 and GENIE3. Use for transcription factor-ta"
     },
     {
       "dir": "arf-audit-analysis",
       "name": "arf-audit-analysis",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 arf-audit-analysis：Adversarially audit changed analysis cod",
+      "cards": [],
+      "source_excerpt": "Adversarially audit changed analysis code against a base ref, hunting for correctness errors in sample construction, merges, variable construction, silent failu"
     },
     {
       "dir": "aris-dse-loop",
       "name": "aris-dse-loop",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-dse-loop：Autonomous design space exploration loop",
+      "cards": [],
+      "source_excerpt": "Autonomous design space exploration loop for computer architecture and EDA. Runs a program, analyzes results, tunes parameters, and iterates until objective is"
     },
     {
       "dir": "aris-experiment-bridge",
       "name": "aris-experiment-bridge",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-experiment-bridge：Workflow 1.5: Bridge between idea discov",
+      "cards": [],
+      "source_excerpt": "Workflow 1.5: Bridge between idea discovery and auto review. Reads EXPERIMENT_PLAN.md, implements experiment code, deploys to GPU, collects initial results. Use"
     },
     {
       "dir": "aris-experiment-queue",
       "name": "aris-experiment-queue",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-experiment-queue：SSH job queue for multi-seed/multi-confi",
+      "cards": [],
+      "source_excerpt": "SSH job queue for multi-seed/multi-config ML experiments with OOM-aware retry, stale-screen cleanup, and wave-transition race prevention. Use when user says \"ba"
     },
     {
       "dir": "aris-feishu-notify",
       "name": "aris-feishu-notify",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-feishu-notify：Send notifications to Feishu/Lark",
+      "cards": [],
+      "source_excerpt": "Send notifications to Feishu/Lark. Internal utility used by other skills, or manually via /feishu-notify. Use when user says \"发飞书\", \"notify feishu\", or other sk"
     },
     {
       "dir": "aris-interview-cheatsheet",
       "name": "aris-interview-cheatsheet",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-interview-cheatsheet：Generate a long-form Chinese interview-p",
+      "cards": [],
+      "source_excerpt": "Generate a long-form Chinese interview-prep cheat sheet on a specific ML/LLM topic — formulas with derivations, from-scratch PyTorch code, comparison tables, an"
     },
     {
       "dir": "aris-lean-formalize",
       "name": "aris-lean-formalize",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-lean-formalize：Develop and verify a mathematical proof",
+      "cards": [],
+      "source_excerpt": "Develop and verify a mathematical proof in Lean, continue an incomplete Lean project, or audit whether it proves the original statement. Connect actual inputs t"
     },
     {
       "dir": "aris-meta-optimize",
       "name": "aris-meta-optimize",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-meta-optimize：Analyze ARIS usage logs and propose opti",
+      "cards": [],
+      "source_excerpt": "Analyze ARIS usage logs and propose optimizations to SKILL.md files, reviewer prompts, and workflow defaults. Outer-loop harness optimization inspired by Meta-H"
     },
     {
       "dir": "aris-monitor-experiment",
       "name": "aris-monitor-experiment",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-monitor-experiment：Monitor running experiments, check progr",
+      "cards": [],
+      "source_excerpt": "Monitor running experiments, check progress, collect results. Use when user says \"check results\", \"is it done\", \"monitor\", or wants experiment output."
     },
     {
       "dir": "aris-proof-checker",
       "name": "aris-proof-checker",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 aris-proof-checker：Rigorous mathematical proof verification",
+      "cards": [],
+      "source_excerpt": "Rigorous mathematical proof verification and fixing workflow. Reads a LaTeX proof, identifies gaps via cross-model review (external reviewer backend, ultra reas"
     },
     {
       "dir": "aris-qzcli",
       "name": "aris-qzcli",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-qzcli：Manage GPU compute jobs on the Qizhi (启智",
+      "cards": [],
+      "source_excerpt": "Manage GPU compute jobs on the Qizhi (启智) platform using qzcli — a kubectl-style CLI tool. Use when user says \"qzcli\", \"启智平台\", \"submit job\", \"stop job\", \"查计算组\","
     },
     {
       "dir": "aris-research-implement-feature",
       "name": "aris-research-implement-feature",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-research-implement-feature：Build a working artifact from a plain \"i",
+      "cards": [],
+      "source_excerpt": "Build a working artifact from a plain \"implement X for me\" request: a running end-to-end spine first, then one feature per rung, with every under-determined dec"
     },
     {
       "dir": "aris-research-pipeline",
       "name": "aris-research-pipeline",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 aris-research-pipeline：Full end-to-end research pipeline: from",
+      "cards": [],
+      "source_excerpt": "Full end-to-end research pipeline: from a broad research direction through idea discovery, experiments, and review all the way to a polished paper PDF. Use when"
     },
     {
       "dir": "aris-research-wiki",
       "name": "aris-research-wiki",
       "verdict": "index-only",
       "why": "被 literature 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Persistent research knowledge base that accumulates papers, ideas, experiments, claims, and their relationships across the entire research lifecycle. Inspired b",
+      "borrowedBy": [
+        "literature.library"
+      ]
     },
     {
       "dir": "aris-run-experiment",
       "name": "aris-run-experiment",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-run-experiment：Deploy and run ML experiments on local",
+      "cards": [],
+      "source_excerpt": "Deploy and run ML experiments on local, remote, Vast.ai, or Modal serverless GPU. Use when user says \"run experiment\", \"deploy to server\", \"跑实验\", or needs to la"
     },
     {
       "dir": "aris-serverless-modal",
       "name": "aris-serverless-modal",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-serverless-modal：Run GPU workloads on Modal — training, f",
+      "cards": [],
+      "source_excerpt": "Run GPU workloads on Modal — training, fine-tuning, inference, batch processing. Zero-config serverless: no SSH, no Docker, auto scale-to-zero. Use when user sa"
     },
     {
       "dir": "aris-system-profile",
       "name": "aris-system-profile",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-system-profile：Profile a target (script, process, GPU",
+      "cards": [],
+      "source_excerpt": "Profile a target (script, process, GPU, memory, interconnect) for performance analysis. Use when user says \"profile\", \"benchmark\", \"bottleneck\", or wants perfor"
     },
     {
       "dir": "aris-training-check",
       "name": "aris-training-check",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-training-check：Periodically check WandB metrics during",
+      "cards": [],
+      "source_excerpt": "Periodically check WandB metrics during training to catch problems early (NaN, loss divergence, idle GPUs). Avoids wasting GPU hours on broken runs. Use when tr"
     },
     {
       "dir": "aris-vast-gpu",
       "name": "aris-vast-gpu",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-vast-gpu：Rent, manage, and destroy GPU instances",
+      "cards": [],
+      "source_excerpt": "Rent, manage, and destroy GPU instances on vast.ai. Use when user says \"rent gpu\", \"vast.ai\", \"rent a server\", \"cloud gpu\", or needs on-demand GPU without ownin"
     },
     {
       "dir": "aris-web-debug-search",
       "name": "aris-web-debug-search",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-web-debug-search：Search GitHub, Stack Exchange, Chinese t",
+      "cards": [],
+      "source_excerpt": "Search GitHub, Stack Exchange, Chinese technical communities, official documentation, and general developer web sources for software errors, compatibility probl"
     },
     {
       "dir": "aris-wiki-enrich",
       "name": "aris-wiki-enrich",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 aris-wiki-enrich：Fill in the per-paper TODO sections of r",
+      "cards": [],
+      "source_excerpt": "Fill in the per-paper TODO sections of research-wiki/papers/<slug>.md pages that literature-ingest skills leave as bare scaffolds. Use when user says 'enrich wi"
     },
     {
       "dir": "astropy",
       "name": "astropy",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 astropy：Core Python library for astronomy and as",
+      "cards": [],
+      "source_excerpt": "Core Python library for astronomy and astrophysics workflows that need Astropy APIs, including units/quantities, coordinates, FITS I/O, tables, time systems, WC"
+    },
+    {
+      "dir": "autoskill",
+      "name": "autoskill",
+      "verdict": "out-of-scope",
+      "why": "Screenpipe 历史窗口挖掘重复科研流程并生成技能草稿；依赖本机 Screenpipe HTTP 服务，属基础设施。",
+      "cards": [],
+      "source_excerpt": "Analyzes user-requested Screenpipe history windows to detect repeated research workflows, match existing scientific skills, and stage new skill drafts or composition recipes for review. Requires a rea"
     },
     {
       "dir": "bids",
       "name": "bids",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 bids：Organize, validate and convert neuroimag",
+      "cards": [],
+      "source_excerpt": "Organize, validate and convert neuroimaging datasets to the Brain Imaging Data Structure (BIDS) layout, including sidecar JSON metadata, event files, and BIDS-v"
     },
     {
       "dir": "biopython",
       "name": "biopython",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 biopython：Provides Biopython workflows for sequenc",
+      "cards": [],
+      "source_excerpt": "Provides Biopython workflows for sequence manipulation, file parsing (FASTA/GenBank/PDB), phylogenetics, and programmatic NCBI/PubMed access (Bio.Entrez). Suppo"
     },
     {
       "dir": "bioservices",
       "name": "bioservices",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 bioservices：Provides a Python interface to bioinform",
+      "cards": [],
+      "source_excerpt": "Provides a Python interface to bioinformatics services including UniProt, KEGG, ChEMBL, Reactome, QuickGO, and UniChem. Used for cross-database protein annotati"
     },
     {
       "dir": "bulk-rnaseq",
       "name": "bulk-rnaseq",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 bulk-rnaseq：Prepares bulk RNA-seq FASTQ, Salmon, STA",
+      "cards": [],
+      "source_excerpt": "Prepares bulk RNA-seq FASTQ, Salmon, STAR or featureCounts output for gene-level differential expression. Covers nf-core/rnaseq and standalone quantification, b"
     },
     {
       "dir": "cantera",
       "name": "cantera",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 cantera：Runs Cantera homogeneous chemical reacto",
+      "cards": [],
+      "source_excerpt": "Runs Cantera homogeneous chemical reactors and evaluates ignition delay with mechanism provenance, conservation checks, and numerical refinement. Use for combus"
     },
     {
       "dir": "cellprofiler",
       "name": "cellprofiler",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 cellprofiler：Runs reproducible CellProfiler microscop",
+      "cards": [],
+      "source_excerpt": "Runs reproducible CellProfiler microscopy pipelines for nuclear segmentation, cell counts, and per-object fluorescence measurements. Supports image/channel mani"
     },
     {
       "dir": "cellxgene-census",
       "name": "cellxgene-census",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 cellxgene-census：Queries the CZ CELLxGENE Census programm",
+      "cards": [],
+      "source_excerpt": "Queries the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data. Use when you need population-scale cell meta"
     },
     {
       "dir": "cirq",
       "name": "cirq",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 cirq：Google quantum computing framework",
+      "cards": [],
+      "source_excerpt": "Google quantum computing framework. Use when targeting Google Quantum AI hardware, designing noise-aware circuits, or running quantum characterization experimen"
     },
     {
       "dir": "clinical-decision-copilot",
       "name": "clinical-decision-copilot",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（临床辅助·病例·诊疗），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（临床辅助·病例·诊疗），仅在 research_catalog 按需借用；本条 clinical-decision-copilot：临床诊疗思路助手。当用户给出症状、体征、化验或影像结果，需要「下一步查什么 /",
+      "cards": [],
+      "source_excerpt": "临床诊疗思路助手。当用户给出症状、体征、化验或影像结果，需要「下一步查什么 / 怎么判读 / 用什么药 / 处方怎么写（含剂量、频次、静脉输液速度、微量泵如何配置与泵速）/ 要不要手术 / 要不要做侵入性检查 / 怎么监测 / 何时升级降级」时使用。**核心内容层是 skill 自带的「诊疗知识模块」（knowledg"
     },
     {
       "dir": "consciousness-council",
       "name": "consciousness-council",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（其他科研支持），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（其他科研支持），仅在 research_catalog 按需借用；本条 consciousness-council：Structures a multi-perspective council e",
+      "cards": [],
+      "source_excerpt": "Structures a multi-perspective council exercise for decisions, research trade-offs, and creative challenges. Simulates thinking archetypes, separates evidence f"
     },
     {
       "dir": "dask",
       "name": "dask",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 dask：Scales pandas, NumPy, and custom Python",
+      "cards": [],
+      "source_excerpt": "Scales pandas, NumPy, and custom Python research workflows beyond memory or across clusters with Dask. Covers DataFrames, Arrays, Bags, Futures, chunking, sched"
     },
     {
       "dir": "datalad",
       "name": "datalad",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 datalad：Retrieves, versions, and publishes scien",
+      "cards": [],
+      "source_excerpt": "Retrieves, versions, and publishes scientific datasets with DataLad and git-annex, and captures computational provenance with datalad run, rerun, and containers"
     },
     {
       "dir": "datamol",
       "name": "datamol",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 datamol：Pythonic wrapper around RDKit with simpl",
+      "cards": [],
+      "source_excerpt": "Pythonic wrapper around RDKit with simplified interface and sensible defaults. Preferred for standard drug discovery including SMILES parsing, standardization,"
     },
     {
       "dir": "deepchem",
       "name": "deepchem",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 deepchem：Builds molecular property prediction and",
+      "cards": [],
+      "source_excerpt": "Builds molecular property prediction and MoleculeNet workflows with DeepChem, including SMILES featurization, scaffold or grouped holdouts, masked labels, graph"
     },
     {
       "dir": "deepspot-m",
       "name": "deepspot-m",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 deepspot-m：Generates transcriptome-wide virtual spa",
+      "cards": [],
+      "source_excerpt": "Generates transcriptome-wide virtual spatial transcriptomics from H&E histology with DeepSpot-M. Used for predicted log1p-CPM expression from 224x224 tiles at a"
     },
     {
       "dir": "deeptools",
       "name": "deeptools",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 deeptools：NGS analysis toolkit",
+      "cards": [],
+      "source_excerpt": "NGS analysis toolkit. BAM to bigWig conversion, QC (correlation, PCA, fingerprints), heatmaps/profiles (TSS, peaks), for ChIP-seq, RNA-seq, ATAC-seq visualizati"
     },
     {
       "dir": "denario",
       "name": "denario",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 denario：Multiagent AI system for scientific rese",
+      "cards": [],
+      "source_excerpt": "Multiagent AI system for scientific research assistance that automates research workflows from data analysis to publication. This skill should be used when gene"
     },
     {
       "dir": "diffdock",
       "name": "diffdock",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 diffdock：Predicts protein-small-molecule binding",
+      "cards": [],
+      "source_excerpt": "Predicts protein-small-molecule binding poses with DiffDock and DiffDock-L from PDB or sequence plus SMILES/SDF/MOL2. Covers batch docking, pose triage, confide"
     },
     {
       "dir": "duckdb-attach-db",
       "name": "duckdb-attach-db",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 duckdb-attach-db：Attach a DuckDB database file for use wi",
+      "cards": [],
+      "source_excerpt": "Attach a DuckDB database file for use with /duckdb-skills:query. Explores the schema (tables, columns, row counts) and writes a SQL state file so subsequent que"
     },
     {
       "dir": "duckdb-convert-file",
       "name": "duckdb-convert-file",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用；本条 duckdb-convert-file：Convert any data file to another format:",
+      "cards": [],
+      "source_excerpt": "Convert any data file to another format: CSV, Parquet, JSON, Excel, GeoJSON, and more. Use when the user says \"convert to parquet\", \"save as xlsx\", \"export as J"
     },
     {
       "dir": "duckdb-duckdb-docs",
       "name": "duckdb-docs",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用；本条 duckdb-docs：Search DuckDB and DuckLake documentation",
+      "cards": [],
+      "source_excerpt": "Search DuckDB and DuckLake documentation and blog posts. Returns relevant doc chunks for a question or keyword using full-text search against a locally cached i"
     },
     {
       "dir": "duckdb-install-duckdb",
       "name": "duckdb-install-duckdb",
       "verdict": "index-only",
       "why": "与科研写作无直接关系（AI研究方法·科学计算（宽口径）），仅在 research_catalog 按需借用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Install or update DuckDB extensions. Each argument is either a plain extension name (installs from core) or name@repo (e.g. magic@community). Pass --update to u"
     },
     {
       "dir": "duckdb-query",
       "name": "duckdb-query",
       "verdict": "index-only",
       "why": "与科研写作无直接关系（AI研究方法·科学计算（宽口径）），仅在 research_catalog 按需借用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Run SQL queries against the attached DuckDB database or ad-hoc against files. Accepts raw SQL or natural language questions. Uses DuckDB Friendly SQL idioms."
     },
     {
       "dir": "duckdb-read-file",
       "name": "duckdb-read-file",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用；本条 duckdb-read-file：Read any data file (CSV, JSON, Parquet",
+      "cards": [],
+      "source_excerpt": "Read any data file (CSV, JSON, Parquet, Avro, Excel, spatial, SQLite) or remote URL (S3, HTTPS). Use when user references a data file, asks \"what's in this file"
     },
     {
       "dir": "duckdb-read-memories",
       "name": "duckdb-read-memories",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 duckdb-read-memories：Query local memory and session archives",
+      "cards": [],
+      "source_excerpt": "Query local memory and session archives with DuckDB SQL: scan Parquet/JSON exports, join across experiments, and answer questions about past runs without a data"
     },
     {
       "dir": "duckdb-s3-explore",
       "name": "duckdb-s3-explore",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用；本条 duckdb-s3-explore：Explore and query data on S3, Cloudflare",
+      "cards": [],
+      "source_excerpt": "Explore and query data on S3, Cloudflare R2, GCS, MinIO, or any S3-compatible storage. Use when the user mentions an s3://, r2://, gs://, or gcs:// URL, asks \"w"
     },
     {
       "dir": "duckdb-spatial",
       "name": "duckdb-spatial",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 duckdb-spatial：Answer questions about spatial data usin",
+      "cards": [],
+      "source_excerpt": "Answer questions about spatial data using DuckDB. Use when the user mentions locations, coordinates, lat/lng, distances, maps, addresses, \"near\", \"within\", \"clo"
     },
     {
       "dir": "environment-setup",
       "name": "environment-setup",
       "verdict": "index-only",
       "why": "与科研写作无直接关系（科研绘图·可视化），仅在 research_catalog 按需借用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Use when Python environment setup is needed for data visualization or conda installation is required"
     },
     {
       "dir": "esm",
       "name": "esm",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 esm：Uses the Biohub esm Python SDK for ESM3",
+      "cards": [],
+      "source_excerpt": "Uses the Biohub esm Python SDK for ESM3 protein generation, ESMC embeddings, and ESMFold2 all-atom folding. Applies to local model inference and Biohub hosted c"
     },
     {
       "dir": "etetoolkit",
       "name": "etetoolkit",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 etetoolkit：Analyzes, manipulates, compares, annotat",
+      "cards": [],
+      "source_excerpt": "Analyzes, manipulates, compares, annotates, and visualizes phylogenetic or other hierarchical trees with ETE 4. Supports Newick/Nexus tree I/O, topology edits a"
     },
     {
       "dir": "experiment-results-planning",
       "name": "experiment-results-planning",
       "verdict": "index-only",
-      "why": "被 ideation 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "why": "被 ideation 域能力卡引用（见该域账本），本域不重复列卡；本条 experiment-results-planning：Use when designing experiments, result t",
+      "cards": [],
+      "source_excerpt": "Use when designing experiments, result tables, mock planning data, evaluation protocols, or results sections before real data are final",
+      "borrowedBy": [
+        "ideation.design"
+      ]
+    },
+    {
+      "dir": "fictiv",
+      "name": "fictiv",
+      "verdict": "out-of-scope",
+      "why": "Fictiv 按需制造平台操作（CAD 上传/工艺/报价）；与学术写作无关，归 toolbox。",
+      "cards": [],
+      "source_excerpt": "Operates Fictiv (app.fictiv.com), the on-demand manufacturing platform, end to end in the user's browser. Covers uploading CAD parts, configuring process, material, finish, threads, tolerances and ins"
     },
     {
       "dir": "flowio",
       "name": "flowio",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 flowio：Reads, inspects, and writes Flow Cytomet",
+      "cards": [],
+      "source_excerpt": "Reads, inspects, and writes Flow Cytometry Standard (FCS) 2.0, 3.0, and 3.1 files with FlowIO. Use for low-level FCS metadata and channel inspection, NumPy even"
     },
     {
       "dir": "flowkit",
       "name": "flowkit",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 flowkit：Analyzes flow cytometry data with FlowKi",
+      "cards": [],
+      "source_excerpt": "Analyzes flow cytometry data with FlowKit, including spillover compensation, logicle and biexponential transforms, hierarchical gating, GatingML strategies, and"
     },
     {
       "dir": "fluidsim",
       "name": "fluidsim",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 fluidsim：Plans, configures, inspects, restarts, a",
+      "cards": [],
+      "source_excerpt": "Plans, configures, inspects, restarts, and analyzes bounded FluidSim computational-fluid-dynamics simulations with explicit numerical-validity and HPC safety ch"
     },
     {
       "dir": "geniml",
       "name": "geniml",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 geniml：Supports audited local Geniml genomic-in",
+      "cards": [],
+      "source_excerpt": "Supports audited local Geniml genomic-interval workflows: validate BED and universe contracts, plan Region2Vec or scEmbed runs, inspect model/tokenizer compatib"
     },
     {
       "dir": "geomaster",
       "name": "geomaster",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 geomaster：Supports geospatial research workflows f",
+      "cards": [],
+      "source_excerpt": "Supports geospatial research workflows for remote sensing, vector and raster GIS, spatial statistics, terrain and network analysis, and machine learning for Ear"
     },
     {
       "dir": "geopandas",
       "name": "geopandas",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 geopandas：Guidance and local audit tools for Pytho",
+      "cards": [],
+      "source_excerpt": "Guidance and local audit tools for Python workflows that directly use GeoPandas GeoSeries, GeoDataFrame, spatial operations, or vector-data I/O."
+    },
+    {
+      "dir": "get-available-resources",
+      "name": "get-available-resources",
+      "verdict": "out-of-scope",
+      "why": "探测本机 CPU/内存/磁盘/调度器/加速器上限，供资源敏感型本地任务做规划。",
+      "cards": [],
+      "source_excerpt": "Detects host inventory and effective CPU, memory, disk, scheduler, container, and accelerator limits when a user asks for resource-aware planning or before a clearly resource-sensitive local workload."
     },
     {
       "dir": "gget",
       "name": "gget",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 gget：Queries 20+ bioinformatics resources thr",
+      "cards": [],
+      "source_excerpt": "Queries 20+ bioinformatics resources through CLI/Python. Supports quick lookups of gene info, BLAST/BLAT, viral sequence downloads, PDB/mmCIF structures, G2P re"
     },
     {
       "dir": "gtars",
       "name": "gtars",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 gtars：Supports Gtars for local genomic interva",
+      "cards": [],
+      "source_excerpt": "Supports Gtars for local genomic interval models and set algebra, overlaps and counts, consensus and coverage, tokenization, fragment processing, and refget/BED"
     },
     {
       "dir": "histolab",
       "name": "histolab",
       "verdict": "index-only",
       "why": "被 figures 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Extracts and preprocesses whole-slide histology image tiles with Histolab. Use for WSI inspection, tissue masks, random/grid/score-based tile extraction, H&E st",
+      "borrowedBy": [
+        "figures.imaging"
+      ]
     },
     {
       "dir": "hugging-science",
       "name": "hugging-science",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 hugging-science：Discovers and evaluates scientific datas",
+      "cards": [],
+      "source_excerpt": "Discovers and evaluates scientific datasets, models, methodology posts, and Spaces through the Hugging Science catalog. Used when selecting scientific ML resour"
     },
     {
       "dir": "huggingface-trackio",
       "name": "huggingface-trackio",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 huggingface-trackio：Track and visualize ML training experime",
+      "cards": [],
+      "source_excerpt": "Track and visualize ML training experiments with Trackio. Use when logging metrics during training (Python API), firing alerts for training diagnostics, or retr"
     },
     {
       "dir": "investigate-first",
       "name": "investigate-first",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 investigate-first：Diagnose ambiguous failures before editi",
+      "cards": [],
+      "source_excerpt": "Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior, performance regressions, or investigations needing evidence-ranked hy"
     },
     {
       "dir": "iso-13485-certification",
       "name": "iso-13485-certification",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 iso-13485-certification：Comprehensive toolkit for preparing ISO",
+      "cards": [],
+      "source_excerpt": "Comprehensive toolkit for preparing ISO 13485 certification documentation for medical device Quality Management Systems. Use when users need help with ISO 13485"
     },
     {
       "dir": "lab-hardware-cad",
       "name": "lab-hardware-cad",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 lab-hardware-cad：Designs custom laboratory hardware as pa",
+      "cards": [],
+      "source_excerpt": "Designs custom laboratory hardware as parametric build123d models and exports fabrication artifacts as STEP, STL, and DXF files - microfluidic chips and molds,"
     },
     {
       "dir": "lamindb",
       "name": "lamindb",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 lamindb：Manages biological datasets and models w",
+      "cards": [],
+      "source_excerpt": "Manages biological datasets and models with LaminDB, including artifact registration, lineage tracking, schema validation, Bionty ontology annotation, query/sea"
     },
     {
       "dir": "mageck",
       "name": "mageck",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 mageck：Analyzes pooled CRISPR screen FASTQ read",
+      "cards": [],
+      "source_excerpt": "Analyzes pooled CRISPR screen FASTQ reads and guide-count matrices with MAGeCK, validates guide libraries and contrasts, measures replicate and library QC, and"
     },
     {
       "dir": "marine-carbonate-chemistry",
       "name": "marine-carbonate-chemistry",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 marine-carbonate-chemistry：Solves seawater carbonate chemistry with",
+      "cards": [],
+      "source_excerpt": "Solves seawater carbonate chemistry with PyCO2SYS for chemical oceanography, ocean acidification, and marine carbon-cycle research. Use for paired total alkalin"
+    },
+    {
+      "dir": "market-research-reports",
+      "name": "market-research-reports",
+      "verdict": "out-of-scope",
+      "why": "市场研究报告与 TAM/SAM/SOM 测算；商业分析口径，不是学术研究。",
+      "cards": [],
+      "source_excerpt": "Builds evidence-traceable market research reports and assumption-driven market sizing or forecast scenarios. Use for market definition, industry and customer evidence, competitive landscapes, TAM/SAM/"
     },
     {
       "dir": "matchms",
       "name": "matchms",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 matchms：Processes, cleans, compares, and searche",
+      "cards": [],
+      "source_excerpt": "Processes, cleans, compares, and searches tandem mass spectra with matchms. Use for MS/MS file I/O, metadata harmonization, peak filtering, spectral similarity,"
     },
     {
       "dir": "matlab",
       "name": "matlab",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 matlab：Builds, reviews, migrates, and plans MAT",
+      "cards": [],
+      "source_excerpt": "Builds, reviews, migrates, and plans MATLAB or GNU Octave numerical workflows. Use for arrays, tabular/time data, tests, projects, graphics, MAT files, and expl"
     },
     {
       "dir": "medchem",
       "name": "medchem",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 medchem：Applies medicinal chemistry filters for",
+      "cards": [],
+      "source_excerpt": "Applies medicinal chemistry filters for compound triage, using drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), comp"
+    },
+    {
+      "dir": "modal",
+      "name": "modal",
+      "verdict": "out-of-scope",
+      "why": "Modal 无服务器 Python/GPU 平台；算力基础设施。",
+      "cards": [],
+      "source_excerpt": "Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs. Use when deploying or serving AI/ML models, running GPU-accelerated workloads (training, fine-tuning, infer"
     },
     {
       "dir": "molecular-dynamics",
       "name": "molecular-dynamics",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 molecular-dynamics：Runs and analyzes molecular dynamics sim",
+      "cards": [],
+      "source_excerpt": "Runs and analyzes molecular dynamics simulations with OpenMM and MDAnalysis. Sets up protein/small molecule systems, defines force fields, runs energy minimizat"
     },
     {
       "dir": "molfeat",
       "name": "molfeat",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 molfeat：Featurizes small molecules with Molfeat",
+      "cards": [],
+      "source_excerpt": "Featurizes small molecules with Molfeat for QSAR/QSPR, chemical similarity, virtual screening, and molecular ML. Covers ECFP/MACCS fingerprints, RDKit descripto"
     },
     {
       "dir": "monarch-database",
       "name": "monarch-database",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 monarch-database：Query the Monarch Initiative knowledge g",
+      "cards": [],
+      "source_excerpt": "Query the Monarch Initiative knowledge graph for disease-gene-phenotype associations across species. Integrates OMIM, ORPHANET, HPO, ClinVar, and model organism"
     },
     {
       "dir": "networkx",
       "name": "networkx",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用；本条 networkx：Creates, analyzes, and visualizes comple",
+      "cards": [],
+      "source_excerpt": "Creates, analyzes, and visualizes complex networks and graphs in Python with NetworkX. Use when working with network/graph data structures, computing graph algo"
     },
     {
       "dir": "neurokit2",
       "name": "neurokit2",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 neurokit2：Builds and audits reproducible NeuroKit2",
+      "cards": [],
+      "source_excerpt": "Builds and audits reproducible NeuroKit2 research workflows for physiological time-series preprocessing, event/interval analysis, multimodal alignment, variabil"
     },
     {
       "dir": "neuropixels-analysis",
       "name": "neuropixels-analysis",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 neuropixels-analysis：Analyzes Neuropixels extracellular recor",
+      "cards": [],
+      "source_excerpt": "Analyzes Neuropixels extracellular recordings end-to-end with SpikeInterface. Covers loading SpikeGLX/Open Ephys/NWB data, preprocessing, drift/motion correctio"
     },
     {
       "dir": "nextflow",
       "name": "nextflow",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 nextflow：Builds, runs, and debugs Nextflow DSL2 p",
+      "cards": [],
+      "source_excerpt": "Builds, runs, and debugs Nextflow DSL2 pipelines and nf-core workflows. Use for Nextflow, nf-core, .nf files, nextflow.config, processes/channels/operators, sam"
     },
     {
       "dir": "nmrglue",
       "name": "nmrglue",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 nmrglue：Processes calibrated one-dimensional com",
+      "cards": [],
+      "source_excerpt": "Processes calibrated one-dimensional complex NMR free-induction decays with nmrglue into phased spectra, peak candidates, and signed integration regions. Use fo"
     },
     {
       "dir": "nwb-conversion",
       "name": "nwb-conversion",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 nwb-conversion：Converts neuroscience acquisition data t",
+      "cards": [],
+      "source_excerpt": "Converts neuroscience acquisition data to Neurodata Without Borders files with NeuroConv and PyNWB, preserves metadata and timebases, checks evidence-based cloc"
     },
     {
       "dir": "omero-integration",
       "name": "omero-integration",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 omero-integration：Inspects and automates microscopy data w",
+      "cards": [],
+      "source_excerpt": "Inspects and automates microscopy data workflows against OMERO.server with omero-py, BlitzGateway, OMERO CLI, tables, annotations, ROIs, rendering, and document"
     },
     {
       "dir": "open-notebook",
       "name": "open-notebook",
       "verdict": "index-only",
       "why": "被 literature 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Organizes research with the self-hosted Open Notebook alternative to NotebookLM. Supports source ingestion (PDFs, web pages, audio, video, and Office documents)",
+      "borrowedBy": [
+        "literature.library"
+      ]
     },
     {
       "dir": "openpiv",
       "name": "openpiv",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 openpiv：Performs Particle Image Velocimetry (PIV",
+      "cards": [],
+      "source_excerpt": "Performs Particle Image Velocimetry (PIV) analysis with OpenPIV. Use when extracting velocity fields from PIV image pairs, analyzing fluid dynamics or flow visu"
     },
     {
       "dir": "optimize-for-gpu",
       "name": "optimize-for-gpu",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 optimize-for-gpu：GPU-accelerates scientific Python on NVI",
+      "cards": [],
+      "source_excerpt": "GPU-accelerates scientific Python on NVIDIA hardware and verifies that the result is correct and faster. Use for CUDA/GPU optimization; CPU-bound NumPy, SciPy,"
     },
     {
       "dir": "pacsomatic",
       "name": "pacsomatic",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 pacsomatic：Prepares and launches nf-core/pacsomatic",
+      "cards": [],
+      "source_excerpt": "Prepares and launches nf-core/pacsomatic matched tumor-normal PacBio HiFi genomics workflows from unaligned BAM inputs. Supports samplesheet generation, pinned"
     },
     {
       "dir": "parallel-web",
       "name": "parallel-web",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用；本条 parallel-web：Uses Parallel CLI for web search, URL ex",
+      "cards": [],
+      "source_excerpt": "Uses Parallel CLI for web search, URL extraction, deep research, structured data enrichment, entity discovery, and recurring web monitoring. Best for requests t"
     },
     {
       "dir": "pathway-enrichment",
       "name": "pathway-enrichment",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 pathway-enrichment：Performs pathway and gene-set enrichment",
+      "cards": [],
+      "source_excerpt": "Performs pathway and gene-set enrichment analysis on gene lists or ranked gene data and interprets the results. Used when the user has a set of genes (different"
     },
     {
       "dir": "pennylane",
       "name": "pennylane",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 pennylane：Builds and differentiates PennyLane quan",
+      "cards": [],
+      "source_excerpt": "Builds and differentiates PennyLane quantum circuits, hybrid PyTorch or JAX models, molecular VQE and QAOA workflows. Use for variational quantum algorithms, qu"
     },
     {
       "dir": "perplexity-search",
       "name": "perplexity-search",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用；本条 perplexity-search：Perform AI-powered web searches with rea",
+      "cards": [],
+      "source_excerpt": "Perform AI-powered web searches with real-time information using Perplexity models via LiteLLM and OpenRouter. This skill should be used when conducting web sea"
     },
     {
       "dir": "phylogenetics",
       "name": "phylogenetics",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 phylogenetics：Builds and analyzes phylogenetic trees u",
+      "cards": [],
+      "source_excerpt": "Builds and analyzes phylogenetic trees using MAFFT multiple sequence alignment, IQ-TREE maximum likelihood with ModelFinder and branch support, and FastTree app"
+    },
+    {
+      "dir": "pi-agent",
+      "name": "pi-agent",
+      "verdict": "out-of-scope",
+      "why": "Pi 终端编码 harness 的安装/配置/扩展开发；与科研内容无关。",
+      "cards": [],
+      "source_excerpt": "Builds with and operates Pi, the minimal terminal coding harness. Use for installing Pi, configuring providers/models/settings/environment variables, creating Pi skills/extensions/packages/themes/prom"
     },
     {
       "dir": "polars",
       "name": "polars",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 polars：High-performance DataFrame library for P",
+      "cards": [],
+      "source_excerpt": "High-performance DataFrame library for Python ETL, analytics, and pandas migration. It supports expression-based data manipulation with lazy query optimization,"
     },
     {
       "dir": "polars-bio",
       "name": "polars-bio",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 polars-bio：Performs genomic interval overlap, neare",
+      "cards": [],
+      "source_excerpt": "Performs genomic interval overlap, nearest, merge, coverage, complement and subtraction on Polars DataFrames, and reads or writes BED, VCF, BCF, BAM, CRAM, GFF,"
     },
     {
       "dir": "primer-design",
       "name": "primer-design",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 primer-design：Designs and audits PCR and RT-qPCR prime",
+      "cards": [],
+      "source_excerpt": "Designs and audits PCR and RT-qPCR primers with Primer3, explicit thermodynamic conditions, reference-based off-target amplification searches, and traceable seq"
     },
     {
       "dir": "protocolsio-integration",
       "name": "protocolsio-integration",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 protocolsio-integration：Reads, validates, and safely exports pro",
+      "cards": [],
+      "source_excerpt": "Reads, validates, and safely exports protocols.io data with current official REST/MCP contracts, or creates non-executing mutation plans. The bundled client mak"
+    },
+    {
+      "dir": "pufferlib",
+      "name": "pufferlib",
+      "verdict": "out-of-scope",
+      "why": "PufferLib 强化学习环境与训练；方法库，归 toolbox。",
+      "cards": [],
+      "source_excerpt": "Version-aware guidance for PufferLib reinforcement-learning environments, vectorization, policies, PuffeRL training, evaluation, and safe checkpoint review. Covers the native 5.0 build and environment"
     },
     {
       "dir": "pybamm",
       "name": "pybamm",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 pybamm：Simulates lithium-ion battery charge, di",
+      "cards": [],
+      "source_excerpt": "Simulates lithium-ion battery charge, discharge and rest experiments with PyBaMM, records parameter-set provenance, checks mesh and solver sensitivity, and comp"
     },
     {
       "dir": "pycalphad",
       "name": "pycalphad",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 pycalphad：Computes finite-temperature CALPHAD equi",
+      "cards": [],
+      "source_excerpt": "Computes finite-temperature CALPHAD equilibria, phase fractions, and phase compositions from thermodynamic TDB databases using pycalphad. Use for alloy phase st"
     },
     {
       "dir": "pydeseq2",
       "name": "pydeseq2",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 pydeseq2：Performs bulk RNA-seq differential expre",
+      "cards": [],
+      "source_excerpt": "Performs bulk RNA-seq differential expression analysis with PyDESeq2, including count validation, formula designs, explicit contrasts, Wald tests, FDR correctio"
     },
     {
       "dir": "pydicom",
       "name": "pydicom",
       "verdict": "index-only",
       "why": "被 figures 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Reads, inspects, writes, transforms, and preflights local DICOM datasets and pixel data. Applies to DICOM metadata, transfer syntaxes, compression plugins, fram",
+      "borrowedBy": [
+        "figures.imaging"
+      ]
     },
     {
       "dir": "pyhealth",
       "name": "pyhealth",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（临床辅助·病例·诊疗），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（临床辅助·病例·诊疗），仅在 research_catalog 按需借用；本条 pyhealth：Builds and validates PyHealth clinical m",
+      "cards": [],
+      "source_excerpt": "Builds and validates PyHealth clinical machine-learning pipelines for EHR, signals, imaging, and medical codes. Use for PyHealth dataset loading, MIMIC-III/IV,"
     },
     {
       "dir": "pymatgen",
       "name": "pymatgen",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 pymatgen：Analyzes, validates, converts, and trans",
+      "cards": [],
+      "source_excerpt": "Analyzes, validates, converts, and transforms materials structures and computed materials data with pymatgen. Use for local phase diagrams, symmetry sensitivity"
     },
     {
       "dir": "pymoo",
       "name": "pymoo",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 pymoo：Solves and validates single-, multi-, an",
+      "cards": [],
+      "source_excerpt": "Solves and validates single-, multi-, and many-objective optimization with pymoo, including NSGA-II, NSGA-III, MOEA/D, constraints, Pareto approximations, refer"
     },
     {
       "dir": "pyopenms",
       "name": "pyopenms",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 pyopenms：Processes mass spectrometry data with py",
+      "cards": [],
+      "source_excerpt": "Processes mass spectrometry data with pyOpenMS. Supports proteomics and metabolomics workflows—feature detection, peptide/protein identification, label-free qua"
     },
     {
       "dir": "pysam",
       "name": "pysam",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 pysam：Provides Python/HTSlib workflows for gen",
+      "cards": [],
+      "source_excerpt": "Provides Python/HTSlib workflows for genomic files. Used when reading, querying, filtering, or writing SAM/BAM/CRAM, VCF/BCF, FASTA/FASTQ, or tabix data with py"
     },
     {
       "dir": "pytdc",
       "name": "pytdc",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 pytdc：Provides Therapeutics Data Commons workf",
+      "cards": [],
+      "source_excerpt": "Provides Therapeutics Data Commons workflows through PyTDC for registry discovery, dataset access, task-aware splits, evaluator metrics, benchmark groups, and b"
     },
     {
       "dir": "pytorch-lightning",
       "name": "pytorch-lightning",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 pytorch-lightning：Deep learning framework (PyTorch Lightni",
+      "cards": [],
+      "source_excerpt": "Deep learning framework (PyTorch Lightning / lightning package). Organize PyTorch code into LightningModules, configure Trainers for multi-GPU/TPU, implement da"
     },
     {
       "dir": "qiime2-amplicon",
       "name": "qiime2-amplicon",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 qiime2-amplicon：Processes paired-end 16S amplicon reads",
+      "cards": [],
+      "source_excerpt": "Processes paired-end 16S amplicon reads into QIIME 2 ASVs and taxonomy with retained artifact provenance. Checks paired FASTQ manifests, primer orientation diag"
     },
     {
       "dir": "qiskit",
       "name": "qiskit",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 qiskit：Builds, simulates, transpiles, and execu",
+      "cards": [],
+      "source_excerpt": "Builds, simulates, transpiles, and executes quantum circuits with Qiskit and IBM Quantum Runtime. Use for Qiskit 2.x circuits and operators, V2 Sampler or Estim"
     },
     {
       "dir": "qutip",
       "name": "qutip",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 qutip：Simulate and audit closed and open quant",
+      "cards": [],
+      "source_excerpt": "Simulate and audit closed and open quantum-system models with QuTiP 5, including deterministic, trajectory, steady-state, spectral, and phase-space workflows. U"
     },
     {
-      "dir": "rare-disease-diagnosis__skillhub",
+      "dir": "rare-disease-diagnosis",
       "name": "rare-disease-diagnosis",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（临床辅助·病例·诊疗），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（临床辅助·病例·诊疗），仅在 research_catalog 按需借用；本条 rare-disease-diagnosis：通用疑难病文献诊断专家（覆盖全部临床科室）。结合患者症状、体征、辅助检查提取精准",
+      "cards": [],
+      "source_excerpt": "通用疑难病文献诊断专家（覆盖全部临床科室）。结合患者症状、体征、辅助检查提取精准英文医学关键词，检索 PubMed/Google Scholar 等 SCI 数据库，为各科疑难罕见病提供循证鉴别诊断线索，并生成中文文献综述。适用于：任何专科（神经、心血管、呼吸、消化、风湿免疫、血液、内分泌、肾、感染、皮肤、肿瘤、遗传、"
     },
     {
       "dir": "rdkit",
       "name": "rdkit",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 rdkit：Cheminformatics toolkit for fine-grained",
+      "cards": [],
+      "source_excerpt": "Cheminformatics toolkit for fine-grained molecular control. SMILES/SDF parsing, descriptors (MW, LogP, TPSA), fingerprints, substructure search, 2D/3D generatio"
     },
     {
       "dir": "relion",
       "name": "relion",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 relion：Validates and executes RELION single-par",
+      "cards": [],
+      "source_excerpt": "Validates and executes RELION single-particle cryo-EM refinement and half-map postprocessing. Supports STAR optics/acquisition checks, particle-stack consistenc"
     },
     {
       "dir": "research",
       "name": "research",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 research：Conduct preliminary research on a topic",
+      "cards": [],
+      "source_excerpt": "Conduct preliminary research on a topic and generate research outline. For academic research, benchmark research, technology selection, etc."
     },
     {
       "dir": "research-add-fields",
       "name": "research-add-fields",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（其他科研支持），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（其他科研支持），仅在 research_catalog 按需借用；本条 research-add-fields：Add field definitions to existing resear",
+      "cards": [],
+      "source_excerpt": "Add field definitions to existing research outline."
     },
     {
       "dir": "research-add-items",
       "name": "research-add-items",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（其他科研支持），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（其他科研支持），仅在 research_catalog 按需借用；本条 research-add-items：Add items (research objects) to existing",
+      "cards": [],
+      "source_excerpt": "Add items (research objects) to existing research outline."
     },
     {
       "dir": "research-proposal",
       "name": "research-proposal",
       "verdict": "index-only",
-      "why": "被 ideation 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "why": "被 ideation 域能力卡引用（见该域账本），本域不重复列卡；本条 research-proposal：Generate academic research proposals for",
+      "cards": [],
+      "source_excerpt": "Generate academic research proposals for PhD applications. Use when user asks to \"write a research proposal\", \"create PhD proposal\", \"generate research plan\", \"",
+      "borrowedBy": [
+        "ideation.grant"
+      ]
     },
     {
       "dir": "research-report",
       "name": "research-report",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用；本条 research-report：Summarize deep research results into mar",
+      "cards": [],
+      "source_excerpt": "Summarize deep research results into markdown report, cover all fields, skip uncertain values."
     },
     {
       "dir": "rowan",
       "name": "rowan",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 rowan：Rowan is a cloud-native molecular modeli",
+      "cards": [],
+      "source_excerpt": "Rowan is a cloud-native molecular modeling and medicinal-chemistry workflow platform with a Python API. Use for pKa and macropKa prediction, conformer and tauto"
     },
     {
       "dir": "scanpy",
       "name": "scanpy",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 scanpy：Performs Scanpy single-cell RNA-seq QC",
+      "cards": [],
+      "source_excerpt": "Performs Scanpy single-cell RNA-seq QC, normalization, HVG selection, PCA/UMAP/t-SNE, clustering, exploratory marker ranking, pseudobulk preparation, visualizat"
     },
     {
       "dir": "scholar-annotate",
       "name": "scholar-annotate",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 scholar-annotate：Turn unstructured text into validated, s",
+      "cards": [],
+      "source_excerpt": "Turn unstructured text into validated, structured variables at corpus scale with LLMs: codebook design, dev/gold-set construction, DSPy prompt optimization, a h"
     },
     {
       "dir": "scholar-auto-improve",
       "name": "scholar-auto-improve",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（其他科研支持），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（其他科研支持），仅在 research_catalog 按需借用；本条 scholar-auto-improve：Automatic quality auditor and continuous",
+      "cards": [],
+      "source_excerpt": "Automatic quality auditor and continuous improvement engine for the scholar-skill suite. Four modes: (1) OBSERVE — post-skill output audit (run after any skill)"
     },
     {
       "dir": "scholar-collaborate",
       "name": "scholar-collaborate",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用；本条 scholar-collaborate：Multi-author research collaboration mana",
+      "cards": [],
+      "source_excerpt": "Multi-author research collaboration management. Covers CRediT role assignment, task delegation and tracking, co-author communication templates, contribution doc"
     },
     {
       "dir": "scholar-compute",
       "name": "scholar-compute",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 scholar-compute：Design and execute computational social",
+      "cards": [],
+      "source_excerpt": "Design and execute computational social science analyses across 11 modules: text-as-data/NLP (STM, BERTopic, Wordfish, BERT, conText embedding regression, LLM a"
     },
     {
       "dir": "scholar-knowledge",
       "name": "scholar-knowledge",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用；本条 scholar-knowledge：User-scoped, cross-project knowledge gra",
+      "cards": [],
+      "source_excerpt": "User-scoped, cross-project knowledge graph that persists extracted intellectual content (findings, mechanisms, theories, paper relationships) across projects an"
     },
     {
       "dir": "scholar-open",
       "name": "scholar-open",
       "verdict": "index-only",
-      "why": "被 ideation 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "why": "被 ideation 域能力卡引用（见该域账本），本域不重复列卡；本条 scholar-open：Implement open science practices for a s",
+      "cards": [],
+      "source_excerpt": "Implement open science practices for a social science study. Five modes: (1) PREREGISTER — OSF / AsPredicted / EGAP / Registered Reports; secondary-data preregi",
+      "borrowedBy": [
+        "ideation.ethics"
+      ]
     },
     {
       "dir": "scholar-qual",
       "name": "scholar-qual",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 scholar-qual：Qualitative research methods toolkit for",
+      "cards": [],
+      "source_excerpt": "Qualitative research methods toolkit for social sciences. Covers codebook development, grounded theory coding (open, axial, selective), Braun & Clarke reflexive"
     },
     {
       "dir": "scholar-rag",
       "name": "scholar-rag",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用；本条 scholar-rag：Build and query a local vector database",
+      "cards": [],
+      "source_excerpt": "Build and query a local vector database + GraphRAG over your entire reference library (Zotero or a PDF folder) for literature review. Downloads/locates full-tex"
     },
     {
       "dir": "scholar-replication",
       "name": "scholar-replication",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 scholar-replication：Build, document, test, and validate a jo",
+      "cards": [],
+      "source_excerpt": "Build, document, test, and validate a journal-ready replication package for social science research. Six modes: (1) BUILD — assemble scripts, data, documentatio"
     },
     {
       "dir": "scikit-bio",
       "name": "scikit-bio",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 scikit-bio：Biological data toolkit",
+      "cards": [],
+      "source_excerpt": "Biological data toolkit. Sequence analysis, alignments, phylogenetic trees, diversity metrics (alpha/beta, UniFrac), ordination (PCoA), PERMANOVA, FASTA/Newick"
     },
     {
       "dir": "scvelo",
       "name": "scvelo",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 scvelo：Performs RNA velocity analysis with scVe",
+      "cards": [],
+      "source_excerpt": "Performs RNA velocity analysis with scVelo from spliced and unspliced single-cell RNA counts. Fits deterministic or dynamical models, examines gene phase portra"
     },
     {
       "dir": "scvi-tools",
       "name": "scvi-tools",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 scvi-tools：Fits probabilistic models for single-cel",
+      "cards": [],
+      "source_excerpt": "Fits probabilistic models for single-cell omics, including scVI batch integration, scANVI annotation, totalVI CITE-seq, MultiVI RNA/ATAC integration, and poster"
     },
     {
       "dir": "simpy",
       "name": "simpy",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 simpy：Builds, inspects, tests, and analyzes bo",
+      "cards": [],
+      "source_excerpt": "Builds, inspects, tests, and analyzes bounded process-based discrete-event simulations with SimPy. Use for event scheduling, resource queues, interrupts, monito"
     },
     {
       "dir": "stable-baselines3",
       "name": "stable-baselines3",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 stable-baselines3：Trains and evaluates single-agent reinfo",
+      "cards": [],
+      "source_excerpt": "Trains and evaluates single-agent reinforcement learning with Stable Baselines3 (PPO, SAC, DQN, TD3, DDPG, A2C), Gymnasium custom environments, vectorized rollo"
     },
     {
-      "dir": "summarize__skillhub",
+      "dir": "summarize",
       "name": "summarize",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（科研基础设施·交付载体），仅在 research_catalog 按需借用；本条 summarize：智能内容摘要工具，支持长文本、文档、网页内容自动摘要，提取核心要点、关键词，支持",
+      "cards": [],
+      "source_excerpt": "智能内容摘要工具，支持长文本、文档、网页内容自动摘要，提取核心要点、关键词，支持自定义摘要长度。"
     },
     {
       "dir": "sympy",
       "name": "sympy",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 sympy：Performs exact symbolic mathematics with",
+      "cards": [],
+      "source_excerpt": "Performs exact symbolic mathematics with SymPy for algebra, calculus, equation solving, symbolic linear algebra, physics, and lambdify or LaTeX code generation."
     },
     {
       "dir": "sync-docs",
       "name": "sync-docs",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（参考文献·引用管理），仅在 research_catalog 按需借用；本条 sync-docs：Synchronize content across presentation",
+      "cards": [],
+      "source_excerpt": "Synchronize content across presentation slides, speaker script, and manuscript/paper. Audits for stale references, numbers, citations, and version mismatches, t"
     },
     {
       "dir": "tamarind",
       "name": "tamarind",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 tamarind：Provides access to a collection of open-",
+      "cards": [],
+      "source_excerpt": "Provides access to a collection of open-source molecular design and structural biology tools on the Tamarind Bio platform, via its REST API or MCP server — no l"
     },
     {
       "dir": "tellurium",
       "name": "tellurium",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 tellurium：Simulates biochemical kinetic models fro",
+      "cards": [],
+      "source_excerpt": "Simulates biochemical kinetic models from SBML or Antimony with Tellurium and libRoadRunner, checks model units, compares deterministic parameter perturbations,"
     },
     {
       "dir": "tiledbvcf",
       "name": "tiledbvcf",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 tiledbvcf：Stores and retrieves genomic variant cal",
+      "cards": [],
+      "source_excerpt": "Stores and retrieves genomic variant calls with TileDB-VCF. Use for indexed single-sample VCF/BCF ingestion, incremental cohorts, region and sample queries, str"
     },
     {
       "dir": "timesfm-forecasting",
       "name": "timesfm-forecasting",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 timesfm-forecasting：Performs zero-shot time-series forecasti",
+      "cards": [],
+      "source_excerpt": "Performs zero-shot time-series forecasting with Google's TimesFM, including regular-grid CSV preparation, quantile forecasts, XReg covariates, and held-out eval"
     },
     {
       "dir": "torch-geometric",
       "name": "torch-geometric",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 torch-geometric：Supports PyTorch Geometric (PyG) graph n",
+      "cards": [],
+      "source_excerpt": "Supports PyTorch Geometric (PyG) graph neural networks — node/link/graph classification, message passing (GCN, GAT, GraphSAGE, GIN), heterogeneous graphs, neigh"
     },
     {
       "dir": "torchdrug",
       "name": "torchdrug",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（AI研究方法·通用研究工具），仅在 research_catalog 按需借用；本条 torchdrug：Builds and troubleshoots TorchDrug 0.2.1",
+      "cards": [],
+      "source_excerpt": "Builds and troubleshoots TorchDrug 0.2.1 workflows for molecular graphs, property prediction, self-supervised pretraining, molecule generation, retrosynthesis,"
+    },
+    {
+      "dir": "transformers",
+      "name": "transformers",
+      "verdict": "out-of-scope",
+      "why": "Hugging Face Transformers 加载/推理/微调；方法库，归 toolbox。",
+      "cards": [],
+      "source_excerpt": "Hugging Face Transformers for loading Hub models, running pipeline inference, text generation, and Trainer fine-tuning on NLP, vision, audio, and multimodal tasks. Applies when working with AutoModel,"
     },
     {
       "dir": "treatment-plans",
       "name": "treatment-plans",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（临床辅助·病例·诊疗），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（临床辅助·病例·诊疗），仅在 research_catalog 按需借用；本条 treatment-plans：Formats and structurally validates local",
+      "cards": [],
+      "source_excerpt": "Formats and structurally validates local treatment-plan documentation after clinical decisions have already been supplied and verified by authorized licensed pr"
     },
     {
       "dir": "uncertainty-and-units",
       "name": "uncertainty-and-units",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 uncertainty-and-units：Tracks physical units and propagates mea",
+      "cards": [],
+      "source_excerpt": "Tracks physical units and propagates measurement uncertainty in scientific calculations using pint and uncertainties. Use for unit conversion and dimensional ch"
+    },
+    {
+      "dir": "usfiscaldata",
+      "name": "usfiscaldata",
+      "verdict": "out-of-scope",
+      "why": "美国财政部 Fiscal Data REST API；公共数据源，但非医学/生命科学口径，归 toolbox。",
+      "cards": [],
+      "source_excerpt": "Queries the U.S. Treasury Fiscal Data REST API for federal financial data. No API key required. Use for national debt (Debt to the Penny), Daily Treasury Statements, Monthly Treasury Statements, Treas"
     },
     {
       "dir": "vaex",
       "name": "vaex",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（医学统计·数据分析·预测模型），仅在 research_catalog 按需借用；本条 vaex：Processes large tabular scientific datas",
+      "cards": [],
+      "source_excerpt": "Processes large tabular scientific datasets with Vaex expressions, filtered views, streamed statistics, binned visualizations, and file conversion. Use for larg"
     },
     {
       "dir": "waypoint-bio",
       "name": "waypoint-bio",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 waypoint-bio：Supports work with Outpost Bio's open mi",
+      "cards": [],
+      "source_excerpt": "Supports work with Outpost Bio's open microbiome foundation models - the Waypoint checkpoints (Waypoint-6m, Waypoint-45m, Waypoint-170m), the Atlas pretraining"
     },
     {
       "dir": "what-if-oracle",
       "name": "what-if-oracle",
       "verdict": "index-only",
-      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用",
-      "cards": []
+      "why": "与科研写作无直接关系（生物信息·组学·医药数据库），仅在 research_catalog 按需借用；本条 what-if-oracle：Supports structured what-if scenario ana",
+      "cards": [],
+      "source_excerpt": "Supports structured what-if scenario analysis for research planning, experimental contingencies, and scientific project decisions. Explores favorable, reference"
     },
     {
       "dir": "xuzhe-research",
       "name": "xuzhe-research",
       "verdict": "index-only",
-      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行",
-      "cards": []
+      "why": "科学计算或工程工具，未进入十域能力卡；需要时直读原文与脚本，按参数执行；本条 xuzhe-research：临床与生物医学科研总入口：用一句中文说明任务即可判定该走哪条科研路径（内置 13",
+      "cards": [],
+      "source_excerpt": "临床与生物医学科研总入口：用一句中文说明任务即可判定该走哪条科研路径（内置 13 项能力，并路由本机 10 个科研仓库共 433 个已装技能），并按中文、表格化、可投稿可汇报的规范产出。触发：文献检索与证据集、选题与设计/样本量/标书、论文审阅与返修回复、中英文撰写与参考文献格式化、润色去 AI 味、统计分析、科研绘图"
     },
     {
       "dir": "zarr-python",
       "name": "zarr-python",
       "verdict": "index-only",
       "why": "与科研写作无直接关系（AI研究方法·科学计算（宽口径）），仅在 research_catalog 按需借用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Stores and queries chunked N-D scientific arrays with Zarr-Python 3, including codecs, sharding, S3/GCS storage, and NumPy/Dask/Xarray integration. Use for arra"
     }
   ]
 }

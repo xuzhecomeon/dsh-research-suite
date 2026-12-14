@@ -2,7 +2,7 @@
   "domain": "writing",
   "label": "论文写作与成稿",
   "skill": "research-writing",
-  "version": "4.0.0",
+  "version": "4.2.0",
   "summary": "论文写作域按论文类型与章节切卡：中文医学论著、中文学术语体、英文 SCI、综述与 Meta、CARE 病例报告、学位论文与开题、摘要与关键词、图表题注、讨论与局限、引言证据链、引文编排、写前蓝图、投稿包。每张卡写明 66 个源技能里哪几个进了卡、各自边界在哪、阈值取自何处，答案里不给技能名，直接给可执行步骤。",
   "capabilities": [
     {
@@ -164,7 +164,12 @@
         "writing-chapters",
         "paper-writer",
         "writing-medical"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.zh-voice",
@@ -317,7 +322,12 @@
         "chinese-medical-paper-writer",
         "prompts-collection",
         "paper-revision-sop"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.en-sci",
@@ -402,6 +412,24 @@
             "期刊框定优先于语言规则",
             "缺证据写占位符并登记"
           ]
+        },
+        {
+          "skill": "nature-rockmech",
+          "verdict": "补强",
+          "best_at": [
+            "岩石力学与采矿英文刊的稿件诊断",
+            "目标期刊写作规范叠加层",
+            "逐条给出改写理由与替换句"
+          ],
+          "limits": [
+            "只覆盖 IJRMMS/RMRE/TUST 等岩石力学刊",
+            "不是 Nature 系列，勿混用",
+            "不含中文期刊体例"
+          ],
+          "take": [
+            "期刊特定术语与句式清单",
+            "改写必须给出理由的硬规矩"
+          ]
         }
       ],
       "protocol": [
@@ -477,7 +505,12 @@
         "SCI-Writing-Master",
         "paper-writer",
         "nature-writing"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.journal-profile",
@@ -561,6 +594,24 @@
             "先定期刊再定语言规则",
             "占位符登记未决项"
           ]
+        },
+        {
+          "skill": "nature-rockmech",
+          "verdict": "补强",
+          "best_at": [
+            "岩石力学与采矿英文刊的稿件诊断",
+            "目标期刊写作规范叠加层",
+            "逐条给出改写理由与替换句"
+          ],
+          "limits": [
+            "只覆盖 IJRMMS/RMRE/TUST 等岩石力学刊",
+            "不是 Nature 系列，勿混用",
+            "不含中文期刊体例"
+          ],
+          "take": [
+            "期刊特定术语与句式清单",
+            "改写必须给出理由的硬规矩"
+          ]
         }
       ],
       "protocol": [
@@ -629,7 +680,12 @@
         "scholar-journal",
         "paper-writing-studio",
         "nature-writing"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.review",
@@ -788,7 +844,12 @@
         "medical-review-writer",
         "chinese-medical-paper-writer",
         "SCI-Writing-Master"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.case-report",
@@ -939,7 +1000,12 @@
         "writing-medical",
         "chinese-medical-paper-writer",
         "SCI-Writing-Master"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.thesis",
@@ -1092,7 +1158,12 @@
         "thesis-writing-companion",
         "writing-chapters",
         "brainstorming-research"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.abstract",
@@ -1238,7 +1309,12 @@
         "chinese-medical-paper-writer",
         "scientific-writing",
         "prompts-collection"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.figure-table",
@@ -1390,7 +1466,12 @@
         "chinese-medical-paper-writer",
         "prompts-collection",
         "paper-writing-studio"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.discussion",
@@ -1542,7 +1623,12 @@
         "scientific-writing",
         "SCI-Writing-Master",
         "nature-writing"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.evidence",
@@ -1701,7 +1787,12 @@
         "intro-drafter",
         "paper-writer",
         "scholar-verify"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.citation",
@@ -1853,7 +1944,12 @@
         "SCI-Writing-Master",
         "writing-humanities",
         "literature-review"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.blueprint",
@@ -2005,7 +2101,12 @@
         "paper-writer",
         "benchmark-paper-template",
         "ars-academic-paper"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.submission",
@@ -2156,7 +2257,12 @@
         "scholar-journal",
         "nature-data",
         "clinical-reports"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.paper-workshop",
@@ -2320,7 +2426,12 @@
         "aris-paper-writing",
         "aris-paper-plan",
         "aris-auto-paper-improvement-loop"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "writing.claim-ledger",
@@ -2445,7 +2556,12 @@
           "instead_of": "verified",
           "why": "账本只记录证据强度，不能把图示趋势升格为定量结论"
         }
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     }
   ]
 }

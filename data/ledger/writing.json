@@ -1,6 +1,6 @@
 {
   "domain": "writing",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "entries": [
     {
       "dir": "aris-auto-paper-improvement-loop",
@@ -9,14 +9,16 @@
       "why": "改稿—复评节奏、只修阻断项与复评换会话三条进入工坊收尾段，轮次上限保留，评审后端改成可插拔报告。",
       "cards": [
         "writing.paper-workshop"
-      ]
+      ],
+      "source_excerpt": "Autonomously improve a generated paper via GPT-6-Astra xhigh review → implement fixes → recompile, for 2 rounds. Use when user says \"改论文\", \"improve paper\", \"论文润"
     },
     {
       "dir": "aris-deepxiv",
       "name": "aris-deepxiv",
       "verdict": "out-of-scope",
       "why": "DeepXiv 文献检索接口，属 literature 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Search and progressively read open-access academic papers through DeepXiv. Use when the user wants layered paper access, section-level reading, trending papers,"
     },
     {
       "dir": "aris-paper-plan",
@@ -25,7 +27,8 @@
       "why": "十阶段工坊的计划段直接取它的页数预算、主张—证据矩阵与图计划，状态机与 research_paper 工具把计划冻结成可核验的门禁。",
       "cards": [
         "writing.paper-workshop"
-      ]
+      ],
+      "source_excerpt": "Generate a structured paper outline from review conclusions and experiment results. Use when user says \"写大纲\", \"paper outline\", \"plan the paper\", \"论文规划\", or want"
     },
     {
       "dir": "aris-paper-write",
@@ -34,7 +37,8 @@
       "why": "分节写作与编译前检查进入工坊第 3～5 步；LaTeX 模板不必照搬，逐节写作顺序与引用核验保留。",
       "cards": [
         "writing.paper-workshop"
-      ]
+      ],
+      "source_excerpt": "Draft LaTeX paper section by section from an outline. Use when user says \"写论文\", \"write paper\", \"draft LaTeX\", \"开始写\", or wants to generate LaTeX content from a p"
     },
     {
       "dir": "aris-paper-writing",
@@ -42,29 +46,34 @@
       "verdict": "fused",
       "why": "五阶段流水线、venue 常量与 6/10 验收线被改写成宿主无关的十阶段状态机与六道门禁。",
       "cards": [
-        "writing.paper-workshop"
-      ]
+        "writing.paper-workshop",
+        "writing.claim-ledger"
+      ],
+      "source_excerpt": "Workflow 3: Full paper writing pipeline that goes from a narrative report to a polished, submission-ready PDF. Use when user says \"写论文全流程\", \"write paper pipelin"
     },
     {
       "dir": "aris-proof-orchestrator",
       "name": "aris-proof-orchestrator",
       "verdict": "out-of-scope",
       "why": "数学证明流水线，属 ideation 与理论工具",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Manage a stateful, run-directory-based proof project: continuation across runs, run-local source bookkeeping, manual GPT Pro handoff packages when a local attem"
     },
     {
       "dir": "aris-proof-writer",
       "name": "aris-proof-writer",
       "verdict": "out-of-scope",
       "why": "数学证明写作，不属论文写作域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Writes rigorous mathematical proofs for ML/AI theory. Use when asked to prove a theorem, lemma, proposition, or corollary, fill in missing proof steps, formaliz"
     },
     {
       "dir": "aris-render-html",
       "name": "aris-render-html",
       "verdict": "out-of-scope",
       "why": "Markdown 到 HTML 渲染工具，属 format 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Render an ARIS Markdown / JSON artifact (IDEA_REPORT, AUTO_REVIEW, KILL_ARGUMENT, PAPER_PLAN, research-wiki state, etc.) into a single-file HTML view designed f"
     },
     {
       "dir": "aris-result-to-claim",
@@ -73,14 +82,16 @@
       "why": "结果到主张的四档判定与证据锚点字段是账本卡主干；research_paper action=ledger 负责机械判读。",
       "cards": [
         "writing.claim-ledger"
-      ]
+      ],
+      "source_excerpt": "Use when experiments complete to judge what claims the results support, what they don't, and what evidence is still missing. Codex MCP evaluates results against"
     },
     {
       "dir": "aris-writing-systems-papers",
       "name": "aris-writing-systems-papers",
       "verdict": "index-only",
       "why": "写作方法与本域卡重叠，未单列为成员；保留全文供比对语体与结构",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Paragraph-level structural blueprint for 10-12 page systems papers targeting OSDI, SOSP, ASPLOS, NSDI, and EuroSys. Provides page allocation, paragraph template"
     },
     {
       "dir": "ars-academic-paper",
@@ -89,7 +100,8 @@
       "why": "多模式写作编排思路进蓝图卡兜底，具体流水线模板不搬",
       "cards": [
         "writing.blueprint"
-      ]
+      ],
+      "source_excerpt": "12-agent academic paper writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebut"
     },
     {
       "dir": "benchmark-paper-template",
@@ -98,21 +110,24 @@
       "why": "引言六段与五柱结构进蓝图卡，仅限 benchmark 类论文",
       "cards": [
         "writing.blueprint"
-      ]
+      ],
+      "source_excerpt": "Structures Benchmark and Evaluation papers using the five-pillar framework (Research Gap, Construction Pipeline, Evaluation Framework, Empirical Findings, optio"
     },
     {
       "dir": "bgpt-paper-search",
       "name": "bgpt-paper-search",
       "verdict": "deprecated",
       "why": "依赖付费 MCP 与外部检索服务，无法作为本地可复现流程",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Searches BGPT scientific papers by topic or DOI and retrieves claim-level evidence extracted from full text, including experiments, reported statistics, scope,"
     },
     {
       "dir": "biomedical-sci-manuscript",
       "name": "biomedical-sci-manuscript",
       "verdict": "index-only",
       "why": "草稿顺序与 NLM 编号已成英文卡默认做法，整篇流程依赖 PubMed E-utilities",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Create SCI manuscript drafts for biomedical Methods/Results material across three study types: bioinformatics, clinical medicine, and basic biomedical research."
     },
     {
       "dir": "brainstorming-research",
@@ -121,7 +136,8 @@
       "why": "开题六问与研究问题收敛进学位论文卡兜底",
       "cards": [
         "writing.thesis"
-      ]
+      ],
+      "source_excerpt": "Use before writing any paper - clarifies paper type, discipline, topic, methodology, and chapter structure through natural dialogue"
     },
     {
       "dir": "chinese-medical-paper-writer",
@@ -137,6 +153,12 @@
         "writing.figure-table",
         "writing.discussion",
         "writing.citation"
+      ],
+      "source_excerpt": "中文医学期刊论文写作助手（chinese-medical-paper-writer）。中文医学期刊论文（中华医学会系列期刊模板）撰写、润色、参考文献规范化与完整投稿包生成。撰写类任务必须先做\"前置问答环节\"（篇幅、重点论述内容、参考文献数量质量、目标期刊、作者信息），并充分阅读知识库与网络的相关文献（综述≥30篇/论著",
+      "borrowedBy": [
+        "format.figtable",
+        "format.intext-cite",
+        "format.submission-package"
       ]
     },
     {
@@ -147,14 +169,16 @@
       "cards": [
         "writing.case-report",
         "writing.submission"
-      ]
+      ],
+      "source_excerpt": "Creates safety-bounded draft structures and runs local deterministic checks for clinical case, diagnostic, trial, safety, and aggregate research reports. Use on"
     },
     {
       "dir": "clinicaltrials-database",
       "name": "clinicaltrials-database",
       "verdict": "out-of-scope",
       "why": "临床试验注册库检索，属 literature 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Query ClinicalTrials.gov via API v2. Search trials by condition, drug, location, status, or phase. Retrieve trial details by NCT ID, export data, for clinical r"
     },
     {
       "dir": "cover-letter",
@@ -163,6 +187,11 @@
       "why": "五段附信与主张对齐检查进投稿包卡主用",
       "cards": [
         "writing.submission"
+      ],
+      "source_excerpt": "Submission cover-letter assistant for existing LaTeX manuscripts. Use to generate, optimize, align-check, preflight, and journal-fit-check cover letters against",
+      "borrowedBy": [
+        "format.journal-fit",
+        "format.submission-package"
       ]
     },
     {
@@ -172,7 +201,8 @@
       "why": "证据台账、段落蓝图与反枚举门槛进证据链卡主用",
       "cards": [
         "writing.evidence"
-      ]
+      ],
+      "source_excerpt": "Use when writing or revising Introduction, Related Work, background, literature synthesis, or any section where references must drive claims"
     },
     {
       "dir": "intro-drafter",
@@ -181,21 +211,24 @@
       "why": "六段式引言与挑战-模块映射进证据链卡补强",
       "cards": [
         "writing.evidence"
-      ]
+      ],
+      "source_excerpt": "Drafts the Introduction prose for a technical paper, guided internally by a six-paragraph flowchart: background and running example, existing limitations, probl"
     },
     {
       "dir": "lab-report-writer",
       "name": "lab-report-writer",
       "verdict": "deprecated",
       "why": "缺真实数据时默认生成模拟数据且不标注来源，违反不编造铁律",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Generate complete, template-aware lab reports for any course from experiment task books, related files, report templates, sample finished reports, raw data, cou"
     },
     {
       "dir": "latex-paper-en",
       "name": "latex-paper-en",
       "verdict": "index-only",
       "why": "LaTeX 编译与模块路由属 format 域，本域只借其分节思路",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "English LaTeX assistant for existing .tex journal or conference papers. Use for compile repair, venue formatting, bibliography/citation checks, section writing,"
     },
     {
       "dir": "latex-thesis-zh",
@@ -204,14 +237,16 @@
       "why": "模块串行顺序、盲审与规范终检进学位论文卡主用",
       "cards": [
         "writing.thesis"
-      ]
+      ],
+      "source_excerpt": "中文 LaTeX 学位论文助手，面向已有 .tex 硕博论文工程与学位论文评阅书：编译诊断、GB/T 7714、模板识别、结构/格式/公式断行、术语一致性、逻辑与文献综述、方法/工程应用章、标题优化、去 AI 味、主张前置（自我削弱/免责句后置）检查、单元润色与漂移核对、盲审隐匿、对照学校规范逐项终检；评阅意见整理、逐"
     },
     {
       "dir": "literature-monitor-skills",
       "name": "literature-monitor-skills",
       "verdict": "out-of-scope",
       "why": "期刊与预警监控，属 literature 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Monitor when scholarly articles first become visible to readers on official journal or publisher surfaces—such as ASAP, Online First, Early View, Advance Articl"
     },
     {
       "dir": "literature-review",
@@ -221,6 +256,10 @@
       "cards": [
         "writing.review",
         "writing.citation"
+      ],
+      "source_excerpt": "Conducts systematic, scoping, and narrative literature reviews using PubMed, arXiv, bioRxiv, Semantic Scholar, and other appropriate sources. Use for research s",
+      "borrowedBy": [
+        "literature.screen-prisma"
       ]
     },
     {
@@ -230,14 +269,16 @@
       "why": "中文综述 3000～5000 字配额与章节字数进综述卡",
       "cards": [
         "writing.review"
-      ]
+      ],
+      "source_excerpt": "专门用于快速完成医学综述的工作流引擎。只要用户需求涉及“写医学综述”“写文献综述”“基于 PubMed 写 review”或类似任务，请直接使用本技能。此版本只保留快速模式：大纲构建 → 主题总检索 → 连续写作 → 章节校验 → 合并定稿 → 引用格式化。 Do NOT trigger for casual quer"
     },
     {
       "dir": "nature-academic-search",
       "name": "nature-academic-search",
       "verdict": "out-of-scope",
       "why": "文献检索路由，属 literature 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Search literature across sources, verify or manage citations, and build MeSH strategies or citation-impact audits. Use for 文献检索、引文核对、参考文献管理、严格他引 and evidence-ba"
     },
     {
       "dir": "nature-data",
@@ -246,28 +287,43 @@
       "why": "数据集七类访问路线与 FAIR 审计进投稿包卡数据声明",
       "cards": [
         "writing.submission"
-      ]
+      ],
+      "source_excerpt": "Draft or audit manuscript Data/Code Availability statements, dataset access routes, repository plans, and FAIR metadata. Use for 数据可用性声明、数据共享、数据仓库选择 and dataset"
     },
     {
       "dir": "nature-paper-to-patent",
       "name": "nature-paper-to-patent",
       "verdict": "out-of-scope",
       "why": "专利撰写流程，不属论文写作",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Turn research papers or inventor materials into evidence-grounded Chinese invention patent drafts and technical disclosures. Use for 技术交底书、专利撰写、现有技术对比 and Chine"
+    },
+    {
+      "dir": "nature-rockmech",
+      "name": "nature-rockmech",
+      "verdict": "fused",
+      "why": "岩石力学与采矿工程英文刊（IJRMMS/RMRE/TUST/IJMST/JRMGE）稿件诊断与改写叠加层；明确不是 Nature 系列。",
+      "cards": [
+        "writing.journal-profile",
+        "writing.en-sci"
+      ],
+      "source_excerpt": "NOT for Nature-portfolio targets. This is an overlay for English-language rock-mechanics and mining-engineering journals (IJRMMS, RMRE, TUST, IJMST, JRMGE); the `nature-` prefix is this repository's n"
     },
     {
       "dir": "nature-shared",
       "name": "nature-shared",
       "verdict": "index-only",
       "why": "内部共享支撑包，没有面向用户的写作方法",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Internal shared-reference support package for installed Nature Skills, including nature-writing, nature-polishing, nature-response, nature-reader, and nature-pa"
     },
     {
       "dir": "nature-social-science",
       "name": "nature-social-science",
       "verdict": "index-only",
       "why": "写作方法与本域卡重叠，未单列为成员；保留全文供比对语体与结构",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "社会科学及相邻学科学术写作与选题论证工作台，覆盖选题构思、文献梳理、论证组织、学术表达四大要素。Use for 找论文题目/研究问题、把兴趣或宽泛主题变成可讨论的研究方向、文献综述与领域版图、区分\"研究少\"与真正未决的知识问题、设计证据路线与主张边界、新颖性审计与\"审稿人2\"式攻击、博士/论文可行性评估、导师沟通话术、"
     },
     {
       "dir": "nature-writing",
@@ -278,21 +334,27 @@
         "writing.en-sci",
         "writing.journal-profile",
         "writing.discussion"
-      ]
+      ],
+      "source_excerpt": "Draft or restructure scientific manuscript arguments, sections, and initial-submission materials from author-provided evidence. Use for 论文写作、章节起草、论证重构、正文压缩、首次投稿"
     },
     {
       "dir": "paper-2-web",
       "name": "paper-2-web",
       "verdict": "out-of-scope",
       "why": "论文转网站与海报，属 format 与 figures 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "This skill should be used when converting academic papers into promotional and presentation formats including interactive websites (Paper2Web), presentation vid"
     },
     {
-      "dir": "paper-checker__skillhub",
+      "dir": "paper-checker",
       "name": "paper-checker",
       "verdict": "index-only",
       "why": "被 polish 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "论文查重与AI率检测工具，支持中文英文论文查重、AI率检测、降重和降AI率处理。用于：(1)上传论文文件进行查重和AI率检测 (2)生成详细的重复率和AI率报告 (3)对高重复率内容进行降重改写 (4)对高AI率内容进行降AI率处理。不需要API key，直接能用。",
+      "borrowedBy": [
+        "polish.audit"
+      ]
     },
     {
       "dir": "paper-orchestration",
@@ -301,15 +363,20 @@
       "why": "章节架构表、任务包与能力审计进蓝图卡主用",
       "cards": [
         "writing.blueprint"
-      ]
+      ],
+      "source_excerpt": "Use when a research-writing task spans multiple sections, medium-sized revisions, full-paper drafting, or repeated quality failures"
     },
     {
-      "dir": "paper-revision-sop__skillhub",
+      "dir": "paper-revision-sop",
       "name": "paper-revision-sop",
       "verdict": "fused",
       "why": "超长句与同型句判据进语体卡，意见分级作为改写门槛",
       "cards": [
         "writing.zh-voice"
+      ],
+      "source_excerpt": "学术论文润色修改全流程SOP。从审稿意见解析、论文全息诊断、可视化批注生成、分级改写执行到终审自检的完整闭环。当用户需要根据期刊审稿意见修改论文、需要论文润色、需要去AI味、需要学术写作规范检查时触发。典型触发：\"修改这篇论文\"\"根据审稿意见润色\"\"去AI味\"\"按期刊要求压缩字数\"\"帮我看看这篇论文能不能通过\"。",
+      "borrowedBy": [
+        "polish.audit"
       ]
     },
     {
@@ -321,8 +388,10 @@
         "writing.zh-imrad",
         "writing.en-sci",
         "writing.evidence",
-        "writing.blueprint"
-      ]
+        "writing.blueprint",
+        "writing.claim-ledger"
+      ],
+      "source_excerpt": "Drafts publishable paper prose from the author's own materials, from a single paragraph to a full manuscript, across STEM and non-STEM fields. Every factual cla"
     },
     {
       "dir": "paper-writing-studio",
@@ -332,7 +401,8 @@
       "cards": [
         "writing.journal-profile",
         "writing.figure-table"
-      ]
+      ],
+      "source_excerpt": "Use this academic writing skill to polish or translate academic writing with an explicit Nature, IEEE, Elsevier, or neutral profile. Selects a profile by explic"
     },
     {
       "dir": "prompts-collection",
@@ -343,49 +413,56 @@
         "writing.zh-voice",
         "writing.abstract",
         "writing.figure-table"
-      ]
+      ],
+      "source_excerpt": "Use for translation, polishing, or de-AI-ification of academic text - provides ready-to-use prompt templates"
     },
     {
       "dir": "qinyan-paper-analysis",
       "name": "qinyan-paper-analysis",
       "verdict": "deprecated",
       "why": "需 API key 并上传全文，且不产出可复用写作方法",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "沁言学术论文分析 - 对单篇学术论文进行深度分析解读，提取研究目标、方法论、主要发现和研究限制。通过沁言学术OpenAPI的analyze接口实现。触发词：论文分析、论文解读、分析论文、paper analysis、analyze paper、论文解析"
     },
     {
       "dir": "research-lookup",
       "name": "research-lookup",
       "verdict": "deprecated",
       "why": "依赖外部 API key（PARALLEL/OPENROUTER），离线不可用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Compiles current scholarly evidence for a scientific manuscript or research brief when the user explicitly asks to gather literature, references, background evi"
     },
     {
       "dir": "research-paper-writing",
       "name": "research-paper-writing",
       "verdict": "index-only",
       "why": "写作方法与本域卡重叠，未单列为成员；保留全文供比对语体与结构",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Improve academic paper writing quality for ML/CV/NLP-style papers with clear section structure, paragraph flow, and reviewer-facing presentation. Use when draft"
     },
     {
       "dir": "research-writing-assistant",
       "name": "research-writing-assistant",
       "verdict": "index-only",
       "why": "写作问答式辅助，方法与现有卡重复且次之",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Use when writing academic papers, theses, or research articles - supports brainstorming, chapter writing, literature review, and LaTeX output"
     },
     {
       "dir": "scholar-evaluation",
       "name": "scholar-evaluation",
       "verdict": "out-of-scope",
       "why": "稿件评审打分，属 review 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Provides qualitative-first, evidence-traceable developmental review of scholarly works and audit low-stakes research-assessment rubrics with optional local qual"
     },
     {
       "dir": "scholar-hypothesis",
       "name": "scholar-hypothesis",
       "verdict": "out-of-scope",
       "why": "假说生成与理论推演，属 ideation 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Develop theoretically grounded hypotheses and draft publication-ready Theory sections. Covers puzzle framing (5 types: anomaly, contradiction, extension, mechan"
     },
     {
       "dir": "scholar-journal",
@@ -395,6 +472,11 @@
       "cards": [
         "writing.journal-profile",
         "writing.submission"
+      ],
+      "source_excerpt": "Format, select, and prepare a manuscript for journal submission. 5 modes: FULL-PACKAGE (structure audit + checklist + cover letter + open science), FORMAT-CHECK",
+      "borrowedBy": [
+        "format.journal-fit",
+        "format.submission-package"
       ]
     },
     {
@@ -402,14 +484,21 @@
       "name": "scholar-openai",
       "verdict": "out-of-scope",
       "why": "调用 Codex CLI 外部代理审稿，属 review 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "External review via OpenAI Codex CLI agents. Spawns multiple parallel Codex agents (codex exec) to independently review analysis scripts, verify manuscript-to-o"
     },
     {
       "dir": "scholar-respond",
       "name": "scholar-respond",
       "verdict": "index-only",
       "why": "被 review 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Simulate peer review, draft point-by-point responses to reviewer comments, revise a manuscript, plan a resubmission to a new journal after rejection, or write a",
+      "borrowedBy": [
+        "review.appeal",
+        "review.rebuttal",
+        "review.revise"
+      ]
     },
     {
       "dir": "scholar-verify",
@@ -418,14 +507,16 @@
       "why": "主张-证据-结果三方核对进证据链卡兜底",
       "cards": [
         "writing.evidence"
-      ]
+      ],
+      "source_excerpt": "Two-stage verification of analysis-to-manuscript consistency using a 4-agent panel. Stage 1: Compare raw analysis outputs (CSVs, HTML tables, figure files) agai"
     },
     {
       "dir": "scholar-write",
       "name": "scholar-write",
       "verdict": "index-only",
       "why": "社科英文分节与字数预算与英文卡重叠，其证据台账依赖自有写作日志",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Draft, revise, or polish any section of a social science manuscript — Introduction, Theory, Methods, Results, Discussion, Abstract, or full paper. Saves draft s"
     },
     {
       "dir": "sci-writing-master",
@@ -439,14 +530,16 @@
         "writing.abstract",
         "writing.discussion",
         "writing.citation"
-      ]
+      ],
+      "source_excerpt": "顶级 SCI 医学论文写作与润色 skill。基于 249+ 篇近五年 Lancet/JAMA/NEJM/BMJ/Cell/Nature 级 顶刊论文逐篇精读提炼，覆盖 19 种论文类型的写作标准（§1–§19；其中 §19.11 危重症七大治疗域、 §19.12 ICU 支持治疗、§19.13 ICU 临床 RCT/"
     },
     {
-      "dir": "scientific-graphical-abstract-skill__skillhub",
-      "name": "scientific-graphical-abstract-skill__skillhub",
+      "dir": "scientific-graphical-abstract-skill",
+      "name": "scientific-graphical-abstract-skill",
       "verdict": "deprecated",
       "why": "图形摘要属 figures 域且依赖图像生成服务",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "> **AI-Powered Scientific Visualization Tool** - Generate editable graphical abstracts for research papers"
     },
     {
       "dir": "scientific-writing",
@@ -458,14 +551,19 @@
         "writing.abstract",
         "writing.figure-table",
         "writing.discussion"
-      ]
+      ],
+      "source_excerpt": "Drafts, revises, and audits scientific manuscripts or reports with explicit evidence provenance, reporting-guideline coverage, authorship accountability, confid"
     },
     {
       "dir": "sepia",
       "name": "sepia",
       "verdict": "index-only",
       "why": "被 polish 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Make AI-generated writing read as human-written, in fiction and in professional prose. Repairs the narrative architecture of fiction and stories (based on Story",
+      "borrowedBy": [
+        "polish.voice"
+      ]
     },
     {
       "dir": "style-journal-rewrite",
@@ -474,37 +572,45 @@
       "why": "三边界与路径 A/B/C 进选刊卡主用",
       "cards": [
         "writing.journal-profile"
-      ]
+      ],
+      "source_excerpt": "按目标文风或目标期刊格式改写初稿。用户说\"改成XX风格\"\"仿照这个味道\"\"按XX期刊格式整理\"\"参考这篇格式改\"时触发。输入可为 .docx / .md / .txt 或对话文本。"
     },
     {
-      "dir": "thesis-writing-companion__skillhub",
+      "dir": "thesis-writing-companion",
       "name": "thesis-writing-companion",
       "verdict": "fused",
       "why": "十阶段地图与四步交互进学位论文卡补强",
       "cards": [
         "writing.thesis"
-      ]
+      ],
+      "source_excerpt": "论文写作全流程助手。覆盖从选题、开题、文献综述、研究方法、写作、修改润色、查重与 AIGC 检测、答辩到发表的完整论文生命周期；支持多语言（中文 / English / 日本語 / 한국어 / Français / Deutsch / Español / Português / Русский / العربية /"
     },
     {
       "dir": "typst-paper",
       "name": "typst-paper",
       "verdict": "index-only",
       "why": "被 format 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Typst paper assistant for existing .typ manuscripts in English or Chinese. Use for compile/export diagnosis, venue formatting, BibTeX/Hayagriva checks, grammar,",
+      "borrowedBy": [
+        "format.typeset"
+      ]
     },
     {
       "dir": "using-research-writing",
       "name": "using-research-writing",
       "verdict": "index-only",
       "why": "入口索引类技能，只做路由不给具体方法",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Use when starting any research writing task - establishes workflow and routes to appropriate skills"
     },
     {
       "dir": "vibe-research-workflow",
       "name": "vibe-research-workflow",
       "verdict": "index-only",
       "why": "工作流编排思路已被蓝图卡覆盖，未提供独立阈值",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Guides AI-assisted research across three sub-flows, Vibe Coding, Vibe Figure, and Vibe Writing, with behavioural rules that keep the user in charge of academic"
     },
     {
       "dir": "writing-chapters",
@@ -514,7 +620,8 @@
       "cards": [
         "writing.zh-imrad",
         "writing.thesis"
-      ]
+      ],
+      "source_excerpt": "Use when writing paper chapters - requires completed brainstorming, writes one chapter at a time with user confirmation"
     },
     {
       "dir": "writing-core",
@@ -523,7 +630,8 @@
       "why": "禁用词表与段落结构进语体卡主用",
       "cards": [
         "writing.zh-voice"
-      ]
+      ],
+      "source_excerpt": "Use when writing or revising academic papers, especially Chinese journal manuscripts, that need natural prose, de-AI-ification, Markdown formatting, or quality"
     },
     {
       "dir": "writing-humanities",
@@ -532,7 +640,8 @@
       "why": "古籍与译著条目体例进引文卡补强",
       "cards": [
         "writing.citation"
-      ]
+      ],
+      "source_excerpt": "Use when writing humanities or social science papers - provides discipline-specific writing guidance"
     },
     {
       "dir": "writing-medical",
@@ -542,7 +651,8 @@
       "cards": [
         "writing.zh-imrad",
         "writing.case-report"
-      ]
+      ],
+      "source_excerpt": "Use when writing medical, biological, or clinical research papers - provides IMRaD structure and reporting guidelines"
     }
   ]
 }

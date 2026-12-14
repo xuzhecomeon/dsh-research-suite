@@ -1,3 +1,127 @@
+## [4.2.0] - 2026-12-14
+
+对照《dsh-research-suite v4.1.0 全面评估报告》的 7 个 A 级、15 个 B 级、5 个 C 级问题逐条落地。**破坏性**：门禁证据必须由检查器现签、`research_review` 的 `kind` 改枚举、四个核验工具加工作区边界、`research_run` 的 `previewHash` 不再当令牌用。代码与文档里的「v4.2（评估报告 X-n）」注释即本条目的对应位置。
+
+### A 级：阻断发布（7 项）
+
+- **A-1 门禁证据可伪造**：`research_paper action=gate` 的 `evidence` 只认一次性凭证——检查器（`lint`/`ledger`/`review`/`figures`/`compile`）真跑通过后在进程内 mint 一个令牌，5 分钟过期、消费即删；手写 evidence 无凭证一律拒绝，并提示该先跑哪个工具。四个门（claims/figures/manuscript/citations）不再能靠一句 `result=passed` 蒙过。
+- **A-2 外部评审可伪装**：`research_review` 的判定来源 `kind` 收紧为枚举 `external-human` / `external-model` / `external-tool`，删掉靠 `/reviewer/` 字样猜测的正则；新增通道判定——报告文件必须真实存在、不是本包工具自己产出、落盘沉淀 ≥60 秒，三条不全即判不通过。
+- **A-3 无文献表也 passed**：`citations` 门禁在稿件没有参考文献表时不再判 passed，改为 `blocked` 并指出缺什么。
+- **A-4 figures 门禁不检查是不是图**：校验产物扩展名与可解码性，纯文本改名成 `.png` 会被拦。
+- **A-5 记账跨项目污染**：`recordGate` 以 projectRoot 为键落盘，另一个项目的历史门禁记录不再出现在当前项目账上。
+- **A-6 可读工作区外任意文件**：`research_kb_read` / `research_paper` / `research_project` 统一做 realpath 复核 + `isInside` 边界检查，`../` 与符号链接逃逸都被拦。
+- **A-7 语料体积与许可**：新增 `docs/ASSETS.md`（体积构成、逐域资产表、许可现状、精简安装路径、为什么不做大规模裁剪）；新增 `scripts/prune-corpus.mjs` 支持 `--list` / `--drop=<域,域> [--yes]` / `--restore`，只删 `knowledge/skills/<域>/`，删 toolbox+slides 约省 12.6 MB；`docs/LICENSE-AUDIT.md` 明确 570 篇里完整声明 2 篇、部分 269 篇、无声明 299 篇，并给出「补署名/换自有文本/剔除」三条处置建议，不假装已获授权。
+
+### B 级：影响正确性（15 项）
+
+- **B-1 `signalOk` 死变量**：误接管率偏高的根因——该变量算完从未参与判定。现真正接入接管判定，`eval-match --strict` 的误差回到评测数字。
+- **B-2 意图模式层不在防污染检查内**：`data/intent-patterns.json` 的 99 条字面文本纳入泄漏检查（此前只查 `match-rules.json` 的 cues，而 cues 自 v5 起已移除）。
+- **B-3 `phi` 关键词误伤**：PHI 扫描改为词边界 + 上下文匹配，`phi <- ...`、`dphi`、`phi_minus` 这类正当 R 代码不再被拦。
+- **B-4 `allowPhi` 与文档不符**：参数说明写明它只放行「脚本引用的数据文件表头扫描」，脚本正文里的敏感路径关键词不放行；`SECURITY.md` 同步。
+- **B-5 写路径静态护栏可被变量绕过**：护栏从「匹配字面路径」改为「提取赋值来源 + 追踪变量」，R/Python 两套实现对齐；`write.csv(x, f)` 中 `f` 由 `paste0` 拼出的目标同样纳入判定。
+- **B-6 `research_playbook` 分页截断协议**：融合协议改为一页返回（正文不再被 6000 字符砍掉），需要细节时用 `page` 显式翻页。
+- **B-7 `references/09` 与策略段矛盾**：被移走的「科研技能索引」与「自动调用工作流」两份规范从包内移除，`references/` 变为 7 份，策略段与 `research_standard` 的口径统一。
+- **B-8 `references/06`/`07` 脱敏不彻底**：两份规范里的机构名、科室、人名全部替换为占位，实测不再命中「医院/大学/科室/姓名/住院号」等关键词。
+- **B-9 README 中英数字不一致**：`scripts/sync-docs.mjs` 的陈旧串扫描从「只查技能数与能力卡数」扩到资产文件数、资产体积、解包体积/文件数、规范份数；中英两份 README 同步为实测值。
+- **B-10 `policy.note` 阈值不符**：策略里的 note 改为从 `data/exec-policy.json` 的实值渲染，同域阈值可在该文件按域覆盖。
+- **B-11 deprecated/out-of-scope 仍可检索**：`research_catalog` 与 `research_kb_read` 默认只返回在用条目，判 `deprecated` / `out-of-scope` 的必须显式 `includeInactive:true` 才能查到，且返回里带判定理由。
+- **B-12 8 张 ideation 卡 runbook=null 被算合规**：`blind-run --all` 把 `runbook=null` 单列成「纯判断卡」，不再计入合规数，汇总里单独计数。
+- **B-13 `research_playbook` 缺 data 域**：`domain` 参数补 `data`，11 个域齐全。
+- **B-14 `previewHash` 冒充令牌**：参数不再标「已废弃」，明确它是预览内容的指纹（防改码重放），一次性确认凭证只认 `consentToken`。
+- **B-15 `exec-policy.json` note 误导**：note 写明调用参数（`allowPhi`/`keep`/`exportTo`/`consentToken`）只能限定单次执行的写入与导出，开不了执行；要开必须改文件并重启。
+
+### C 级：工程卫生（5 项）
+
+- **C-1 中文文件名乱码**：包内 11 个中文文件名改 ASCII（例：`86篇生成论文清单.csv` → `86-generated-papers.csv`、`放置说明.txt` → `README-placement.txt`），引用同步。
+- **C-2 `checkText` O(n²)**：长文本检查改单遍扫描，1 MB 文档耗时降到线性量级。
+- **C-3 `loadPaper` 无缓存**：与 `loadDocx` / `loadLit` 一致，按文件 mtime+size 缓存解析结果。
+- **C-4 `verify-dsh-compat.mjs` 静默 exit 0**：找不到 DSH 时明确报错退出（非 0），CI 不会再把它当通过。
+- **C-5 `scripts/` 是否随包**：保留在 `files` 白名单里。理由写在 `docs/ASSETS.md`——README 让用户跑 `node scripts/verify-*.mjs` 自检、`prune-corpus.mjs` 是精简安装入口，不发布就等于给了不存在的手册；体积代价约 0.4 MB，已计入 47.01 MB 的解包体积。
+
+### 数据修复（本轮新发现，评估报告未列）
+
+- **catalog 里 26 条技能的 `dir` 被写成 `<slug>__skillhub`**（入库去重时的碰撞名），而磁盘资产目录是 `<slug>__assets`，导致这 26 个技能「有原文、有资产、catalog 里查不到」，`verify-package` 报「26 个未被 catalog 声明的资产目录」。`dir` 改回真实目录名，`scientific-visualization-3` / `docx-2` 两组同名按 `-v2` slug 消歧（与 `knowledge/FUSION.md` 的约定一致），账本与 `data/corpus-triage.json` 同步。
+- **这 26 条技能的 `assets` 记成 `included:false / 0 文件`**：按磁盘重算回填 84 个文件、0.36 MB，带资产技能数 307 → 333，与 FACTS 对齐。
+- **`figures.scientific-visualization` 缺 `borrowedBy`**：`format.figtable` 跨域借用该技能却无法双向追溯，已回填。
+- **`package.json` 的 `files` 漏了 `scripts`**：发布后 profile 里没有脚本目录，`verify-*.mjs` 与 `prune-corpus.mjs` 都不在包里，已补。
+- 删除环境垃圾 `knowledge/skills/figures/scientific-illustrator-agent__assets/.venv`（260 KB 虚环境残留，技能正文未引用）。
+
+### 文档
+
+- 新增 `docs/ASSETS.md`（体积构成、逐域资产表、许可现状与处置建议、精简安装、自检命令）。
+- `scripts/sync-docs.mjs` 改为直接从磁盘统计资产（原口径取 catalog 快照，与磁盘差 84 个文件）；FACTS 表新增「无 runbook 的卡」一行，避免生成时被冲掉。
+- `docs/FACTS.md` 全量重算：570 源技能 / 333 带资产 / 3,282 资产文件 / 33.59 MB / 107 能力卡（99 带 runbook、8 张纯判断卡）/ 16 工具。
+
+## [4.1.0] - 2026-12-14
+
+外部技能融合 + 专家评审方案落地 + ScientistTwo 官方资料包并入。**破坏性**：门禁只认证据、执行出厂关闭、工具输出改结构化信封、历史 state.json 的声明式门禁作废。
+
+> 版本号说明：本轮原按 5.0.0 迭代，因 5.0.0 从未对外发布，按用户要求把发布号定为 **4.1.0**；树内文档与注释里的「v5」是本代改动的内部代号。
+
+### 融合（ScientistTwo 官方资料包，新增 2 条源技能）
+
+- `scientist-two`（ideation 域，tier core）：Google Cloud AI Research 与滑铁卢大学的自主科研多智能体框架（arXiv:2609.19644）方法与结果速查——六阶段流水线、107 题基准实测数字（86/107 取得进展、相对人类 SOTA 平均 +25.2%、四项完整性审计全过）、四条局限与不可外推边界。资产：论文全文文本（246 KB）+ 项目网站文本（index.html / CSS / JS / Apache-2.0 许可）。
+- `scientist-two-generated-papers`（literature 域，tier support，账本判 index-only）：项目网站随仓库发布的 86 篇 AI 生成论文的提取文本（8 个方向、4.83 MB）+ 清单 CSV。**只作样例与核验练习材料，不进能力卡、不得当作领域证据引用**。
+- 能力卡补强 4 张（成员 verdict 均为「补强」，成员数未超上限）：`ideation.topic`(5→6)、`ideation.design`(5→6)、`review.rebuttal`(4→5)、`review.audit`(4→5)；跨域借用在 ideation 账本写 `borrowedBy`。
+- 语料规模：568 → 570 条源技能、331 → 333 个带资产技能、3,243 → 3,337 个资产文件（28.47 → 33.85 MB）。
+- **二进制材料未随包**：25 MB 论文 PDF、224.62 MB 的 86 篇论文 PDF、18.71 MB 演示视频与图片均未打进插件，只并入文本内容。
+
+### 融合（新增 17 条源技能，0 删除，2 处同名消歧）
+
+- scientific-agent-skills（11 条）：iso-standards-readiness、dhdna-profiler、autoskill、fictiv、get-available-resources、market-research-reports、modal、pi-agent、pufferlib、transformers、usfiscaldata
+- DeepPaperNote（4 条）：deeppapernote、organize-wiki、paper-glossary、research-memory
+- academic-humanizer（1 条）：academic-humanizer
+- nature-skills（1 条）：nature-rockmech
+- Research-Paper-Writing-Skills：**不新增条目**，按「优劣对比后合并」并入既有能力卡与 SOP（写作七段式、主张账本、审稿收敛），避免同质技能堆叠
+- 8 个科研向新技能写进能力卡成员并给出判定（均为「补强」）：writing.journal-profile、writing.en-sci、polish.deai、polish.en、polish.voice、literature.close-read、literature.library、format.final-delivery
+- 语料规模（外部技能包部分）：551 → 568 条源技能、314 → 331 个带资产技能、2,593 → 3,243 个资产文件（28.47 MB）；107 张能力卡全部补 runbook（8 张 ideation 卡显式 null）；账本与 catalog 双向对账
+
+### Breaking
+
+- **门禁证据化**（改动一）：`research_paper action=gate` 不再接受 `result=passed`，只接受 `evidence={checker,verdict,artifactHash?,artifact?}`；`ledger`/`lint`/`review` 判 PASS 时自动记账；`setStage` 删除 `force` 旁路，draft 及以上全部硬拦；`review` 门禁要求报告标记外部评审来源与 ISO 时间戳；读档时无 evidence 的历史 passed 一律降回 pending **并落盘**。
+- **执行出厂关闭**（改动二）：`data/exec-policy.json` 的 `run.enabled=false`、`requireConsent=true`、`cleanup=true`；`research_run` 改为「预览 → 带 previewHash + 一次性 consentToken 确认 → 执行 → 默认删除执行目录」，令牌 30 分钟过期、用过即废；确认阶段先报策略违规再查令牌（被拦的脚本不会被说成「令牌问题」）。
+- **工具输出结构化**（改动十二）：16 个工具统一返回信封 `{ok, code, message, hint, retryable, text, data?, page?}`，`output.schema` 为 JSON Schema；长输出默认 6000 字符分页（offset/limit）；`data` 超 20000 字符丢弃。
+- **DOI 三态**（改动五）：404 不再是「通过」，`compareDoi` 返回 `ok:false + status:unverifiable + reason:not_found`，工具层文案统一为「未核验，不得据此断言引文无误」；`verified` 至少要有一个 exact 字段。
+- `research_project` 加乐观锁（`expectedUpdatedAt`），冲突返回 `conflict`/`patch_required`；路径判定先 realpath 再 isInside。
+- 移除 `engines.dsh` 与 `@deepseek-ai/dsh` peer，改用 `dsh.testedWith`（0.2.0-rc.2 / 0.3.0-rc.1）+ `dsh.compatNote`。
+
+### 宿主兼容
+
+- 0.2.x 与 0.3.x 双版本**真实装载验证**（`scripts/verify-dsh-compat.mjs`）：11 技能 + 16 工具注册、`output.schema` 过宿主 `assertSupportedJsonSchema`、系统提示段渲染、5 个探针工具端到端执行；0.3 额外跑通真实 `ctx.tools.execute` 管线。
+- 0.3 的 `systemPrompt.section` 默认对 text 做 `{{}}` 插值、未知引用直接 throw → 注册时带 `interpolate:false`，入口另有 `sanitizePromptText()` 兜底。
+- schema 关键字收敛到宿主白名单（`minimum/maximum/pattern` 等改写进 description）。
+
+### Fixed
+
+- **事实纠错**（改动十）：8 处医学与统计口径冲突全部统一——ACMG 外显率不再写死百分率、mg/dL→mmol/L 按待测物分子量给系数、无出处的 71%/58%/81–97% 标为示例数值、I² 不再决定模型选择（随机效应为默认）、MR 阈值统一 5e-8（1e-5 仅探索性）、推断统计必须用 R、全角标点写明引用编号方括号的半角例外、综述字数统一 3000～5000 字。新增 `scripts/check-conflicts.mjs`（零告警）。
+- 改动六：AI 套话里 4 条带字面省略号的死规则改为正则；引用上标检查降为提示（纯文本无法证明上标，要确认真实上标用 `research_docx audit`）。
+- 改动七：路由加意图模式层（99 条），test 集快照 top1 66.2% → 89.7%、top3 79.4% → 95.6%、域正确率 72.1% → 89.7%（局限见 docs/EVAL.md）。
+- 改动五：`research_doi_check` 的 `dois` 收数组或逗号字符串；`research_docx audit` 传 profile；`research_run` 加 `allowPhi`/`keep`/`exportTo`。
+- 账本反向对账（改动九）发现并修复 3 处同域成员未被认领。
+
+### 新增
+
+- `scripts/test-gate.mjs`（门禁证据契约验收，6 项）、`scripts/check-conflicts.mjs`（规则冲突扫描）、`scripts/blind-run.mjs`（能力卡盲执行清单）、`scripts/reconcile-corpus.mjs`（语料/账本/能力卡对账）、`scripts/sync-docs.mjs` + `docs/FACTS.md`（文档数字单一来源）、`scripts/test-security.mjs`（root 越界与符号链接穿越验收，8 项）、`scripts/audit-licenses.mjs` 重写（真 frontmatter 解析 + 五元组 + 资产 manifest + `--check`/`--strict`）。
+
+### Docs
+
+- README / README.zh-CN / ARCHITECTURE / PUBLISH / EVAL / SECURITY / CAPABILITY-SPEC 按 v5 口径重写；`verify-package` 新增陈旧串扫描（551、314、2,593、86.7%、七项检查、十阶段、7 个工具、v4.0.0、@3.2.1 等）。
+
+### Fixed（v5 收尾）
+
+- 改动十四尾项：`references/06`、`07` 脱敏——28 个 kb_id 全部换成 `KB_ID_PLACEHOLDER`、本机路径换成 `${USER_HOME}`、个人共享库标题与大小写示例改为通用写法；语料里两处写死用户名的路径（`ai-figure-studio`、`slidep-pptx-notes`）同步脱敏；`knowledge/sop/research-literature.md` 里 catalog 中已不存在的 `ima-skill`/`ima-mcp` 改为通用文献库路径。
+- 许可审计口径纠偏：旧文案「568 篇中 268 篇有许可/来源声明」高估了。严格口径（SPDX 有效 + 有 source_url + 有 author）下 declared 仅 1 篇（0.2%）、partial 268、undeclared 299，且无一篇带 source_url；README 两处已按实测改写。v4.1 并入两条 ScientistTwo 语料后重算：declared 2（0.4%）、partial 269、undeclared 299，1 篇带 source_url。
+- 改动十三尾项：`research_paper` 的 `root` 必须落在当前工作目录内，否则返回 `root_outside_workspace`（不创建任何文件）；`lib/core.js` 的 `resolveInside` 增加 realpath 复核，指向包外的软链/目录联接一律拒绝；`research_project` 20 并发 `set` 验收——带同一 `expectedUpdatedAt` 时 1 成功 19 conflict，遵循「先 get 再 set」协议时 20 条全部落盘。
+- 脱敏改动后 `knowledge/catalog.json` 的 2 条 `bytes` 与磁盘偏差（+4 字节）已对齐，`knowledge/stats.json` 的资产体积同步。
+- 去掉 README 里指向不存在 workflow 的 CI 徽章与「CI 在 ubuntu-latest + Node 24 上跑同一套」的段落——本发行包不含 `.github/workflows/ci.yml`（4.0.0 同样没有），专家改动十四第 4 条的 ci.yml 在本包不适用，已改为把 `audit-licenses --check` 串进 `npm run check`。
+
+### 已知问题
+
+- `signalOk` 计算后仍未接入判定链（死变量），本版未改。
+- 语料合规未按专家建议拆成受限包（保留自包含），理由与风险见 docs/LICENSE-AUDIT.md。
+- 许可审计（严格口径）显示 570 篇里只有 2 篇声明完整、1 篇带 source_url：公开发布前必须逐篇补署名、替换或剔除。
+- test 集不是完全盲测：意图模式在 dev 上设计，但看过 test 失败明细后拓宽过 19 条模式，详见 docs/EVAL.md。
+
 ## [4.0.0] - 2026-12-08
 
 评审驱动的**破坏性**修订（对外部专家意见逐条回应）：

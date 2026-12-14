@@ -38,8 +38,13 @@ const REQUIRED_FILES = [
   'docs', 'cordis.patch.yml', 'README.md', 'CHANGELOG.md', 'LICENSE', 'icon.svg',
 ];
 
-/** 权威 engines（dsh 0.2.1-rc.5 环境给定） */
-const EXPECT_ENGINES = { node: '^22.19.0 || >=24.0.0', dsh: '>=0.2.0-0 <0.3.0' };
+/**
+ * 权威 engines。
+ * v5 起不再声明 engines.dsh 与 @deepseek-ai/dsh peer：插件对宿主零 import、零 peer，
+ * 声明版本区间只会把新版本 DSH（如 0.3.0-rc.1）挡在门外——这正是 v4.0.0 装不上的原因。
+ * 这里改成「只允许 node、且必须没有 dsh 区间」。
+ */
+const EXPECT_ENGINES = { node: '^22.19.0 || >=24.0.0' };
 
 const PLUGIN_ID = 'dsh-research-suite';
 
@@ -139,6 +144,15 @@ function checkPackageJson(report) {
         report.warn(PKG_FILE, `engines.${k} = ${JSON.stringify(pkg.engines[k])}，与权威值 ${JSON.stringify(v)} 不一致（装不上或装到不该装的地方）`);
       }
     }
+    if (pkg.engines.dsh !== undefined) {
+      report.error(PKG_FILE, `engines.dsh = ${JSON.stringify(pkg.engines.dsh)}：v5 起不得声明宿主版本区间（插件对宿主零依赖，声明区间只会把新版本 DSH 挡在门外）。实测版本写在 dsh.testedWith。`);
+    }
+  }
+  if (pkg.peerDependencies && pkg.peerDependencies['@deepseek-ai/dsh']) {
+    report.error(PKG_FILE, '不得声明 @deepseek-ai/dsh peer：插件对宿主零 import，peer 区间会被当成宿主版本要求（v4.0.0 就是这样在 0.3.0-rc.1 上被拦下的）。');
+  }
+  if (!pkg.dsh || !Array.isArray(pkg.dsh.testedWith) || pkg.dsh.testedWith.length === 0) {
+    report.error(PKG_FILE, '缺少 dsh.testedWith（v5 用它记录真实装载验证过的宿主版本，替代 engines.dsh）');
   }
   if (!pkg.description || len(String(pkg.description)) < 10) {
     report.warn(PKG_FILE, 'description 太短，npm 与 DSH 插件列表都会显示它');
@@ -547,6 +561,11 @@ function checkReferences(report) {
     if (!m) { report.warn(`references/${f}`, '文件名没有 N_ 编号前缀（编号连续性无法核对）'); continue; }
     numbered.push({ n: Number(m[1]), f });
   }
+  // packages 发布与 unzip 在非 UTF-8 默认代码页下会把中文名解成乱码，
+  // 之后 require/readFile 直接 ENOENT。references 一律 ASCII 文件名，中文标题留在文件首个 # 标题里。
+  for (const f of files) {
+    if (/[^\x20-\x7e]/.test(f)) report.error(`references/${f}`, '文件名含非 ASCII 字符（请用 nn-english-name.md）');
+  }
   numbered.sort((a, b) => a.n - b.n);
   if (numbered.length === 0) { report.error('references', '没有任何编号文件'); return; }
   const seen = new Map();
@@ -759,6 +778,69 @@ function checkKnowledgeConsistency(report) {
   }
 }
 
+// ---------- E6. 陈旧串扫描（专家改动四：文档数字必须只有一个来源） ----------
+
+/**
+ * 扫 README / docs / skills 里写死的旧数字与旧措辞。
+ * 命中即 ERROR——文档与代码不一致时，读者会按文档做错事。
+ *
+ * CHANGELOG.md 不扫：历史条目本来就该保留旧版本号。
+ * 允许用 `<!-- legacy -->` 在同一行显式标注「这是历史快照」。
+ */
+const STALE_PATTERNS = [
+  { re: /@3\.2\.1/, what: '旧宿主版本号 @3.2.1（现在按 0.2.x / 0.3.x 实测写）' },
+  // 只拦「把插件自己的版本写成 3.0.0」的语境。第三方版本号（reactome2py v3.0.0、humanizer v3.0.0）
+  // 与历史安装记录（npm deprecate 例子）不是陈旧内容，用 `<!-- legacy -->` 标注即可放行。
+  { re: /dsh-research-suite[-@\s]v?3\.0\.0/, what: '把插件版本写成 3.0.0（以 package.json 为准）' },
+  { re: /（(?:ARCHITECTURE|PUBLISH)）v3\.0\.0/, what: '文档标题仍写 v3.0.0（以 package.json 为准）' },
+  { re: /技能（v3\.0\.0）/, what: 'SOP 标题仍写 v3.0.0（以 package.json 为准）' },
+  { re: /tag\s+v3\.0\.0/, what: '发布指令仍打 v3.0.0 的 tag（以 package.json 为准）' },
+  { re: /233\s*个/, what: '旧技能数 233 个（以 knowledge/catalog.json 为准）' },
+  { re: /十阶段/, what: '旧流程措辞「十阶段」（以 data/gates.json 的实际阶段为准）' },
+  { re: /(?<![0-9])7\s*个工具/, what: '旧工具数「7 个工具」（实际 16 个）' },
+  { re: /七项检查/, what: '旧措辞「七项检查」（门禁是六道，docx 体例审计另有七项，写清楚别混）' },
+  { re: /86\.7%/, what: '旧评测数字 86.7%（评测口径已改为快照+局限，见 docs/EVAL.md）' },
+  { re: /551\s*(?:条|个|篇)/, what: '旧技能数 551（v5 融合后以 catalog 为准）' },
+  // 与 3.0.0 同口径：只拦「把插件自己的版本写成 4.0.0」的语境。
+  // 历史基线对比（评测表里的 v4.0.0 列、「比 v4.0.0 基线退步」）、npm deprecate 例子都不是陈旧内容。
+  { re: /dsh-research-suite[-@\s]v?4\.0\.0/, what: '把插件版本写成 4.0.0（以 package.json 为准）' },
+  { re: /（(?:ARCHITECTURE|PUBLISH)）v4\.0\.0/, what: '文档标题仍写 v4.0.0（以 package.json 为准）' },
+  { re: /技能（v4\.0\.0）/, what: 'SOP 标题仍写 v4.0.0（以 package.json 为准）' },
+  { re: /tag\s+v4\.0\.0/, what: '发布指令仍打 v4.0.0 的 tag（以 package.json 为准）' },
+  { re: /当前版本[^。\n]{0,12}v?4\.0\.0/, what: '把当前版本写成 4.0.0（以 package.json 为准）' },
+];
+
+function checkStaleStrings(report) {
+  const targets = [];
+  for (const name of readdirSync(ROOT)) {
+    if (!name.endsWith('.md') || name === CHANGELOG) continue;
+    const abs = path.join(ROOT, name);
+    if (statSync(abs).isFile()) targets.push(abs);
+  }
+  const docsDir = path.join(ROOT, 'docs');
+  if (existsSync(docsDir)) targets.push(...walk(docsDir, []).filter((f) => f.endsWith('.md')));
+  const skillsDir = path.join(ROOT, 'skills');
+  if (existsSync(skillsDir)) targets.push(...walk(skillsDir, []).filter((f) => f.endsWith('.md')));
+
+  let hits = 0;
+  for (const abs of targets) {
+    let text;
+    try { text = stripBom(readFileSync(abs, 'utf8')); } catch { continue; }
+    const lines = text.split(/\r?\n/);
+    lines.forEach((line, i) => {
+      if (line.includes('<!-- legacy -->')) return;
+      for (const { re, what } of STALE_PATTERNS) {
+        if (re.test(line)) {
+          hits++;
+          report.error(`${rel(abs)}:${i + 1}`, `陈旧内容：${what} → ${clip(line.trim(), 70)}`);
+        }
+      }
+    });
+  }
+  if (hits === 0) report.info('(docs)', `陈旧串扫描：${targets.length} 个文档 0 命中`);
+  return hits;
+}
+
 // ---------- 统计 ----------
 
 function printStats(report) {
@@ -824,6 +906,7 @@ function main() {
   checkLedger(report);
   checkKnowledgeConsistency(report);
   checkPlaceholders(report);
+  checkStaleStrings(report);
   checkGates(report);
   checkVersions(report, pkg, capMeta);
   checkReferences(report);

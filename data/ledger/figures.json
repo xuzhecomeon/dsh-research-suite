@@ -1,9 +1,9 @@
 {
   "domain": "figures",
-  "version": "3.3.0",
+  "version": "4.1.0",
   "entries": [
     {
-      "dir": "academic-figures__skillhub",
+      "dir": "academic-figures",
       "name": "academic-figures",
       "verdict": "fused",
       "why": "40 种图型加 PRISMA 数字自洽与重叠门禁，是统计图族与流程图的生成主力",
@@ -12,7 +12,8 @@
         "figures.panel",
         "figures.flow",
         "figures.audit"
-      ]
+      ],
+      "source_excerpt": "论文配图一键生成：一条命令从 JSON/CSV/Excel 生成顶刊级学术图表，科研绘图 与期刊配图全场景覆盖。41 种图表（森林图/KM 生存曲线（自动风险表）/竞争风险累计发生率/ROC/校准 曲线/决策曲线 DCA/列线图/RCS 非线性剂量反应/亚组分析森林图/RMST 限制平均生存时间/Galbraith 径"
     },
     {
       "dir": "ai-figure-studio",
@@ -21,70 +22,80 @@
       "why": "并入能力卡 figures.mechanism：其做法作为融合协议里的取法来源",
       "cards": [
         "figures.mechanism"
-      ]
+      ],
+      "source_excerpt": "论文插图 AI 绘制工作室 —— 从论文 PDF 提取机制图/流程图/实验示意图，逐张临摹为可编辑矢量（活字文字 + 语义分组 + 全英文），并通读全文后重绘原创机制图，最终在 Adobe Illustrator 中输出 .ai 文件。当用户提到「临摹论文图」「重绘机制图」「AI 绘图」「生成 .ai 插画」「画流程图"
     },
     {
       "dir": "aris-auto-review-loop-llm",
       "name": "aris-auto-review-loop-llm",
       "verdict": "out-of-scope",
       "why": "自治评审回环（评审—修—再评审），属审稿回复域而非绘图",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Autonomous research review loop using any OpenAI-compatible LLM API. Configure via llm-chat MCP server or environment variables. Trigger with \"auto review loop"
     },
     {
       "dir": "aris-figure-description",
       "name": "aris-figure-description",
       "verdict": "index-only",
-      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本",
-      "cards": []
+      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本；本条 aris-figure-description：Process user-provided patent figures and",
+      "cards": [],
+      "source_excerpt": "Process user-provided patent figures and generate formal drawing descriptions. Use when user says \"附图处理\", \"figure description\", \"附图说明\", \"drawings description\","
     },
     {
       "dir": "aris-figure-spec",
       "name": "aris-figure-spec",
       "verdict": "index-only",
-      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本",
-      "cards": []
+      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本；本条 aris-figure-spec：Generate deterministic publication-quali",
+      "cards": [],
+      "source_excerpt": "Generate deterministic publication-quality architecture, workflow, and pipeline diagrams from structured JSON (FigureSpec) into editable SVG. Use when user says"
     },
     {
       "dir": "aris-mermaid-diagram",
       "name": "aris-mermaid-diagram",
       "verdict": "index-only",
-      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本",
-      "cards": []
+      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本；本条 aris-mermaid-diagram：Generate Mermaid diagrams from user requ",
+      "cards": [],
+      "source_excerpt": "Generate Mermaid diagrams from user requirements. Supports flowcharts, sequence diagrams, class diagrams, ER diagrams, Gantt charts, and 18 more diagram types."
     },
     {
       "dir": "aris-paper-figure",
       "name": "aris-paper-figure",
       "verdict": "index-only",
-      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本",
-      "cards": []
+      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本；本条 aris-paper-figure：Generate publication-quality figures and",
+      "cards": [],
+      "source_excerpt": "Generate publication-quality figures and tables from experiment results. Use when user says \"画图\", \"作图\", \"generate figures\", \"paper figures\", or needs plots for"
     },
     {
       "dir": "aris-paper-illustration",
       "name": "aris-paper-illustration",
       "verdict": "index-only",
-      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本",
-      "cards": []
+      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本；本条 aris-paper-illustration：Generate publication-quality AI illustra",
+      "cards": [],
+      "source_excerpt": "Generate publication-quality AI illustrations for academic papers using Gemini image generation. Creates architecture diagrams, method illustrations with Claude"
     },
     {
       "dir": "aris-paper-illustration-image2",
       "name": "aris-paper-illustration-image2",
       "verdict": "deprecated",
       "why": "经 Codex 原生图像生成产出位图，分子标签与箭头不可控、不可编辑",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Generate publication-quality academic illustrations through a local Codex app-server bridge that uses Codex native image generation. This is a separate experime"
     },
     {
       "dir": "aris-pixel-art",
       "name": "aris-pixel-art",
       "verdict": "index-only",
-      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本",
-      "cards": []
+      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本；本条 aris-pixel-art：Generate pixel art SVG illustrations for",
+      "cards": [],
+      "source_excerpt": "Generate pixel art SVG illustrations for READMEs, docs, or slides. Use when user says \"画像素图\", \"pixel art\", \"make an SVG illustration\", \"README hero image\", or w"
     },
     {
       "dir": "csv-data-summarizer",
       "name": "csv-data-summarizer",
       "verdict": "index-only",
       "why": "只做 CSV 速览与探索图，无出版级样式与 dpi 字号门控，可当数据体检入口",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Analyzes CSV files, generates summary stats, and plots quick visualizations using Python and pandas."
     },
     {
       "dir": "document-illustrator",
@@ -93,7 +104,8 @@
       "why": "并入能力卡 figures.schematic：其做法作为融合协议里的取法来源",
       "cards": [
         "figures.schematic"
-      ]
+      ],
+      "source_excerpt": "基于文档内容自动生成配图。AI 智能分析文档结构，归纳核心要点， 为每个主题生成符合特定风格的配图。支持封面图生成和自定义图片比例。 使用场景：当用户需要为文档、文章、笔记生成配图时。 关键词：配图、插图、illustration、generate images、document images"
     },
     {
       "dir": "drawio-reconstruction",
@@ -103,7 +115,8 @@
       "cards": [
         "figures.schematic",
         "figures.vector"
-      ]
+      ],
+      "source_excerpt": "Reconstructs reference images into high-fidelity, editable Draw.io files with rendered previews: native Draw.io elements carry text and structure, SVG covers si"
     },
     {
       "dir": "figure-designer",
@@ -114,14 +127,16 @@
         "figures.mechanism",
         "figures.schematic",
         "figures.audit"
-      ]
+      ],
+      "source_excerpt": "Advises on the design of the three core figures in a technical paper: the Motivated Example (Figure 1), the Solution Overview (Methodology), and the Experimenta"
     },
     {
       "dir": "figures-diagram",
       "name": "figures-diagram",
       "verdict": "deprecated",
       "why": "只把图需求转成生图提示词，自身不产出任何图件",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Use when creating flowcharts, architecture diagrams, or conceptual diagrams - generates prompts for image AI"
     },
     {
       "dir": "figures-python",
@@ -131,7 +146,8 @@
       "cards": [
         "figures.render",
         "figures.style"
-      ]
+      ],
+      "source_excerpt": "Use when creating data visualizations for papers - generates publication-quality plots with top-journal color schemes"
     },
     {
       "dir": "fireworks-tech-graph",
@@ -141,14 +157,16 @@
       "cards": [
         "figures.flow",
         "figures.vector"
-      ]
+      ],
+      "source_excerpt": "Create precise SVG technical diagrams, export PNG or offline HTML, and animate supported semantic SVGs to GIF. Use for architecture, UML, agent, cloud or workfl"
     },
     {
       "dir": "generate-image",
       "name": "generate-image",
       "verdict": "index-only",
-      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本",
-      "cards": []
+      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本；本条 generate-image：Generates or edits images with AI models",
+      "cards": [],
+      "source_excerpt": "Generates or edits images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow). Use for photos, illustrations, artw"
     },
     {
       "dir": "imaging-data-commons",
@@ -157,14 +175,16 @@
       "why": "公共肿瘤影像检索与引用标注，用于影像图追溯公开数据来源",
       "cards": [
         "figures.imaging"
-      ]
+      ],
+      "source_excerpt": "Queries and downloads public cancer imaging data from NCI Imaging Data Commons. Supports IDC collection discovery, DICOM access, radiology (CT, MR, PET) and pat"
     },
     {
       "dir": "infographics",
       "name": "infographics",
       "verdict": "deprecated",
       "why": "Nano Banana Pro 外部生图加评审循环，只出位图且文字数值不可控",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Creates and reviews infographics with Nano Banana 2 via OpenRouter. Use for statistical summaries, timelines, comparisons, processes, and visual explanations wi"
     },
     {
       "dir": "markdown-mermaid-writing",
@@ -173,7 +193,8 @@
       "why": "文本即源的拓扑表达与两阶段出图顺序，是流程图的主线起点",
       "cards": [
         "figures.flow"
-      ]
+      ],
+      "source_excerpt": "Writes scientific Markdown documentation and Mermaid diagrams for workflows, relationships, timelines, and schemas. Provides syntax references, document templat"
     },
     {
       "dir": "matplotlib",
@@ -183,7 +204,8 @@
       "cards": [
         "figures.render",
         "figures.panel"
-      ]
+      ],
+      "source_excerpt": "Creates and customizes scientific plots with Matplotlib. Used for fine-grained control over plot elements, novel plot types, and scientific workflows. Export to"
     },
     {
       "dir": "nature-figure",
@@ -193,14 +215,16 @@
       "cards": [
         "figures.panel",
         "figures.audit"
-      ]
+      ],
+      "source_excerpt": "Create, revise, audit, and export manuscript scientific figures in Python or R. Use for 论文配图、科研绘图、多面板图 and submission-ready plots, or explicitly requested AI-ge"
     },
     {
       "dir": "nature-reader",
       "name": "nature-reader",
       "verdict": "out-of-scope",
       "why": "中英文对照精读与图文对齐，属文献精读域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Create source-grounded Chinese-English paper readers with aligned text, figures, tables, and equations. Use for 全文翻译、中英文对照、论文精读 or source-linked questions about"
     },
     {
       "dir": "plotly",
@@ -209,48 +233,54 @@
       "why": "交互探索期看图省返工，只在探索期当兜底，终稿一律弃用",
       "cards": [
         "figures.render"
-      ]
+      ],
+      "source_excerpt": "Interactive visualization library. Use when you need hover info, zoom, pan, or web-embeddable charts. Best for dashboards, exploratory analysis, and presentatio"
     },
     {
       "dir": "scholar-conceptual",
       "name": "scholar-conceptual",
       "verdict": "out-of-scope",
       "why": "社科理论建构与概念图，理论侧归选题立题域；其 TikZ 体裁仅作参考",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Build original theoretical frameworks and produce publication-quality conceptual diagrams for social science research. Two modes: (1) THEORIZE — construct new t"
     },
     {
-      "dir": "science-figures__skillhub",
+      "dir": "science-figures",
       "name": "science-figures",
       "verdict": "fused",
       "why": "17 种图型与 8 种期刊风格一键切换，用于换刊快速对照",
       "cards": [
         "figures.statplot",
         "figures.style"
-      ]
+      ],
+      "source_excerpt": "基于 scienceplots 库的出版级学术论文配图生成器。支持 bar/grouped_bar/heatmap/scatter/line/box/violin/forest/ histogram/density/pie/donut/radar/surface/contour/scatter3d/subplots 共"
     },
     {
-      "dir": "scientific-drawing__skillhub",
+      "dir": "scientific-drawing",
       "name": "scientific-drawing",
       "verdict": "fused",
       "why": "技术路线图版式、三套配色与每框十字原则可借，但无脚本无门禁只能兜底",
       "cards": [
         "figures.flow",
         "figures.style"
-      ]
+      ],
+      "source_excerpt": "科研绘图工具 - 支持技术路线图、流程图、原理图、架构图等科研图形绘制。基于 Python matplotlib/pillow，支持 SVG/PNG 高清输出。"
     },
     {
       "dir": "scientific-figure-making",
       "name": "scientific-figure-making",
       "verdict": "index-only",
-      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本",
-      "cards": []
+      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本；本条 scientific-figure-making：Plan and produce publication-quality sci",
+      "cards": [],
+      "source_excerpt": "Plan and produce publication-quality scientific figures: choose the right chart type for the data, set axis/legend/annotation conventions, and export at journal"
     },
     {
       "dir": "scientific-illustrator-agent",
       "name": "scientific-illustrator-agent",
       "verdict": "index-only",
-      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本",
-      "cards": []
+      "why": "绘图工具或图表技法，未单列为成员；按需直读其模板与脚本；本条 scientific-illustrator-agent：Create editable scientific diagrams in d",
+      "cards": [],
+      "source_excerpt": "Create editable scientific diagrams in desktop Adobe Illustrator through Python and Windows COM. Includes a default 5-phase hybrid replication pipeline (科研机制图/g"
     },
     {
       "dir": "scientific-schematics",
@@ -259,7 +289,8 @@
       "why": "并入能力卡 figures.mechanism：其做法作为融合协议里的取法来源",
       "cards": [
         "figures.mechanism"
-      ]
+      ],
+      "source_excerpt": "Generates scientific diagram drafts using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.7 Flash for quality review. Refines when the review re"
     },
     {
       "dir": "scientific-visualization",
@@ -270,10 +301,14 @@
         "figures.panel",
         "figures.style",
         "figures.audit"
+      ],
+      "source_excerpt": "Creates and audits truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly. Use it for figure design, multi-panel layouts",
+      "borrowedBy": [
+        "format.figtable"
       ]
     },
     {
-      "dir": "scientific-visualization__skillhub",
+      "dir": "scientific-visualization-3",
       "name": "scientific-visualization",
       "verdict": "fused",
       "why": "与主来源同内容，图版式硬指标一致，按同一判定并入三张卡",
@@ -281,7 +316,8 @@
         "figures.panel",
         "figures.style",
         "figures.audit"
-      ]
+      ],
+      "source_excerpt": "Meta-skill for publication-ready figures. Use when creating journal submission figures requiring multi-panel layouts, significance annotations, error bars, colo"
     },
     {
       "dir": "seaborn",
@@ -291,7 +327,8 @@
       "cards": [
         "figures.render",
         "figures.statplot"
-      ]
+      ],
+      "source_excerpt": "Creates Seaborn statistical visualizations with pandas integration for distributions, relationships, categorical comparisons, regression displays, pair plots, a"
     },
     {
       "dir": "sfkislev-flue-illustrator",
@@ -300,10 +337,11 @@
       "why": "并入能力卡 figures.vector：其做法作为融合协议里的取法来源",
       "cards": [
         "figures.vector"
-      ]
+      ],
+      "source_excerpt": "Control Adobe Illustrator from the shell via Flue - ExtendScript bridges without an MCP server."
     },
     {
-      "dir": "wnmc-figure__skillhub",
+      "dir": "wnmc-figure",
       "name": "medical-illustration",
       "verdict": "fused",
       "why": "百余原创矢量组件加三语义箭头，是机制图与元件示意的唯一主线",
@@ -311,14 +349,16 @@
         "figures.mechanism",
         "figures.schematic",
         "figures.vector"
-      ]
+      ],
+      "source_excerpt": "生成期刊级医学生物学示意图（信号通路图、细胞结构图、组织胚胎学示意、实验流程图、机制图等）。当用户需要绘制医学/生物学插图、科研配图、SCI 论文 Figure、机制图、教学示意图，或提到绘图/插图/figure/示意图/通路图时使用。所有图形为代码生成的原创矢量 SVG，可导出 300DPI PNG/TIFF 与矢量"
     },
     {
       "dir": "xiantao-plot-api",
       "name": "xiantao-plot-api",
       "verdict": "deprecated",
       "why": "用 requests 调在线接口，数据与结果都经第三方，涉患者数据绝不出机",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "仙桃学术图表生成工具，通过指定绘图模块名调用对应Python脚本生成火山图、热图、KM生存曲线、森林图、分组比较图、点线图、qPCR分析图、饼图、雷达图、韦恩图、一维柱状图、叠加柱状图、豆荚图、相关性散点图、折线图、配对图、限制性立方样条、山峦图、ROC曲线、词云图、GOKEGG分析、相关性热图、箱式图、UpSet图、"
     }
   ]
 }

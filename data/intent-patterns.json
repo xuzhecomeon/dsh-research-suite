@@ -1,0 +1,1011 @@
+{
+  "_note": "v5 意图槽位层（改动七）。纯 BM25 词面重合分不清「合并 HR」是 meta 分析还是「合并文件」——两类卡共享「合并」这个词。这里每条模式都是「动词 + 宾语 + 槽位约束」的强模式：命中即在目标卡 raw 分上加 boost，并把模式 id 写进 hits 便于解释；强模式命中时跳过 decideOk 的跨域倍率检查。写宽了误接管会反弹，所以每条都必须带槽位约束，且不写「合并」这种裸词。",
+  "intentPatterns": [
+    {
+      "id": "meta-effect",
+      "re": "(?:(合并|汇总|合起来|合并起来|meta\\s*分析|荟萃)[^。；\\n]{0,16}(HR|OR|RR|效应量|效应值|效应|风险比|比值比))|(?:(HR|OR|RR|效应量|效应值|效应|风险比|比值比)[^。；\\n]{0,16}(合并|汇总|合起来|meta\\s*分析|荟萃))",
+      "cap": "stats.meta",
+      "slots": [
+        "effect"
+      ],
+      "boost": 60,
+      "why": "「合并+效应量指标」是 meta 的强意图；裸「合并」是文件操作，不收"
+    },
+    {
+      "id": "two-group-compare",
+      "re": "(两种|两个|两组|两型|两类).{0,14}(术式|疗法|方案|手术|治疗|组别|患者).{0,14}(差异|比较|对比|并发症|结局|疗效|不同)",
+      "cap": "stats.twogroup",
+      "slots": [
+        "groupA",
+        "groupB",
+        "outcome"
+      ],
+      "boost": 58,
+      "why": "口语里不说「两组比较」，但「两种术式的并发症差异」就是"
+    },
+    {
+      "id": "confound-control",
+      "re": "(年龄|基线|混杂|协变量|组间).{0,12}(差很多|不均衡|不齐|差异大|差别大).{0,14}(控制|混杂|匹配|校正|平衡)",
+      "cap": "stats.psm",
+      "slots": [
+        "confounder"
+      ],
+      "boost": 58,
+      "why": "「组间不齐怎么控制混杂」= 倾向评分/匹配，不是普通回归"
+    },
+    {
+      "id": "mr-causal",
+      "re": "(工具变量|孟德尔随机化|孟德尔|MR\\s*分析).{0,18}(因果|因果关系|因果推断|推断)",
+      "cap": "stats.mr",
+      "slots": [
+        "instrument",
+        "exposure",
+        "outcome"
+      ],
+      "boost": 60,
+      "why": "工具变量 + 因果 = MR"
+    },
+    {
+      "id": "pvalue-borderline",
+      "re": "(P\\s*值|p\\s*值|显著性).{0,12}(0\\.0\\d{1,2}|大于|不显著|边缘|差一点).{0,12}(救|解读|怎么|意义|算|怎么办)",
+      "cap": "stats.reportaudit",
+      "slots": [
+        "pvalue"
+      ],
+      "boost": 56,
+      "why": "「这个 P 值 0.06 还能救吗」是统计报告审查，不是模型可解释性"
+    },
+    {
+      "id": "sample-size",
+      "re": "(样本量|效能|把握度|检验效能).{0,14}(计算|算|需要多少|多少例|怎么定)",
+      "cap": "stats.power",
+      "slots": [
+        "effectSize",
+        "alpha"
+      ],
+      "boost": 58,
+      "why": "样本量/效能是独立卡族"
+    },
+    {
+      "id": "survival-outcome",
+      "re": "(生存|预后|随访|无病生存).{0,14}(曲线|Kaplan|Cox|分析|比较)",
+      "cap": "stats.survival",
+      "slots": [
+        "time",
+        "event"
+      ],
+      "boost": 56,
+      "why": "带时间-事件结局的分析"
+    },
+    {
+      "id": "missing-data",
+      "re": "(缺失值|缺失数据|漏填|掉队|失访).{0,14}(插补|填补|处理|怎么办|多重)",
+      "cap": "stats.missing",
+      "slots": [
+        "mechanism"
+      ],
+      "boost": 56,
+      "why": "缺失机制与插补是独立卡族"
+    },
+    {
+      "id": "diagnostic-acc",
+      "re": "(诊断试验|敏感度|特异度|ROC|AUC|一致性).{0,14}(计算|分析|怎么|判读)",
+      "cap": "stats.diagnostic",
+      "slots": [
+        "goldStandard"
+      ],
+      "boost": 56,
+      "why": "诊断准确性指标"
+    },
+    {
+      "id": "baseline-table",
+      "re": "(表一|表1|基线表|三线表|人口学|一般资料).{0,16}(性别|年龄|病程|基线|做成|生成|汇总)",
+      "cap": "stats.baseline",
+      "slots": [
+        "variables"
+      ],
+      "boost": 58,
+      "why": "「做成表一」是描述统计，不是审稿自查"
+    },
+    {
+      "id": "grant-logic",
+      "re": "(基金|标书|本子|国自然|NSFC|课题|申报书).{0,16}(逻辑|通不通|写法|怎么写|评审|意见|区别|差别)",
+      "cap": "ideation.grant",
+      "slots": [
+        "grantType"
+      ],
+      "boost": 60,
+      "why": "标书逻辑/写法属标书卡，不是选题卡"
+    },
+    {
+      "id": "grant-formal-check",
+      "re": "(标书|本子|基金|申报书).{0,16}(字体|页边距|页数|行距|字号|格式).{0,14}(形式审查|审查|合规|过审)",
+      "cap": "format.doc-audit",
+      "slots": [
+        "docSpec"
+      ],
+      "boost": 60,
+      "why": "形式审查是文档体检，不是标书内容"
+    },
+    {
+      "id": "ethics-approval",
+      "re": "(伦理|知情同意|IRB|伦理委员会|ChiCTR|临床试验注册|预注册).{0,16}(流程|怎么|走什么|要不要|如何|注册)",
+      "cap": "ideation.ethics",
+      "slots": [
+        "approval"
+      ],
+      "boost": 58,
+      "why": "伦理与注册走同一张卡"
+    },
+    {
+      "id": "feasibility-time",
+      "re": "(两年内|一年内|半年|时间|周期|经费|人手).{0,14}(做完|完成|可行|够不够|心里没底|撑得住)",
+      "cap": "ideation.feasibility",
+      "slots": [
+        "timeline",
+        "resource"
+      ],
+      "boost": 56,
+      "why": "「能不能做完」是可行性审计"
+    },
+    {
+      "id": "design-choice",
+      "re": "(前瞻|回顾|队列|病例对照|横断面|RCT|随机对照|单中心|多中心)[^。；\\n]{0,14}(还是|还是说|或者|vs|怎么定|怎么选)[^。；\\n]{0,14}(前瞻|回顾|队列|病例对照|横断面|RCT|随机对照|单中心|多中心|样本来源)",
+      "cap": "ideation.design",
+      "slots": [
+        "designA",
+        "designB"
+      ],
+      "boost": 58,
+      "why": "两种设计二选一是研究设计卡，不是统计卡"
+    },
+    {
+      "id": "gene-idmap",
+      "re": "(基因|转录本|蛋白|靶点)[^。；\\n]{0,22}(Ensembl|HGNC|Entrez|RefSeq|编号|ID|标识符|名字|名称|命名|别名)[^。；\\n]{0,18}(互转|转换|映射|统一|对齐|对应|不一样|不同)",
+      "cap": "data.gene-idmap",
+      "slots": [
+        "entity",
+        "idSystem"
+      ],
+      "boost": 60,
+      "why": "跨库标识符对齐"
+    },
+    {
+      "id": "data-provenance",
+      "re": "(数据|数据集|取数|下载).{0,16}(版本号|下载时间|来源|溯源|留痕|留版本|核对)",
+      "cap": "data.provenance",
+      "slots": [
+        "dataset",
+        "version"
+      ],
+      "boost": 58,
+      "why": "取数留痕与版本固定"
+    },
+    {
+      "id": "palette-unify",
+      "re": "(图|配图|图表|整套图|全篇图).{0,14}(配色|颜色|色系|色调|色板).{0,12}(统一|太杂|一致|乱|不统一)",
+      "cap": "figures.style",
+      "slots": [
+        "palette"
+      ],
+      "boost": 58,
+      "why": "配色统一是风格卡，不是单图渲染"
+    },
+    {
+      "id": "vector-convert",
+      "re": "(PPT|幻灯|幻灯片|流程图|框线图).{0,16}(矢量|矢量文件|可编辑|转成投稿)",
+      "cap": "figures.vector",
+      "slots": [
+        "sourceFormat",
+        "targetFormat"
+      ],
+      "boost": 55,
+      "why": "「转成可编辑矢量」是矢量重建卡"
+    },
+    {
+      "id": "projection-refit",
+      "re": "(图一|图1|图\\s*\\d|配图|这张图).{0,14}(改成|转成|改).{0,12}(投影|适合投影|幻灯|汇报用)",
+      "cap": "slides.figure-refit",
+      "slots": [
+        "figure",
+        "target"
+      ],
+      "boost": 58,
+      "why": "论文图改幻灯图是专门卡族"
+    },
+    {
+      "id": "defense-pacing",
+      "re": "(答辩|汇报|报告|讲).{0,16}(分钟|节奏|时间).{0,12}(怎么排|安排|控制|分配|够不够)",
+      "cap": "slides.conference-defense",
+      "slots": [
+        "duration"
+      ],
+      "boost": 58,
+      "why": "答辩时间节奏属答辩卡，不是讲稿卡"
+    },
+    {
+      "id": "cover-letter",
+      "re": "(投稿信|附信|cover\\s*letter).{0,16}(编辑|价值|怎么写|下笔|亮点|说服)",
+      "cap": "writing.submission",
+      "slots": [
+        "letter"
+      ],
+      "boost": 58,
+      "why": "投稿信属投稿包卡，不是受邀审稿"
+    },
+    {
+      "id": "journal-requirement",
+      "re": "(目标杂志|期刊|杂志|投稿刊|目标期刊|作者须知|投稿须知)[^。；\\n]{0,20}(是否接收|接收|要求|怎么查|查它|收不收|逐条对|对一遍|核对)",
+      "cap": "format.journal-fit",
+      "slots": [
+        "journal"
+      ],
+      "boost": 58,
+      "why": "查期刊要求是选刊卡"
+    },
+    {
+      "id": "rct-method-audit",
+      "re": "(随机对照|RCT|临床试验|这篇研究|这篇论文).{0,16}(方法|逐段|设计).{0,14}(问题|有没有问题|缺陷|评价|审)",
+      "cap": "literature.critique",
+      "slots": [
+        "paper"
+      ],
+      "boost": 55,
+      "why": "逐段审方法属批判性评价，不是统计报告审查"
+    },
+    {
+      "id": "number-mismatch",
+      "re": "(表|正文|图表|数字|数据|补充材料|样本量)[^。；\\n]{0,18}(不符|对不上|不一致|矛盾|对不上号|出入)[^。；\\n]{0,16}(复核|核对|查|核实|核一遍|核一下|核)",
+      "cap": "review.audit",
+      "slots": [
+        "claim",
+        "source"
+      ],
+      "boost": 58,
+      "why": "表与正文数字对账是证据核验卡"
+    },
+    {
+      "id": "style-after-polish",
+      "re": "(润色|改写|翻译)[^。；\\n]{0,12}(之后|后|完|完以后)[^。；\\n]{0,16}(体例|版式|格式|投稿刊|按刊)",
+      "cap": "polish.en",
+      "slots": [
+        "styleGuide"
+      ],
+      "boost": 56,
+      "why": "润色后按体例调版式，主任务是润色"
+    },
+    {
+      "id": "boxplot-group",
+      "re": "(箱线图|箱式图|boxplot).{0,18}(分组|上色|图例|颜色|分面)",
+      "cap": "figures.statplot",
+      "slots": [
+        "chart",
+        "group"
+      ],
+      "boost": 55,
+      "why": "统计图族的分组/上色"
+    },
+    {
+      "id": "ref-style-unify",
+      "re": "(参考文献|引文|文献表).{0,16}(缩写|格式|ISO|统一|样式|体例)",
+      "cap": "format.ref-style",
+      "slots": [
+        "style"
+      ],
+      "boost": 56,
+      "why": "文献表样式成型"
+    },
+    {
+      "id": "deai",
+      "re": "(去\\s*AI|AI\\s*味|AI\\s*腔|机器味|AI\\s*痕迹).{0,14}(改|去掉|清除|润色|处理)",
+      "cap": "polish.deai",
+      "slots": [
+        "text"
+      ],
+      "boost": 56,
+      "why": "去 AI 味是独立卡"
+    },
+    {
+      "id": "zh2en",
+      "re": "(翻译|译成|译为|中译英).{0,12}(英文|SCI|英语|英文稿)",
+      "cap": "polish.en",
+      "slots": [
+        "sourceLang",
+        "targetLang"
+      ],
+      "boost": 56,
+      "why": "中译英属英文润色卡"
+    },
+    {
+      "id": "case-report",
+      "re": "(病例报告|个案报道|case\\s*report).{0,14}(写|怎么写|模板|格式)",
+      "cap": "writing.case-report",
+      "slots": [
+        "guideline"
+      ],
+      "boost": 56,
+      "why": "CARE 规范病例报告"
+    },
+    {
+      "id": "review-article",
+      "re": "(综述|系统综述|review\\s*文章|述评).{0,14}(写|怎么写|骨架|搭)",
+      "cap": "writing.review",
+      "slots": [
+        "scope"
+      ],
+      "boost": 56,
+      "why": "综述写作"
+    },
+    {
+      "id": "abstract",
+      "re": "(摘要|abstract|标题|关键词).{0,14}(写|怎么写|润色|改)",
+      "cap": "writing.abstract",
+      "slots": [
+        "structured"
+      ],
+      "boost": 55,
+      "why": "摘要与标题"
+    },
+    {
+      "id": "discussion",
+      "re": "(讨论|局限|结论).{0,14}(写|怎么写|部分|段)",
+      "cap": "writing.discussion",
+      "slots": [
+        "section"
+      ],
+      "boost": 55,
+      "why": "讨论与局限"
+    },
+    {
+      "id": "rebuttal",
+      "re": "(修回|回复信|response\\s*letter|审稿意见).{0,16}(逐条|回复|怎么回|回信)",
+      "cap": "review.rebuttal",
+      "slots": [
+        "comments"
+      ],
+      "boost": 56,
+      "why": "逐条回复信"
+    },
+    {
+      "id": "prisma",
+      "re": "(PRISMA|筛选|纳入排除|双人筛选|分别筛|两人筛|两个学生)[^。；\\n]{0,18}(流程图|数字|双人|一致性|分歧|冲突|怎么处理)",
+      "cap": "literature.screen-prisma",
+      "slots": [
+        "count"
+      ],
+      "boost": 56,
+      "why": "PRISMA 数字与筛选"
+    },
+    {
+      "id": "search-strategy",
+      "re": "(检索式|检索策略|查全|查准|检索词).{0,14}(构建|怎么写|设计|拆)",
+      "cap": "literature.search-plan",
+      "slots": [
+        "concept"
+      ],
+      "boost": 56,
+      "why": "检索式构建"
+    },
+    {
+      "id": "doi-verify",
+      "re": "(DOI|doi).{0,14}(核验|查不到|真伪|存在|能不能解析)",
+      "cap": "literature.doi-validate",
+      "slots": [
+        "doi"
+      ],
+      "boost": 56,
+      "why": "DOI 可解析性四态分流"
+    },
+    {
+      "id": "close-read",
+      "re": "(精读|读这篇|读一下这篇|笔记).{0,14}(这篇|论文|文章|文献)",
+      "cap": "literature.close-read",
+      "slots": [
+        "paper"
+      ],
+      "boost": 55,
+      "why": "单篇精读笔记"
+    },
+    {
+      "id": "journal-club",
+      "re": "(组会|文献汇报|journal\\s*club|周会|例会)[^。；\\n]{0,20}(幻灯|PPT|讲|做|怎么组织)",
+      "cap": "slides.journal-club",
+      "slots": [
+        "paper",
+        "audience"
+      ],
+      "boost": 56,
+      "why": "组会文献汇报"
+    },
+    {
+      "id": "speaker-notes",
+      "re": "(讲稿|备注|口播|逐字稿).{0,14}(写|怎么写|节奏|配音)",
+      "cap": "slides.speaker-notes",
+      "slots": [
+        "duration"
+      ],
+      "boost": 55,
+      "why": "讲稿与口播节奏"
+    },
+    {
+      "id": "batch-deck",
+      "re": "(批量|脚本|自动化).{0,14}(出片|生成\\s*PPT|pptx|做幻灯)",
+      "cap": "slides.auto-build",
+      "slots": [
+        "source"
+      ],
+      "boost": 55,
+      "why": "脚本化批量出片"
+    },
+    {
+      "id": "deck-consistency",
+      "re": "(幻灯|PPT|讲稿).{0,14}(摘要|讲稿).{0,12}(对账|一致|不符|对不上)",
+      "cap": "slides.consistency",
+      "slots": [
+        "artifacts"
+      ],
+      "boost": 55,
+      "why": "三方对账"
+    },
+    {
+      "id": "patent",
+      "re": "(专利|发明专利|实用新型).{0,14}(写|撰写|申请|交底书)",
+      "cap": "ideation.patent-draft",
+      "slots": [
+        "claims"
+      ],
+      "boost": 56,
+      "why": "专利撰写"
+    },
+    {
+      "id": "novelty-check",
+      "re": "(查新|新颖性|别人做过|有没有人做过|有没有人发过|类似文章|类似研究)[^。；\\n]{0,18}(查|怎么|有没有|定位|发过|做过)",
+      "cap": "ideation.novelty",
+      "slots": [
+        "topic"
+      ],
+      "boost": 56,
+      "why": "查新与差异化"
+    },
+    {
+      "id": "variant-annot",
+      "re": "(变异|突变|SNP|位点).{0,14}(注释|临床意义|判读|ACMG)",
+      "cap": "data.variant-annot",
+      "slots": [
+        "variant"
+      ],
+      "boost": 56,
+      "why": "变异注释"
+    },
+    {
+      "id": "gwas-fetch",
+      "re": "(GWAS|全基因组关联|汇总统计).{0,14}(取数|下载|工具变量|拿)",
+      "cap": "data.gwas-eqtl",
+      "slots": [
+        "trait"
+      ],
+      "boost": 56,
+      "why": "GWAS 汇总统计取数"
+    },
+    {
+      "id": "pathway-ppi",
+      "re": "(通路|pathway|蛋白互作|PPI).{0,14}(富集|网络|取数|分析)",
+      "cap": "data.pathway-ppi",
+      "slots": [
+        "geneSet"
+      ],
+      "boost": 55,
+      "why": "通路与网络"
+    },
+    {
+      "id": "protein-struct",
+      "re": "(蛋白结构|AlphaFold|PDB|结构域).{0,14}(获取|注释|预测|下载)",
+      "cap": "data.protein-structure",
+      "slots": [
+        "protein"
+      ],
+      "boost": 55,
+      "why": "蛋白结构"
+    },
+    {
+      "id": "omics-dataset",
+      "re": "(组学|转录组|测序|单细胞|scRNA).{0,14}(数据集|下载|样本表|找)",
+      "cap": "data.omics-download",
+      "slots": [
+        "modality"
+      ],
+      "boost": 55,
+      "why": "组学数据集检索与下载"
+    },
+    {
+      "id": "imaging-process",
+      "re": "(影像|病理切片|CT|MRI|切片).{0,14}(处理|分割|标注|裁剪)",
+      "cap": "figures.imaging",
+      "slots": [
+        "modality"
+      ],
+      "boost": 55,
+      "why": "医学影像处理"
+    },
+    {
+      "id": "multi-panel",
+      "re": "(多面板|拼版|子图|panel).{0,14}(拼|组合|排版|做成)",
+      "cap": "figures.panel",
+      "slots": [
+        "panels"
+      ],
+      "boost": 55,
+      "why": "多面板拼版"
+    },
+    {
+      "id": "figure-audit",
+      "re": "(图|表|图件|投稿要求)[^。；\\n]{0,20}(终检|交付|分辨率|字体|大小|线宽|磅|字号)[^。；\\n]{0,16}(检查|核|过|查一下)",
+      "cap": "figures.audit",
+      "slots": [
+        "spec"
+      ],
+      "boost": 55,
+      "why": "图表终检"
+    },
+    {
+      "id": "typeset-body",
+      "re": "(正文|全文|成稿|整篇|通篇)[^。；\\n]{0,20}(排版|版式|成稿|付印|双栏|单栏)",
+      "cap": "format.typeset",
+      "slots": [
+        "template"
+      ],
+      "boost": 55,
+      "why": "正文排版"
+    },
+    {
+      "id": "pdf-ingest",
+      "re": "(PDF|pdf).{0,14}(摄取|解析|页面核对|提取|读)",
+      "cap": "format.pdf-pipeline",
+      "slots": [
+        "file"
+      ],
+      "boost": 55,
+      "why": "PDF 摄取"
+    },
+    {
+      "id": "caption-spec",
+      "re": "(题注|图注|表注).{0,14}(规范|核查|格式|统一)",
+      "cap": "format.figtable",
+      "slots": [
+        "spec"
+      ],
+      "boost": 55,
+      "why": "图表题注规范"
+    },
+    {
+      "id": "intext-numbering",
+      "re": "(正文|引用|角标).{0,14}(编号|上标|顺序).{0,12}(体系|规范|核查|对)",
+      "cap": "format.intext-cite",
+      "slots": [
+        "style"
+      ],
+      "boost": 55,
+      "why": "正文引用编号体系"
+    },
+    {
+      "id": "ref-manager",
+      "re": "(EndNote|Zotero|NoteExpress|文献管理软件).{0,14}(导入|桥接|同步|转)",
+      "cap": "format.ref-bridge",
+      "slots": [
+        "tool"
+      ],
+      "boost": 55,
+      "why": "文献管理软件桥接"
+    },
+    {
+      "id": "submission-pack",
+      "re": "(投稿包|投稿材料|附件清单|投稿附件).{0,14}(组装|清单|准备|核对)",
+      "cap": "format.submission-package",
+      "slots": [
+        "items"
+      ],
+      "boost": 55,
+      "why": "投稿包组装"
+    },
+    {
+      "id": "voice-fingerprint",
+      "re": "(语体|文风|笔调|口吻|行文习惯|行文)[^。；\\n]{0,20}(指纹|迁移|统一|像|模仿|习惯)",
+      "cap": "polish.voice",
+      "slots": [
+        "target"
+      ],
+      "boost": 55,
+      "why": "语体指纹与文风迁移"
+    },
+    {
+      "id": "dedupe-rewrite",
+      "re": "(降重|查重|重复率|相似度|高度相似|凑字数)[^。；\\n]{0,18}(改写|重排|降|过|压缩|精简)",
+      "cap": "polish.rewrite",
+      "slots": [
+        "threshold"
+      ],
+      "boost": 55,
+      "why": "降重改写"
+    },
+    {
+      "id": "presubmit-self",
+      "re": "(投稿前|投之前|提交前).{0,14}(自审|自查|预筛|过一遍)",
+      "cap": "review.presubmit",
+      "slots": [
+        "checklist"
+      ],
+      "boost": 55,
+      "why": "投稿前自审"
+    },
+    {
+      "id": "reviewer-view",
+      "re": "(审稿人|reviewer).{0,14}(视角|会怎么|质疑|挑刺)",
+      "cap": "review.referee",
+      "slots": [
+        "paper"
+      ],
+      "boost": 55,
+      "why": "审稿人视角质疑"
+    },
+    {
+      "id": "review-selfcheck",
+      "re": "(我的审稿意见|审稿质量|这份审稿).{0,14}(自查|能不能执行|够不够)",
+      "cap": "review.selfcheck",
+      "slots": [
+        "report"
+      ],
+      "boost": 55,
+      "why": "审稿意见自查"
+    },
+    {
+      "id": "evidence-matrix",
+      "re": "(证据矩阵|数据提取表|提取表|矩阵表|矩阵)[^。；\\n]{0,18}(做|建|提取|填|做成)",
+      "cap": "literature.evidence-matrix",
+      "slots": [
+        "fields"
+      ],
+      "boost": 55,
+      "why": "证据矩阵"
+    },
+    {
+      "id": "citation-chase",
+      "re": "(引文追踪|查全补漏|引用追踪|顺藤摸瓜).{0,14}(做|怎么|找)",
+      "cap": "literature.citation-chase",
+      "slots": [
+        "seed"
+      ],
+      "boost": 55,
+      "why": "引文追踪"
+    },
+    {
+      "id": "library-dedupe",
+      "re": "(文献库|文献管理).{0,14}(去重|整理|合并|管理)",
+      "cap": "literature.library",
+      "slots": [
+        "library"
+      ],
+      "boost": 55,
+      "why": "文献库管理"
+    },
+    {
+      "id": "fulltext-get",
+      "re": "(全文|原文|PDF).{0,14}(获取|下载|授权|拿不到)",
+      "cap": "literature.fulltext-acquire",
+      "slots": [
+        "access"
+      ],
+      "boost": 55,
+      "why": "全文获取与授权边界"
+    },
+    {
+      "id": "claim-ledger",
+      "re": "(主张|论断|结论句).{0,14}(证据账本|出处|挂账|逐条对)",
+      "cap": "writing.claim-ledger",
+      "slots": [
+        "claims"
+      ],
+      "boost": 56,
+      "why": "主张—证据账本"
+    },
+    {
+      "id": "paper-workshop",
+      "re": "(论文全流程|从零写一篇|全程推进|从选题到投稿).{0,14}(推进|写|投稿|走一遍)",
+      "cap": "writing.paper-workshop",
+      "slots": [
+        "scope"
+      ],
+      "boost": 56,
+      "why": "全流程工坊"
+    },
+    {
+      "id": "thesis",
+      "re": "(学位论文|开题报告|毕业论文|硕士论文|博士论文).{0,14}(写|怎么写|框架)",
+      "cap": "writing.thesis",
+      "slots": [
+        "degree"
+      ],
+      "boost": 56,
+      "why": "学位论文与开题"
+    },
+    {
+      "id": "journal-voice",
+      "re": "(选刊|目标期刊).{0,14}(文风|体例|口吻)",
+      "cap": "writing.journal-profile",
+      "slots": [
+        "journal"
+      ],
+      "boost": 55,
+      "why": "目标期刊文风迁移"
+    },
+    {
+      "id": "zh-imrad",
+      "re": "(中文|医学论著).{0,14}(IMRaD|分节|起草|四段)",
+      "cap": "writing.zh-imrad",
+      "slots": [
+        "sections"
+      ],
+      "boost": 55,
+      "why": "中文 IMRaD 起草"
+    },
+    {
+      "id": "en-sci",
+      "re": "(SCI|英文论文|英文稿).{0,14}(起草|写|语言校准|改写)",
+      "cap": "writing.en-sci",
+      "slots": [
+        "journal"
+      ],
+      "boost": 55,
+      "why": "英文 SCI 起草"
+    },
+    {
+      "id": "intro-evidence",
+      "re": "(引言|前言|背景).{0,14}(证据链|怎么写|写)",
+      "cap": "writing.evidence",
+      "slots": [
+        "gap"
+      ],
+      "boost": 55,
+      "why": "引言证据链"
+    },
+    {
+      "id": "blueprint",
+      "re": "(蓝图|大纲|多章|五章|章节|逻辑顺序)[^。；\\n]{0,20}(编排|写前|先搭|重新排|重排|顺序)",
+      "cap": "writing.blueprint",
+      "slots": [
+        "outline"
+      ],
+      "boost": 55,
+      "why": "写前蓝图"
+    },
+    {
+      "id": "cite-arrange",
+      "re": "(引文|参考文献).{0,14}(编排|插入|放进正文)",
+      "cap": "writing.citation",
+      "slots": [
+        "style"
+      ],
+      "boost": 55,
+      "why": "引文编排"
+    },
+    {
+      "id": "zh-academic-voice",
+      "re": "(中文).{0,12}(学术语体|AI\\s*腔|清洗|语体)",
+      "cap": "writing.zh-voice",
+      "slots": [
+        "text"
+      ],
+      "boost": 55,
+      "why": "中文学术语体"
+    },
+    {
+      "id": "figure-caption-echo",
+      "re": "(图表|图|表).{0,12}(题注|正文呼应|呼应)",
+      "cap": "writing.figure-table",
+      "slots": [
+        "items"
+      ],
+      "boost": 55,
+      "why": "图表题注与正文呼应"
+    },
+    {
+      "id": "appeal",
+      "re": "(申诉|appeal|argue).{0,14}(怎么|信|写|理由)",
+      "cap": "review.appeal",
+      "slots": [
+        "decision"
+      ],
+      "boost": 55,
+      "why": "申诉与转投"
+    },
+    {
+      "id": "revise-strategy",
+      "re": "(大修|小修|major|minor).{0,14}(策略|怎么回|应对|改)",
+      "cap": "review.revise",
+      "slots": [
+        "decision"
+      ],
+      "boost": 55,
+      "why": "修回策略"
+    },
+    {
+      "id": "convergence",
+      "re": "(多轮|几轮|第\\s*\\d\\s*轮).{0,12}(审稿|评审).{0,12}(收敛|评分|阻断|阈值)",
+      "cap": "review.convergence",
+      "slots": [
+        "rounds"
+      ],
+      "boost": 55,
+      "why": "多轮审稿收敛"
+    },
+    {
+      "id": "mechanism-fig",
+      "re": "(机制图|机理图).{0,14}(画|绘制|做|改)",
+      "cap": "figures.mechanism",
+      "slots": [
+        "elements"
+      ],
+      "boost": 56,
+      "why": "机制图四要素硬门"
+    },
+    {
+      "id": "schematic",
+      "re": "(细胞|分子|蛋白).{0,12}(示意|元件|画个)",
+      "cap": "figures.schematic",
+      "slots": [
+        "elements"
+      ],
+      "boost": 55,
+      "why": "细胞与分子元件示意"
+    },
+    {
+      "id": "flow-fig",
+      "re": "(流程图|方法示意图|技术路线图|路线图|实验流程|流程)[^。；\\n]{0,20}(画|绘制|做|改|画成|示意图)",
+      "cap": "figures.flow",
+      "slots": [
+        "steps"
+      ],
+      "boost": 56,
+      "why": "流程与方法示意"
+    },
+    {
+      "id": "pub-grade-fig",
+      "re": "(出版级|投稿级|期刊级).{0,12}(单图|图).{0,12}(渲染|画|出)",
+      "cap": "figures.render",
+      "slots": [
+        "spec"
+      ],
+      "boost": 55,
+      "why": "出版级单图渲染"
+    },
+    {
+      "id": "metab-omics",
+      "re": "(代谢物|代谢组|metabolom).{0,14}(注释|数据|复用|鉴定)",
+      "cap": "data.metab-omics",
+      "slots": [
+        "platform"
+      ],
+      "boost": 55,
+      "why": "代谢组"
+    },
+    {
+      "id": "chem-target",
+      "re": "(小分子|化合物|靶点).{0,14}(结合|亲和力|IC50|Ki)",
+      "cap": "data.chem-target",
+      "slots": [
+        "compound"
+      ],
+      "boost": 55,
+      "why": "小分子与靶点"
+    },
+    {
+      "id": "expression-reuse",
+      "re": "(公共表达|表达数据|GEO|TCGA|GTEx).{0,14}(复用|下载|证据|查)",
+      "cap": "data.expression-reuse",
+      "slots": [
+        "cohort"
+      ],
+      "boost": 55,
+      "why": "公共表达数据复用"
+    },
+    {
+      "id": "web-deck",
+      "re": "(网页|HTML|在线|浏览器).{0,14}(演示|deck|幻灯)",
+      "cap": "slides.web-deck",
+      "slots": [
+        "format"
+      ],
+      "boost": 55,
+      "why": "网页型演示"
+    },
+    {
+      "id": "deck-system",
+      "re": "(母版|版式|视觉).{0,14}(统一|规范|系统|一套)",
+      "cap": "slides.deck-system",
+      "slots": [
+        "template"
+      ],
+      "boost": 55,
+      "why": "母版与视觉统一"
+    },
+    {
+      "id": "federated-search",
+      "re": "(多源|多个数据库|几个数据库).{0,14}(检索|查|搜)",
+      "cap": "literature.federated-search",
+      "slots": [
+        "sources"
+      ],
+      "boost": 55,
+      "why": "多源检索与日志"
+    },
+    {
+      "id": "fact-check",
+      "re": "(引用|文献|参考文献|引文)[^。；\\n]{0,18}(真伪|造假|是否存在|编造|撤稿|撤回|被撤|撤回了)",
+      "cap": "literature.fact-check",
+      "slots": [
+        "citation"
+      ],
+      "boost": 55,
+      "why": "引用真伪核验"
+    },
+    {
+      "id": "synthesis",
+      "re": "(主题归纳|综述骨架|归纳成).{0,14}(做|搭|写|几条)",
+      "cap": "literature.synthesis",
+      "slots": [
+        "themes"
+      ],
+      "boost": 55,
+      "why": "主题归纳与综述骨架"
+    },
+    {
+      "id": "cite-bind",
+      "re": "(题录|书目).{0,14}(抓取|绑定|导入|匹配)",
+      "cap": "format.cite-bind",
+      "slots": [
+        "source"
+      ],
+      "boost": 55,
+      "why": "题录抓取与书目绑定"
+    },
+    {
+      "id": "final-delivery",
+      "re": "(终稿|最终稿|交付).{0,14}(形态|格式|导出|发)",
+      "cap": "format.final-delivery",
+      "slots": [
+        "format"
+      ],
+      "boost": 55,
+      "why": "终稿交付形态"
+    },
+    {
+      "id": "research-question",
+      "re": "(研究问题|科学问题|假说|大问题)[^。；\\n]{0,20}(构建|提出|怎么|凝练|拆成|拆|具体问题)",
+      "cap": "ideation.question",
+      "slots": [
+        "question"
+      ],
+      "boost": 55,
+      "why": "研究问题与竞争假说"
+    },
+    {
+      "id": "topic-find",
+      "re": "(选题|课题方向|研究方向|没有方向|方向)[^。；\\n]{0,20}(定|找|怎么选|定不了|可以做的点|切入点|能做)",
+      "cap": "ideation.topic",
+      "slots": [
+        "topic"
+      ],
+      "boost": 55,
+      "why": "选题发现"
+    },
+    {
+      "id": "polish-audit",
+      "re": "(改后|润色后|修改后).{0,14}(审校|精修|核对|再核)",
+      "cap": "polish.audit",
+      "slots": [
+        "diff"
+      ],
+      "boost": 55,
+      "why": "改后审校"
+    }
+  ]
+}

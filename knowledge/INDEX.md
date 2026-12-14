@@ -7,38 +7,38 @@
 - 想知道某个技能原文：`research_kb_read(name="<技能名>")`，按 `file` 列的相对路径读取。
 - 本索引只在“同名近似技能到底哪个更全”这类**证据等级**问题上使用。
 
-合计 551 条源记录，科研相关 551 条，分布在 10 个能力域 + 1 个工具箱索引桶；
-被能力卡引用 235 个，其余仅编目留档。
+合计 570 条源记录，科研相关 561 条，分布在 10 个能力域 + 1 个工具箱索引桶；
+被能力卡引用 251 个，其余仅编目留档。
 
 ## 域目录
 
 | 域 | 技能数 | 科研相关 | 被能力卡引用 | 对应技能文件 |
 |---|---:|---:|---:|---|
-| 论文撰写 | 64 | 64 | 32 | `skills/research-writing.md` |
-| 润色与去 AI 痕迹 | 16 | 16 | 12 | `skills/research-polish.md` |
-| 科研绘图 | 37 | 37 | 20 | `skills/research-figures.md` |
+| 论文撰写 | 65 | 65 | 38 | `skills/research-writing.md` |
+| 润色与去 AI 痕迹 | 18 | 18 | 14 | `skills/research-polish.md` |
+| 科研绘图 | 37 | 37 | 19 | `skills/research-figures.md` |
 | 科研统计 | 34 | 34 | 22 | `skills/research-stats.md` |
-| 科研思路与标书 | 44 | 44 | 26 | `skills/research-ideation.md` |
-| 审稿与修回 | 24 | 24 | 18 | `skills/research-review.md` |
+| 科研思路与标书 | 45 | 45 | 27 | `skills/research-ideation.md` |
+| 审稿与修回 | 24 | 24 | 20 | `skills/research-review.md` |
 | 科研汇报与 PPT | 34 | 34 | 20 | `skills/research-slides.md` |
-| 文献与引文 | 34 | 34 | 17 | `skills/research-literature.md` |
-| 格式与交付 | 42 | 42 | 34 | `skills/research-format.md` |
+| 文献与引文 | 39 | 39 | 21 | `skills/research-literature.md` |
+| 格式与交付 | 43 | 43 | 34 | `skills/research-format.md` |
 | 数据获取与组学 | 50 | 50 | 28 | `skills/research-data.md` |
-| 工具箱（索引桶，不建能力卡） | 172 | 172 | 8 | — |
+| 工具箱（索引桶，不建能力卡） | 181 | 172 | 8 | — |
 
-## 论文撰写（64）
+## 论文撰写（65）
 
 | 技能名 | 体积 | 科研 | 被能力卡引用 | 文件 |
 |---|---:|:--:|---|---|
-| `aris-auto-paper-improvement-loop` | 42.6K | ✓ | — | `skills/writing/aris-auto-paper-improvement-loop.md` |
+| `aris-auto-paper-improvement-loop` | 42.6K | ✓ | writing.paper-workshop(member) | `skills/writing/aris-auto-paper-improvement-loop.md` |
 | ↳ | | | | Autonomously improve a generated paper via GPT-6-Astra xhigh review → implement fixes → recompile, for 2 rounds. Use when user says "改论文", "… |
 | `aris-deepxiv` | 8.8K | ✓ | — | `skills/writing/aris-deepxiv.md` |
 | ↳ | | | | Search and progressively read open-access academic papers through DeepXiv. Use when the user wants layered paper access, section-level readi… |
-| `aris-paper-plan` | 21.9K | ✓ | — | `skills/writing/aris-paper-plan.md` |
+| `aris-paper-plan` | 21.9K | ✓ | writing.paper-workshop(member) | `skills/writing/aris-paper-plan.md` |
 | ↳ | | | | Generate a structured paper outline from review conclusions and experiment results. Use when user says "写大纲", "paper outline", "plan the pap… |
-| `aris-paper-write` | 39.7K | ✓ | — | `skills/writing/aris-paper-write.md` |
+| `aris-paper-write` | 39.7K | ✓ | writing.paper-workshop(member) | `skills/writing/aris-paper-write.md` |
 | ↳ | | | | Draft LaTeX paper section by section from an outline. Use when user says "写论文", "write paper", "draft LaTeX", "开始写", or wants to generate La… |
-| `aris-paper-writing` | 52.4K | ✓ | — | `skills/writing/aris-paper-writing.md` |
+| `aris-paper-writing` | 52.4K | ✓ | writing.paper-workshop(member)、writing.claim-ledger(member) | `skills/writing/aris-paper-writing.md` |
 | ↳ | | | | Workflow 3: Full paper writing pipeline that goes from a narrative report to a polished, submission-ready PDF. Use when user says "写论文全流程", … |
 | `aris-proof-orchestrator` | 18.8K | ✓ | — | `skills/writing/aris-proof-orchestrator.md` |
 | ↳ | | | | Manage a stateful, run-directory-based proof project: continuation across runs, run-local source bookkeeping, manual GPT Pro handoff package… |
@@ -46,7 +46,7 @@
 | ↳ | | | | Writes rigorous mathematical proofs for ML/AI theory. Use when asked to prove a theorem, lemma, proposition, or corollary, fill in missing p… |
 | `aris-render-html` | 22.7K | ✓ | — | `skills/writing/aris-render-html.md` |
 | ↳ | | | | Render an ARIS Markdown / JSON artifact (IDEA_REPORT, AUTO_REVIEW, KILL_ARGUMENT, PAPER_PLAN, research-wiki state, etc.) into a single-file … |
-| `aris-result-to-claim` | 17.8K | ✓ | — | `skills/writing/aris-result-to-claim.md` |
+| `aris-result-to-claim` | 17.8K | ✓ | writing.claim-ledger(member) | `skills/writing/aris-result-to-claim.md` |
 | ↳ | | | | Use when experiments complete to judge what claims the results support, what they don't, and what evidence is still missing. Codex MCP evalu… |
 | `aris-writing-systems-papers` | 6.9K | ✓ | — | `skills/writing/aris-writing-systems-papers.md` |
 | ↳ | | | | Paragraph-level structural blueprint for 10-12 page systems papers targeting OSDI, SOSP, ASPLOS, NSDI, and EuroSys. Provides page allocation… |
@@ -90,6 +90,8 @@
 | ↳ | | | | Draft or audit manuscript Data/Code Availability statements, dataset access routes, repository plans, and FAIR metadata. Use for 数据可用性声明、数据共… |
 | `nature-paper-to-patent` | 4.5K | ✓ | — | `skills/writing/nature-paper-to-patent.md` |
 | ↳ | | | | Turn research papers or inventor materials into evidence-grounded Chinese invention patent drafts and technical disclosures. Use for 技术交底书、专… |
+| `nature-rockmech` | 8.1K | ✓ | writing.en-sci(member)、writing.journal-profile(member) | `skills/writing/nature-rockmech.md` |
+| ↳ | | | | NOT for Nature-portfolio targets. This is an overlay for English-language rock-mechanics and mining-engineering journals (IJRMMS, RMRE, TUST… |
 | `nature-shared` | 2.1K | ✓ | — | `skills/writing/nature-shared.md` |
 | ↳ | | | | Internal shared-reference support package for installed Nature Skills, including nature-writing, nature-polishing, nature-response, nature-r… |
 | `nature-social-science` | 11.5K | ✓ | — | `skills/writing/nature-social-science.md` |
@@ -104,7 +106,7 @@
 | ↳ | | | | Use when a research-writing task spans multiple sections, medium-sized revisions, full-paper drafting, or repeated quality failures |
 | `paper-revision-sop` | 8.0K | ✓ | polish.audit(member)、writing.zh-voice(member) | `skills/writing/paper-revision-sop.md` |
 | ↳ | | | | 学术论文润色修改全流程SOP。从审稿意见解析、论文全息诊断、可视化批注生成、分级改写执行到终审自检的完整闭环。当用户需要根据期刊审稿意见修改论文、需要论文润色、需要去AI味、需要学术写作规范检查时触发。典型触发："修改这篇论文""根据审稿意见润色""去AI味""按期刊要求压缩字数… |
-| `paper-writer` | 14.0K | ✓ | writing.zh-imrad(member)、writing.en-sci(member)、writing.evidence(member)、writing.blueprint(member) | `skills/writing/paper-writer.md` |
+| `paper-writer` | 14.0K | ✓ | writing.zh-imrad(member)、writing.en-sci(member)、writing.evidence(member)、writing.blueprint(member)、writing.claim-ledger(member) | `skills/writing/paper-writer.md` |
 | ↳ | | | | Drafts publishable paper prose from the author's own materials, from a single paragraph to a full manuscript, across STEM and non-STEM field… |
 | `paper-writing-studio` | 9.5K | ✓ | writing.journal-profile(member)、writing.figure-table(member) | `skills/writing/paper-writing-studio.md` |
 | ↳ | | | | Use this academic writing skill to polish or translate academic writing with an explicit Nature, IEEE, Elsevier, or neutral profile. Selects… |
@@ -159,16 +161,20 @@
 | `writing-medical` | 4.1K | ✓ | writing.zh-imrad(member)、writing.case-report(member) | `skills/writing/writing-medical.md` |
 | ↳ | | | | Use when writing medical, biological, or clinical research papers - provides IMRaD structure and reporting guidelines |
 
-## 润色与去 AI 痕迹（16）
+## 润色与去 AI 痕迹（18）
 
 | 技能名 | 体积 | 科研 | 被能力卡引用 | 文件 |
 |---|---:|:--:|---|---|
+| `academic-humanizer` | 16.4K | ✓ | polish.deai(member)、polish.en(member) | `skills/polish/academic-humanizer.md` |
+| ↳ | | | | Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and funding proposals (NSF Project Summary/Descrip… |
 | `academic-polish` | 2.5K | ✓ | polish.voice(member)、polish.rewrite(member) | `skills/polish/academic-polish-s.md` |
 | ↳ | | | | 学术文本润色：去口语化、优化逻辑、保持术语不变、中英互译、输出修改对照。 |
 | `anti-defensive-writing` | 5.4K | ✓ | — | `skills/polish/anti-defensive-writing.md` |
 | ↳ | | | | 消除学术写作中的防御性措辞：把「可能／或许／一定程度上」这类自我削弱表述改成有证据支撑的直陈，同时保留必要的不确定性标注。用于投稿前语体自查，中文与英文稿均适用。 |
 | `anti-defensive-writing-en` | 6.3K | ✓ | — | `skills/polish/anti-defensive-writing-en.md` |
 | ↳ | | | | Remove defensive hedging from English academic prose: replace vague qualifiers with evidence-backed claims while keeping legitimate uncertai… |
+| `dhdna-profiler` | 11.1K | ✓ | polish.voice(member) | `skills/polish/dhdna-profiler.md` |
+| ↳ | | | | Applies the DHDNA framework as an exploratory rubric for reasoning and writing patterns in supplied text. Used for explicit requests for DHD… |
 | `humanizer` | 17.4K | ✓ | polish.en(member) | `skills/polish/humanizer.md` |
 | ↳ | | | | Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on… |
 | `humanizer-zh` | 20.6K | ✓ | polish.deai(member) | `skills/polish/humanizer-zh.md` |
@@ -268,7 +274,7 @@
 | ↳ | | | | Generates scientific diagram drafts using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.7 Flash for quality review. Refine… |
 | `scientific-visualization` | 15.4K | ✓ | figures.panel(member)、figures.style(member)、figures.audit(member)、format.figtable(member) | `skills/figures/scientific-visualization.md` |
 | ↳ | | | | Creates and audits truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly. Use it for figure design,… |
-| `scientific-visualization` | 24.9K | ✓ | figures.panel(member)、figures.style(member)、figures.audit(member)、format.figtable(member) | `skills/figures/scientific-visualization-3.md` |
+| `scientific-visualization-v2` | 24.9K | ✓ | — | `skills/figures/scientific-visualization-3.md` |
 | ↳ | | | | Meta-skill for publication-ready figures. Use when creating journal submission figures requiring multi-panel layouts, significance annotatio… |
 | `seaborn` | 13.4K | ✓ | figures.render(member)、figures.statplot(member) | `skills/figures/seaborn.md` |
 | ↳ | | | | Creates Seaborn statistical visualizations with pandas integration for distributions, relationships, categorical comparisons, regression dis… |
@@ -348,7 +354,7 @@
 | `umap-learn` | 21.5K | ✓ | — | `skills/stats/umap-learn.md` |
 | ↳ | | | | Applies UMAP-learn to nonlinear dimensionality reduction, 2D/3D embeddings, clustering preprocessing, supervised or semi-supervised UMAP, De… |
 
-## 科研思路与标书（44）
+## 科研思路与标书（45）
 
 | 技能名 | 体积 | 科研 | 被能力卡引用 | 文件 |
 |---|---:|:--:|---|---|
@@ -434,6 +440,8 @@
 | ↳ | | | | Run LLM-powered social simulations at scale: silicon sampling, generative ABM, survey/vignette/conjoint experiments, opinion dynamics. Multi… |
 | `scientific-brainstorming` | 14.6K | ✓ | ideation.topic(member) | `skills/ideation/scientific-brainstorming.md` |
 | ↳ | | | | Facilitates evidence-aware scientific ideation with independent generation, structured discussion, explicit assumptions, transparent evaluat… |
+| `scientist-two` | 8.8K | ✓ | ideation.topic(member)、ideation.design(member)、review.audit(member)、review.rebuttal(member) | `skills/ideation/scientist-two.md` |
+| ↳ | | | | Google Cloud AI Research 与滑铁卢大学的自主科研多智能体框架（arXiv:2609.19644）的方法与结果速查： |
 | `tech-paper-template` | 7.0K | ✓ | ideation.feasibility(member) | `skills/ideation/tech-paper-template.md` |
 | ↳ | | | | Structures a technical paper's full logical skeleton using a thinking-template table (research background, limitations, key idea or goal, ch… |
 | `uspto-database` | 18.3K | ✓ | — | `skills/ideation/uspto-database.md` |
@@ -447,7 +455,7 @@
 |---|---:|:--:|---|---|
 | `academic-pre-review-committee` | 5.8K | ✓ | review.presubmit(member) | `skills/review/academic-pre-review-committee.md` |
 | ↳ | | | | 由五位资深审稿人组成的"学术预审委员会"，根据用户需求调度对应的审稿人角色进行论文审查。支持全面审稿（依次调度全部五个角色）和指定维度审稿。触发关键词：审稿、预审、论文审查、理论贡献、方法论、文献对话、逻辑链条、主编预筛、desk reject。 |
-| `aris-auto-review-loop` | 75.0K | ✓ | — | `skills/review/aris-auto-review-loop.md` |
+| `aris-auto-review-loop` | 75.0K | ✓ | review.convergence(member) | `skills/review/aris-auto-review-loop.md` |
 | ↳ | | | | Autonomous multi-round research review loop. In Copilot CLI it defaults to the native complementary rubber-duck subagent with host-event mod… |
 | `aris-auto-review-loop-minimax` | 13.0K | ✓ | — | `skills/review/aris-auto-review-loop-minimax.md` |
 | ↳ | | | | Autonomous multi-round research review loop using MiniMax API. Use when you want to use MiniMax instead of Codex MCP for external review. Tr… |
@@ -461,7 +469,7 @@
 | ↳ | | | | Zero-context verification that every number, comparison, and scope claim in the paper matches raw result files. Uses a fresh cross-model rev… |
 | `aris-rebuttal` | 25.5K | ✓ | review.revise(member)、review.rebuttal(member)、review.appeal(member) | `skills/review/aris-rebuttal.md` |
 | ↳ | | | | Workflow 4: Submission rebuttal pipeline. Parses external reviews, enforces coverage and grounding, drafts a safe text-only rebuttal under v… |
-| `aris-research-review` | 13.7K | ✓ | — | `skills/review/aris-research-review.md` |
+| `aris-research-review` | 13.7K | ✓ | review.convergence(member) | `skills/review/aris-research-review.md` |
 | ↳ | | | | Get a deep critical review of research from a selected reviewer (Codex by default, Gemini, Grok, Claude Code, or manual). Use when user says… |
 | `aris-resubmit-pipeline` | 33.9K | ✓ | — | `skills/review/aris-resubmit-pipeline.md` |
 | ↳ | | | | Workflow 5: orchestrate a text-only resubmit of a polished paper to a different venue under hard constraints (no new experiments, no bib edi… |
@@ -487,7 +495,7 @@
 | ↳ | | | | Run a 6-agent pre-submission review of a pre-analysis plan (PAP) for a specified registration target or journal |
 | `review-paper` | 43.0K | ✓ | review.referee(member) | `skills/review/arf-review-paper.md` |
 | ↳ | | | | Run a 7-agent pre-submission referee report for an academic paper targeting a specified journal, with a verification pass that removes wrong… |
-| `review-paper-light` | 9.1K | ✓ | review.presubmit(member)、review.selfcheck(member) | `skills/review/arf-review-paper-light.md` |
+| `review-paper-light` | 9.1K | ✓ | review.presubmit(member)、review.selfcheck(member)、review.convergence(member) | `skills/review/arf-review-paper-light.md` |
 | ↳ | | | | Run a fast 2-agent pre-submission check for an economics paper — focuses on contribution, identification, and causal overclaiming. Completes… |
 | `scholar-ethics` | 37.9K | ✓ | ideation.ethics(member) | `skills/review/scholar-ethics.md` |
 | ↳ | | | | Research ethics toolkit for social scientists. Covers (1) AI tool data privacy audit — document and report how data was handled when using t… |
@@ -567,7 +575,7 @@
 | `slides` | 1.7K | ✓ | — | `skills/slides/slides.md` |
 | ↳ | | | | Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies. |
 
-## 文献与引文（34）
+## 文献与引文（39）
 
 | 技能名 | 体积 | 科研 | 被能力卡引用 | 文件 |
 |---|---:|:--:|---|---|
@@ -603,6 +611,8 @@
 | ↳ | | | | Efficient database search tool for bioRxiv preprint server. Use this skill when searching for life sciences preprints by keywords, authors, … |
 | `deep-research` | 9.4K | ✓ | literature.synthesis(member) | `skills/literature/deep-research.md` |
 | ↳ | | | | Runs a deep, survey-grade literature investigation on a research topic: freezes research questions, searches from multiple adversarial persp… |
+| `deeppapernote` | 21.6K | ✓ | literature.close-read(member) | `skills/literature/deeppapernote.md` |
+| ↳ | | | | Generate a high-quality deep-reading note for a single paper and write it into an Obsidian-style vault. Use when the user gives a paper titl… |
 | `exa-search` | 6.3K | ✓ | — | `skills/literature/exa-search.md` |
 | ↳ | | | | Searches scientific and technical web content with Exa and extracts page or PDF text from URLs in batches. Supports scholarly discovery with… |
 | `huggingface-papers` | 9.1K | ✓ | — | `skills/literature/huggingface-papers.md` |
@@ -621,6 +631,10 @@
 | ↳ | | | | Use when a user needs lawful academic full text, CNKI institutional access, English OA retrieval, publisher API access, institutional browse… |
 | `nature-paper-xray` | 6.0K | ✓ | — | `skills/literature/nature-paper-xray.md` |
 | ↳ | | | | X-ray a paper PDF into its structural skeleton: section map, figure/table inventory, claim-evidence pairs and citation hotspots, so a reader… |
+| `organize-wiki` | 4.9K | ✓ | literature.library(member) | `skills/literature/organize-wiki.md` |
+| ↳ | | | | Use when the user wants to organize their paper library (整理知识库): review or change its domain folders, write the domain convention DeepPaperN… |
+| `paper-glossary` | 6.0K | ✓ | literature.close-read(member) | `skills/literature/paper-glossary.md` |
+| ↳ | | | | Use when building reusable Obsidian glossary notes from an existing paper source manifest, optionally with a raw-sections override, especial… |
 | `paper-lookup` | 25.8K | ✓ | literature.search-plan(member)、literature.federated-search(member)、literature.doi-validate(member)、literature.fulltext-acquire(member) | `skills/literature/paper-lookup.md` |
 | ↳ | | | | Searches 18 scholarly APIs for papers, preprints, citations, open-access full text, repository records, and journal OA status, and returns r… |
 | `paperclip` | 12.9K | ✓ | — | `skills/literature/paperclip.md` |
@@ -635,12 +649,16 @@
 | ↳ | | | | 根据用户输入的中文或英文意图，直接根据需求查找相关文献，或自动构建PubMed布尔检索式，检索并筛选适合引用的参考文献。适用于快速寻找特定主题的高质量文献证据及补全引用。 |
 | `research-deep` | 3.2K | ✓ | — | `skills/literature/research-deep.md` |
 | ↳ | | | | Read research outline, launch independent agent for each item for deep research. Disable task output. |
+| `research-memory` | 5.0K | ✓ | literature.library(member) | `skills/literature/research-memory.md` |
+| ↳ | | | | Use when the user wants to build, update, or review their research memory (研究记忆), the Obsidian note of their research directions that DeepPa… |
 | `scholar-lit-review-hypothesis` | 57.6K | ✓ | ideation.question(member)、literature.synthesis(member) | `skills/literature/scholar-lit-review-hypothesis.md` |
 | ↳ | | | | Conduct a systematic literature review AND develop theory and hypotheses in one integrated workflow. Use when the user wants to map existing… |
 | `scholar-monitor` | 45.8K | ✓ | literature.citation-chase(member) | `skills/literature/scholar-monitor.md` |
 | ↳ | | | | Current-awareness literature monitoring for social sciences. Tracks new publications from top journals (ASR, AJS, Demography, Social Forces,… |
+| `scientist-two-generated-papers` | 3.4K | ✓ | — | `skills/literature/scientist-two-generated-papers.md` |
+| ↳ | | | | ScientistTwo（arXiv:2609.19644）项目网站随包发布的 86 篇 AI 生成论文的文本库，覆盖深度学习、应用、 |
 
-## 格式与交付（42）
+## 格式与交付（43）
 
 | 技能名 | 体积 | 科研 | 被能力卡引用 | 文件 |
 |---|---:|:--:|---|---|
@@ -664,7 +682,7 @@
 | ↳ | | | | Add real references and standardize citations for research papers and theses. Supports CrossRef integration, multiple citation formats (APA/… |
 | `docx` | 19.6K | ✓ | format.typeset(member)、format.final-delivery(member) | `skills/format/docx.md` |
 | ↳ | | | | Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of '… |
-| `docx` | 19.3K | ✓ | format.typeset(member)、format.final-delivery(member) | `skills/format/docx-2.md` |
+| `docx-v2` | 19.3K | ✓ | — | `skills/format/docx-2.md` |
 | ↳ | | | | 当用户想要创建、读取、编辑或操作 Word 文档（.docx 文件）时，始终使用本技能。触发情形包括：任何提及 'Word doc'、'word document'、'.docx'，或请求生成带目录、标题、页码或信头等格式的专业文档。也用于从 .docx 文件中提取或重组内容、在… |
 | `find-paper-references` | 12.7K | ✓ | format.intext-cite(member) | `skills/format/find-paper-references.md` |
 | ↳ | | | | 自动为学术论文 Markdown 文件查找参考文献。读取论文全文，识别每个需要引用的知识点（流行病学数据、机制描述、已有研究结论等），为每个知识点通过 PubMed 检索 3-5 篇最相关文献，在原文句末插入 [PMID:XXXXXXXX] 标记，并生成独立的候选参考文献列表文件… |
@@ -676,6 +694,8 @@
 | ↳ | | | | 学术论文打假检测器，致敬耿同学。分析学术论文 PDF，检测数据造假、图片复用/拼接、Western blot 操纵、统计异常等学术不端行为。当用户提供论文 PDF 要求"查重"、"打假"、"检测造假"、"论文分析"、"学术打假"时使用。 |
 | `huggingface-paper-publisher` | 16.3K | ✓ | — | `skills/format/huggingface-paper-publisher.md` |
 | ↳ | | | | Publish and manage research papers on Hugging Face Hub. Supports creating paper pages, linking papers to models/datasets, claiming authorshi… |
+| `iso-standards-readiness` | 17.9K | ✓ | format.final-delivery(member) | `skills/format/iso-standards-readiness.md` |
+| ↳ | | | | Prepares and structurally reviews readiness evidence for ISO management-system and laboratory-competence standards - ISO 13485 medical devic… |
 | `latex-output` | 5.4K | ✓ | format.typeset(member)、format.final-delivery(member) | `skills/format/latex-output.md` |
 | ↳ | | | | Use when user requests LaTeX format output or has provided school/journal LaTeX templates |
 | `liteparse` | 12.4K | ✓ | format.pdf-pipeline(member)、format.doc-audit(member)、literature.fulltext-acquire(member)、literature.close-read(member) | `skills/format/liteparse.md` |
@@ -834,7 +854,7 @@
 | `zinc-database` | 13.6K | ✓ | data.chem-target(member) | `skills/data/zinc-database.md` |
 | ↳ | | | | Access ZINC (230M+ purchasable compounds). Search by ZINC ID/SMILES, similarity searches, 3D-ready structures for docking, analog discovery,… |
 
-## 工具箱（索引桶，不建能力卡）（172）
+## 工具箱（索引桶，不建能力卡）（181）
 
 | 技能名 | 体积 | 科研 | 被能力卡引用 | 文件 |
 |---|---:|:--:|---|---|
@@ -926,6 +946,8 @@
 | ↳ | | | | Fill in the per-paper TODO sections of research-wiki/papers/<slug>.md pages that literature-ingest skills leave as bare scaffolds. Use when … |
 | `astropy` | 17.0K | ✓ | — | `skills/toolbox/astropy.md` |
 | ↳ | | | | Core Python library for astronomy and astrophysics workflows that need Astropy APIs, including units/quantities, coordinates, FITS I/O, tabl… |
+| `autoskill` | 16.5K |  | — | `skills/toolbox/autoskill.md` |
+| ↳ | | | | Analyzes user-requested Screenpipe history windows to detect repeated research workflows, match existing scientific skills, and stage new sk… |
 | `bids` | 14.7K | ✓ | — | `skills/toolbox/bids.md` |
 | ↳ | | | | Organize, validate and convert neuroimaging datasets to the Brain Imaging Data Structure (BIDS) layout, including sidecar JSON metadata, eve… |
 | `biopython` | 17.3K | ✓ | — | `skills/toolbox/biopython.md` |
@@ -988,6 +1010,8 @@
 | ↳ | | | | Analyzes, manipulates, compares, annotates, and visualizes phylogenetic or other hierarchical trees with ETE 4. Supports Newick/Nexus tree I… |
 | `experiment-results-planning` | 3.9K | ✓ | ideation.design(member) | `skills/toolbox/experiment-results-planning.md` |
 | ↳ | | | | Use when designing experiments, result tables, mock planning data, evaluation protocols, or results sections before real data are final |
+| `fictiv` | 13.9K |  | — | `skills/toolbox/fictiv.md` |
+| ↳ | | | | Operates Fictiv (app.fictiv.com), the on-demand manufacturing platform, end to end in the user's browser. Covers uploading CAD parts, config… |
 | `flowio` | 13.6K | ✓ | — | `skills/toolbox/flowio.md` |
 | ↳ | | | | Reads, inspects, and writes Flow Cytometry Standard (FCS) 2.0, 3.0, and 3.1 files with FlowIO. Use for low-level FCS metadata and channel in… |
 | `flowkit` | 8.7K | ✓ | — | `skills/toolbox/flowkit.md` |
@@ -1000,6 +1024,8 @@
 | ↳ | | | | Supports geospatial research workflows for remote sensing, vector and raster GIS, spatial statistics, terrain and network analysis, and mach… |
 | `geopandas` | 15.3K | ✓ | — | `skills/toolbox/geopandas.md` |
 | ↳ | | | | Guidance and local audit tools for Python workflows that directly use GeoPandas GeoSeries, GeoDataFrame, spatial operations, or vector-data … |
+| `get-available-resources` | 11.4K |  | — | `skills/toolbox/get-available-resources.md` |
+| ↳ | | | | Detects host inventory and effective CPU, memory, disk, scheduler, container, and accelerator limits when a user asks for resource-aware pla… |
 | `gget` | 11.2K | ✓ | — | `skills/toolbox/gget.md` |
 | ↳ | | | | Queries 20+ bioinformatics resources through CLI/Python. Supports quick lookups of gene info, BLAST/BLAT, viral sequence downloads, PDB/mmCI… |
 | `gtars` | 15.0K | ✓ | — | `skills/toolbox/gtars.md` |
@@ -1022,12 +1048,16 @@
 | ↳ | | | | Analyzes pooled CRISPR screen FASTQ reads and guide-count matrices with MAGeCK, validates guide libraries and contrasts, measures replicate … |
 | `marine-carbonate-chemistry` | 9.5K | ✓ | — | `skills/toolbox/marine-carbonate-chemistry.md` |
 | ↳ | | | | Solves seawater carbonate chemistry with PyCO2SYS for chemical oceanography, ocean acidification, and marine carbon-cycle research. Use for … |
+| `market-research-reports` | 15.0K |  | — | `skills/toolbox/market-research-reports.md` |
+| ↳ | | | | Builds evidence-traceable market research reports and assumption-driven market sizing or forecast scenarios. Use for market definition, indu… |
 | `matchms` | 12.8K | ✓ | — | `skills/toolbox/matchms.md` |
 | ↳ | | | | Processes, cleans, compares, and searches tandem mass spectra with matchms. Use for MS/MS file I/O, metadata harmonization, peak filtering, … |
 | `matlab` | 16.5K | ✓ | — | `skills/toolbox/matlab.md` |
 | ↳ | | | | Builds, reviews, migrates, and plans MATLAB or GNU Octave numerical workflows. Use for arrays, tabular/time data, tests, projects, graphics,… |
 | `medchem` | 15.7K | ✓ | — | `skills/toolbox/medchem.md` |
 | ↳ | | | | Applies medicinal chemistry filters for compound triage, using drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS,… |
+| `modal` | 17.6K |  | — | `skills/toolbox/modal.md` |
+| ↳ | | | | Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs. Use when deploying or serving AI/ML models, run… |
 | `molecular-dynamics` | 19.0K | ✓ | — | `skills/toolbox/molecular-dynamics.md` |
 | ↳ | | | | Runs and analyzes molecular dynamics simulations with OpenMM and MDAnalysis. Sets up protein/small molecule systems, defines force fields, r… |
 | `molfeat` | 9.4K | ✓ | — | `skills/toolbox/molfeat.md` |
@@ -1066,6 +1096,8 @@
 | ↳ | | | | Perform AI-powered web searches with real-time information using Perplexity models via LiteLLM and OpenRouter. This skill should be used whe… |
 | `phylogenetics` | 9.3K | ✓ | — | `skills/toolbox/phylogenetics.md` |
 | ↳ | | | | Builds and analyzes phylogenetic trees using MAFFT multiple sequence alignment, IQ-TREE maximum likelihood with ModelFinder and branch suppo… |
+| `pi-agent` | 8.1K |  | — | `skills/toolbox/pi-agent.md` |
+| ↳ | | | | Builds with and operates Pi, the minimal terminal coding harness. Use for installing Pi, configuring providers/models/settings/environment v… |
 | `polars` | 13.3K | ✓ | — | `skills/toolbox/polars.md` |
 | ↳ | | | | High-performance DataFrame library for Python ETL, analytics, and pandas migration. It supports expression-based data manipulation with lazy… |
 | `polars-bio` | 12.8K | ✓ | — | `skills/toolbox/polars-bio.md` |
@@ -1074,6 +1106,8 @@
 | ↳ | | | | Designs and audits PCR and RT-qPCR primers with Primer3, explicit thermodynamic conditions, reference-based off-target amplification searche… |
 | `protocolsio-integration` | 13.5K | ✓ | — | `skills/toolbox/protocolsio-integration.md` |
 | ↳ | | | | Reads, validates, and safely exports protocols.io data with current official REST/MCP contracts, or creates non-executing mutation plans. Th… |
+| `pufferlib` | 15.3K |  | — | `skills/toolbox/pufferlib.md` |
+| ↳ | | | | Version-aware guidance for PufferLib reinforcement-learning environments, vectorization, policies, PuffeRL training, evaluation, and safe ch… |
 | `pybamm` | 7.2K | ✓ | — | `skills/toolbox/pybamm.md` |
 | ↳ | | | | Simulates lithium-ion battery charge, discharge and rest experiments with PyBaMM, records parameter-set provenance, checks mesh and solver s… |
 | `pycalphad` | 8.1K | ✓ | — | `skills/toolbox/pycalphad.md` |
@@ -1168,10 +1202,14 @@
 | ↳ | | | | Supports PyTorch Geometric (PyG) graph neural networks — node/link/graph classification, message passing (GCN, GAT, GraphSAGE, GIN), heterog… |
 | `torchdrug` | 12.2K | ✓ | — | `skills/toolbox/torchdrug.md` |
 | ↳ | | | | Builds and troubleshoots TorchDrug 0.2.1 workflows for molecular graphs, property prediction, self-supervised pretraining, molecule generati… |
+| `transformers` | 11.0K |  | — | `skills/toolbox/transformers.md` |
+| ↳ | | | | Hugging Face Transformers for loading Hub models, running pipeline inference, text generation, and Trainer fine-tuning on NLP, vision, audio… |
 | `treatment-plans` | 12.5K | ✓ | — | `skills/toolbox/treatment-plans.md` |
 | ↳ | | | | Formats and structurally validates local treatment-plan documentation after clinical decisions have already been supplied and verified by au… |
 | `uncertainty-and-units` | 21.6K | ✓ | — | `skills/toolbox/uncertainty-and-units.md` |
 | ↳ | | | | Tracks physical units and propagates measurement uncertainty in scientific calculations using pint and uncertainties. Use for unit conversio… |
+| `usfiscaldata` | 9.4K |  | — | `skills/toolbox/usfiscaldata.md` |
+| ↳ | | | | Queries the U.S. Treasury Fiscal Data REST API for federal financial data. No API key required. Use for national debt (Debt to the Penny), D… |
 | `vaex` | 7.7K | ✓ | — | `skills/toolbox/vaex.md` |
 | ↳ | | | | Processes large tabular scientific datasets with Vaex expressions, filtered views, streamed statistics, binned visualizations, and file conv… |
 | `waypoint-bio` | 16.6K | ✓ | — | `skills/toolbox/waypoint-bio.md` |

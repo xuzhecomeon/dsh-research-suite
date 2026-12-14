@@ -1,37 +1,72 @@
 {
   "domain": "polish",
-  "version": "3.3.0",
+  "version": "4.1.0",
   "entries": [
     {
-      "dir": "academic-polish-s__skillhub",
+      "dir": "academic-humanizer",
+      "name": "academic-humanizer",
+      "verdict": "fused",
+      "why": "学术写作去 AI 化（v0.3.3）：覆盖论文、基金申请书（NSF/NIH）与通用学术文本；与既有 humanizer 互补，侧重学术语域与句法层。",
+      "cards": [
+        "polish.deai",
+        "polish.en"
+      ],
+      "source_excerpt": "Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly conventions, ma"
+    },
+    {
+      "dir": "academic-polish-s",
       "name": "academic-polish",
       "verdict": "fused",
       "why": "语体卡补强、降重卡兜底。去口语化词表与对照式输出格式轻便可靠，适合作为轻改场景的低成本路径。",
       "cards": [
         "polish.voice",
         "polish.rewrite"
-      ]
+      ],
+      "source_excerpt": "学术文本润色：去口语化、优化逻辑、保持术语不变、中英互译、输出修改对照。"
     },
     {
       "dir": "anti-defensive-writing",
       "name": "anti-defensive-writing",
       "verdict": "index-only",
-      "why": "润色方法与本域卡重叠，未单列为成员；按需直读其判据与示例",
-      "cards": []
+      "why": "润色方法与本域卡重叠，未单列为成员；按需直读其判据与示例；本条 anti-defensive-writing：消除学术写作中的防御性措辞：把「可能／或许／一定程度上」这类自我削弱表述改成有证",
+      "cards": [],
+      "source_excerpt": "消除学术写作中的防御性措辞：把「可能／或许／一定程度上」这类自我削弱表述改成有证据支撑的直陈，同时保留必要的不确定性标注。用于投稿前语体自查，中文与英文稿均适用。"
     },
     {
       "dir": "anti-defensive-writing-en",
       "name": "anti-defensive-writing-en",
       "verdict": "index-only",
-      "why": "润色方法与本域卡重叠，未单列为成员；按需直读其判据与示例",
-      "cards": []
+      "why": "润色方法与本域卡重叠，未单列为成员；按需直读其判据与示例；本条 anti-defensive-writing-en：Remove defensive hedging from English ac",
+      "cards": [],
+      "source_excerpt": "Remove defensive hedging from English academic prose: replace vague qualifiers with evidence-backed claims while keeping legitimate uncertainty statements. Use"
     },
     {
       "dir": "arf-voice-builder",
       "name": "voice-builder",
       "verdict": "index-only",
-      "why": "润色方法与本域卡重叠，未单列为成员；按需直读其判据与示例",
-      "cards": []
+      "why": "润色方法与本域卡重叠，未单列为成员；按需直读其判据与示例；本条 voice-builder：Build, test and maintain a voice file fr",
+      "cards": [],
+      "source_excerpt": "Build, test and maintain a voice file from the user's own writing, so that an agent edits and drafts in their voice. Reads a folder of the user's papers or othe"
+    },
+    {
+      "dir": "dhdna-profiler",
+      "name": "dhdna-profiler",
+      "verdict": "fused",
+      "why": "DHDNA 推理与写作模式画像，用于文本认知风格自省；可作为去 AI 味前的写作习惯诊断。",
+      "cards": [
+        "polish.voice"
+      ],
+      "source_excerpt": "Applies the DHDNA framework as an exploratory rubric for reasoning and writing patterns in supplied text. Used for explicit requests for DHDNA, cognitive-style reflection, a thinking-pattern profile,"
+    },
+    {
+      "dir": "humanizer",
+      "name": "humanizer",
+      "verdict": "fused",
+      "why": "英改卡兜底。英文学术 AI 痕迹十类模式覆盖面最全，适合作为英文稿的最后一遍通扫。",
+      "cards": [
+        "polish.en"
+      ],
+      "source_excerpt": "Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedia's compreh"
     },
     {
       "dir": "humanizer-zh",
@@ -40,23 +75,16 @@
       "why": "去 AI 味卡补强。空话三级分级与同义轮换表补上主用技能偏重结构、句子层粒度不足的短板。",
       "cards": [
         "polish.deai"
-      ]
-    },
-    {
-      "dir": "humanizer__skillhub",
-      "name": "humanizer",
-      "verdict": "fused",
-      "why": "英改卡兜底。英文学术 AI 痕迹十类模式覆盖面最全，适合作为英文稿的最后一遍通扫。",
-      "cards": [
-        "polish.en"
-      ]
+      ],
+      "source_excerpt": "编辑中文文章、评论和文档中的空话、重复及模板化表达，让文字更自然，同时保留事实、确定程度和作者声音。适用于润色已有文本，不用于判断作者身份或保证通过 AI 检测器。触发词：去 AI 味、去除 AI 痕迹、去 AI 化、降 AI 味、写得像人写的、论文/综述/标书/科普去 AI 味。"
     },
     {
       "dir": "nature-paper-trans",
       "name": "nature-paper-trans",
       "verdict": "index-only",
-      "why": "润色方法与本域卡重叠，未单列为成员；按需直读其判据与示例",
-      "cards": []
+      "why": "润色方法与本域卡重叠，未单列为成员；按需直读其判据与示例；本条 nature-paper-trans：将英文论文 PDF 的指定页面或全文逐页翻译为简体中文图片型 PDF，尽量保留原",
+      "cards": [],
+      "source_excerpt": "将英文论文 PDF 的指定页面或全文逐页翻译为简体中文图片型 PDF，尽量保留原文的版式、分栏、图表和公式；最终仅交付中文 PDF。用于论文阅读翻译，不用于可编辑 Word 重建或逐字审校。"
     },
     {
       "dir": "nature-polishing",
@@ -66,7 +94,8 @@
       "cards": [
         "polish.en",
         "polish.voice"
-      ]
+      ],
+      "source_excerpt": "Polish, translate, or tighten existing academic prose while preserving facts, terminology, and evidence boundaries. Use for 论文润色、学术翻译、正文精简, or manuscript LaTeX"
     },
     {
       "dir": "no-ai-slop",
@@ -75,17 +104,19 @@
       "why": "去 AI 味卡补强。Edit/Detect 双模式与「可移植性检验」提供了一条可机械判定的废话判据，是本域唯一的可判定性工具。",
       "cards": [
         "polish.deai"
-      ]
+      ],
+      "source_excerpt": "Edit drafts into sharper, more human writing while preserving the writer's personal voice, or detect AI-slop patterns without rewriting. Use when the user wants"
     },
     {
-      "dir": "paper-deweight-fd__skillhub",
+      "dir": "paper-deweight-fd",
       "name": "paper-deweight",
       "verdict": "fused",
       "why": "中文去 AI 味与降重改写两张卡的主用。七类结构层痕迹、字数守恒 ±5%、双层改写顺序这三条是别的技能都没有的硬约束。",
       "cards": [
         "polish.deai",
         "polish.rewrite"
-      ]
+      ],
+      "source_excerpt": "论文降重工具。用于降低论文重复率和 AIGC 检测率，通过同义词替换、句式变换、结构重组、文献综述模板等方法对论文进行改写降重。覆盖词汇/句式层与篇章结构层双维度降AI（序数并列、对仗结构、总分总闭环、句长节奏等七类高频痕迹模式）。改写遵循三条硬性铁律：保持学术风格（原文口语化也须回书面语）、字数变动±5%以内、不生硬"
     },
     {
       "dir": "paper-polish",
@@ -94,17 +125,19 @@
       "why": "英文润色与中译英卡的主用。把「忠实作者原意」置于一切规则之上、越界改动逐条确认，这是英改最容易失控处最需要的纪律。",
       "cards": [
         "polish.en"
-      ]
+      ],
+      "source_excerpt": "Polishes existing academic prose while preserving the author's meaning: grammar and flow repair, tone calibration against evidence strength, AI-tone removal, an"
     },
     {
-      "dir": "paper-polisherskill__skillhub",
+      "dir": "paper-polisherskill",
       "name": "paper-polisher",
       "verdict": "fused",
       "why": "降重卡补强、审校卡补强。降重到 Word 精修的流水线顺序与版式要求可直接复用，但自动化程度高、不解释改动依据，故不作主用。",
       "cards": [
         "polish.rewrite",
         "polish.audit"
-      ]
+      ],
+      "source_excerpt": "学术论文智能精修工具，一站式完成论文降重、AI痕迹去除与 Word 文档输出。当用户需要为论文降重、去AI味、学术文本润色、生成精修后的Word文档时触发。全自动流程：降低查重率 → 去除AI写作特征 → 输出专业Word文档。"
     },
     {
       "dir": "qinyan-paper-polish",
@@ -113,7 +146,8 @@
       "why": "降重卡补强。学术规范句式库与「术语不动」的纪律补上改写时最容易跑掉的准确性。",
       "cards": [
         "polish.rewrite"
-      ]
+      ],
+      "source_excerpt": "沁言学术通用论文润色优化 - 按照专业学术规范对中英文学术论文、学位论文和专业报告进行语言润色，提升表达质量、逻辑连贯性和格式规范性。适用于未指定期刊的常规润色；若用户明确要求 Nature/Nature Communications 风格、章节级论证重构、声称—证据边界审查或投稿级英文精修，改用 qinyan-nat"
     },
     {
       "dir": "scholar-polish",
@@ -123,7 +157,8 @@
       "cards": [
         "polish.voice",
         "polish.audit"
-      ]
+      ],
+      "source_excerpt": "Personalize and refine academic manuscript writing style by injecting distinctive authorial micro-patterns (tiny topos). Detects and replaces generic hedging st"
     },
     {
       "dir": "stop-slop",
@@ -132,16 +167,18 @@
       "why": "去 AI 味卡兜底。清单极短只够交付前快扫，但正因为短，作为最后一道 60 秒闸门成本最低。",
       "cards": [
         "polish.deai"
-      ]
+      ],
+      "source_excerpt": "Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells."
     },
     {
-      "dir": "wb-academic-polish__skillhub",
+      "dir": "wb-academic-polish",
       "name": "wb-academic-polish",
       "verdict": "fused",
       "why": "英改卡补强。术语校准清单与投稿信、回复信结构可用；其宣称的 AIGC 检测与影响因子数据本插件不能执行，只取其清单部分。",
       "cards": [
         "polish.en"
-      ]
+      ],
+      "source_excerpt": "英文润色降重、期刊匹配推荐、投稿信撰写、参考文献格式校正、基金申请书润色、Abstract polishing、Reviewer Response 撰写、AIGC率检测与重写、native speaker级英文表达、学科术语校准——学术文本深度润色引擎：中英文学术论文/摘要/基金申请书全覆盖。核心能力：(1)语法纠错+"
     }
   ]
 }

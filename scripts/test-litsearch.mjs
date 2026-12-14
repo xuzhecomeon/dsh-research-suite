@@ -385,16 +385,19 @@ async function main() {
     eq(res.crossref.pages, '30', 'crossref.pages');
   });
 
-  await checkAsync('DOI 不存在（404）→ status:not_found', async () => {
+  await checkAsync('DOI 不存在（404）→ ok:false + status:unverifiable + reason:not_found', async () => {
     const fetchImpl = routeFetch([{ match: crossrefHost, reply: jsonResponse({}, 404) }]);
     const lit = createLitSearch({}, { fetchImpl });
     const res = await lit.compareDoi({ doi: '10.9999/does-not-exist', expected: { title: 'Ghost paper' } });
-    eq(res.ok, true, 'ok');
-    eq(res.status, 'not_found', 'status');
+    // v5（改动五.4）：404 不再是「通过」，必须是「未核验」，否则模型会据此断言引文无误
+    eq(res.ok, false, 'ok');
+    eq(res.status, 'unverifiable', 'status');
+    eq(res.reason, 'not_found', 'reason');
     eq(res.crossref, null, 'crossref');
+    assert(String(res.hint).includes('未核验'), `hint 必须写明未核验：${res.hint}`);
   });
 
-  await checkAsync('网络错 → {ok:false, status:unverifiable, error:network}', async () => {
+  await checkAsync('网络错 → {ok:false, status:unverifiable, reason:network}', async () => {
     const boom = async () => {
       throw new Error('ECONNREFUSED');
     };
@@ -402,7 +405,7 @@ async function main() {
     const res = await lit.compareDoi({ doi: DOI, expected: EXPECTED });
     eq(res.ok, false, 'ok');
     eq(res.status, 'unverifiable', 'status');
-    eq(res.error, 'network', 'error');
+    eq(res.reason, 'network', 'reason');
   });
 
   await checkAsync('中文条目查不到 → unverifiable + 中文期刊提示（不报 not_found）', async () => {

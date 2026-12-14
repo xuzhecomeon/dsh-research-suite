@@ -1,4 +1,4 @@
-# 能力融合规范（CAPABILITY SPEC）v2.0.0
+# 能力融合规范（CAPABILITY SPEC）v4.1.0
 
 本文件是 dsh-research-suite v2 的**唯一内容契约**。任何写入 `data/capabilities/*.json` 与 `skills/research-*.md` 的产出都必须符合本规范。
 
@@ -27,7 +27,8 @@ v2 的答案是引入中间层——**能力卡（capability）**：
 | 文件 | 作用 | 长度基线 |
 |---|---|---|
 | `data/capabilities/<domain>.json` | 机器可读：能力清单 + 成员对比 + 协议 + 判据 + 门禁 | 每能力 1.5～4 KB |
-| `skills/research-<domain>.md` | 模型可读：该域的融合 SOP，含真实可执行细节（模板、阈值、脚本片段） | 18～35 KB |
+| `skills/research-<domain>.md` | 模型可读：该域的**薄入口**（判定树、卡 id 索引、强制流程与工具约定）；执行细节按 `research_capability(id)` 展开 | 2～7 KB |
+| `knowledge/sop/research-<domain>.md` | 按需读取：该域完整协议（每卡步骤、常见错误、自检清单、代码块），用 `research_kb_read(file="sop/research-<domain>.md")` 读 | 20～36 KB |
 | `data/capabilities/<domain>.notes.md`（可选） | 挖掘记录：哪些技能被合并/淘汰、为什么 | ≤ 4 KB |
 
 **不要**改 `data/capabilities/*.json` 以外的任何文件（`index.js`、`lib/`、`package.json`、其它域的文件都属他人写面）。
@@ -41,7 +42,7 @@ v2 的答案是引入中间层——**能力卡（capability）**：
   "domain": "polish",
   "label": "润色与去 AI 味",
   "skill": "research-polish",
-  "version": "2.0.0",
+  "version": "4.1.0",
   "summary": "该域解决什么问题、边界在哪（2～4 句）",
   "capabilities": [
     {
@@ -77,7 +78,13 @@ v2 的答案是引入中间层——**能力卡（capability）**：
       ],
       "gates": ["字数变动 ≤ ±5%", "未改动任何专业术语/剂量/数值", "文言虚词命中数为 0", "全角标点校验通过"],
       "outputs": [".docx 修改稿", "修改说明表（原句/改句/理由/依据）"],
-      "kb": ["paper-deweight", "paper-polisher", "humanizer-zh"]
+      "kb": ["paper-deweight", "paper-polisher", "humanizer-zh"],
+      "runbook": {
+        "code": null,
+        "template": "paper-deweight",
+        "check": "research_gate",
+        "source": "本卡 gates 的机械部分由 research_gate 复核；语体指纹模板见 paper-deweight"
+      }
     }
   ]
 }
@@ -97,21 +104,28 @@ v2 的答案是引入中间层——**能力卡（capability）**：
 - `gates`：≥2 条，**可机械检查**（数字/文件/一次命令能验），不许写"质量要高"。
 - `outputs`：≥1 条，落到具体文件格式（`.docx` / `.csv` / `图 300 DPI PNG` / `xlsx`）。
 - `kb`：1～4 个技能名，供 `research_kb_read` 深读。
+- `runbook`（v5 新增，**每张卡必须有**）：至少一项可执行物，杜绝「卡里写了阈值但没人能照着跑」。
+  - 形状：`null` 或对象；对象里 `code` / `template` / `check` 至少一个非空，`source` 写明出处。
+  - `code`：可直接粘贴运行的一段代码（R / Python / shell）；`template`：catalog 里的技能名或磁盘上真实存在的文件；`check`：能用一次工具调用复核本卡门禁的 `research_*` 工具名（`research_output_check` / `research_data_check` / `research_doi_check` / `research_gate` / `research_ref_audit` / `research_docx`）。
+  - `runbook: null` 只允许出现在 ideation 域（8 张卡）：选题类任务的产出是判断而不是可机械复核的产物，强行给 runbook 只会制造假可执行性。
+  - 校验：`scripts/verify-capabilities.mjs` 逐卡检查；`node scripts/blind-run.mjs --all` 校验可执行性，`--check` 会真的通过工具层跑一遍 `runbook.check`。
 
 ### 3.2 每个域能力数基线（v3 实测，由 `scripts/verify-capabilities.mjs` 的 `DOMAIN_RANGE` 强制）
 
-| 域 | 源技能数 | 能力数区间 | v3 实际 | 说明 |
+| 域 | 源技能数（v4.1） | 能力数区间 | v4.1 实际 | 说明 |
 |---|---:|---:|---:|---|
-| writing | 64 | 10～14 | 14 | 按论文类型与章节切分 |
-| polish | 12 | 4～7 | 5 | 语体／去 AI 味／降重／审校 |
-| figures | 33 | 8～12 | 10 | 数据图／统计图／机制图／示意图／组合排版 |
-| stats | 30 | 14～20 | 18 | 描述／比较／回归／生存／预测模型／PSM／MR／Meta／缺失／样本量 |
-| ideation | 37 | 6～9 | 7 | 选题／查新／假说／标书／伦理 |
-| review | 20 | 6～10 | 8 | 自审／审稿意见／修回／rebuttal／回复信 |
-| slides | 37 | 6～10 | 8 | 汇报型／讲课型／答辩型／组会型／海报 |
-| literature | 26 | 9～13 | 12 | 检索式／筛选／精读／证据表／查全查准 |
-| format | 51 | 8～12 | 11 | 投稿格式／参考文献／图表规范／投稿包 |
-| data | 40 | 6～10 | 10 | 取数／注释／组学解析／取数留痕 |
+| writing | 65 | 10～18 | 16 | 按论文类型与章节切分 |
+| polish | 18 | 4～7 | 5 | 语体／去 AI 味／降重／审校 |
+| figures | 37 | 8～12 | 10 | 数据图／统计图／机制图／示意图／组合排版 |
+| stats | 34 | 14～20 | 18 | 描述／比较／回归／生存／预测模型／PSM／MR／Meta／缺失／样本量 |
+| ideation | 45 | 6～9 | 8 | 选题／查新／假说／标书／伦理 |
+| review | 24 | 6～10 | 9 | 自审／审稿意见／修回／rebuttal／回复信 |
+| slides | 34 | 6～10 | 8 | 汇报型／讲课型／答辩型／组会型／海报 |
+| literature | 39 | 9～13 | 12 | 检索式／筛选／精读／证据表／查全查准 |
+| format | 43 | 8～12 | 11 | 投稿格式／参考文献／图表规范／投稿包 |
+| data | 50 | 6～10 | 10 | 取数／注释／组学解析／取数留痕 |
+
+另有 toolbox 域 181 条源技能：它们是工具类技能，只进 `research_catalog` 检索与 `research_kb_read` 深读，**没有能力卡**（工具不是「一件用户要办的事」）。源技能合计 570 条，与 `knowledge/catalog.json` 一致。
 
 合计 **107 张卡**。能力数少于下限 = 聚类没做完；多于上限 = 该拆到另一个域或合并。
 

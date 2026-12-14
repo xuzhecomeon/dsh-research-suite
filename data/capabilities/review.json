@@ -2,7 +2,7 @@
   "domain": "review",
   "label": "自审、模拟审稿、证据核验、修回与回复信：把「投出去」推到「改到中」",
   "skill": "research-review",
-  "version": "4.0.0",
+  "version": "4.2.0",
   "summary": "本域只服务一个终点：让稿件在真实审稿中少挨打、被打中也能改到接受。四件套是硬的——投稿前自审（主编视角预筛）、审稿人视角质疑（三问逐段落地）、证据与数字核验（主张对原始结果文件）、修回与逐条回复（Commit×Coverage 双门）。每一条质疑必须写全「位置＋问题＋依据＋建议」四件套，缺项不计入结论；不许出现「整体创新性不足」这类无法执行的评语。回复信件数必须等于意见条数，承诺项必须标 already_done／approved_for_rebuttal／future_work_only。不做语言润色（交 polish）、不做统计复核本身的重新分析（交 stats，但必须会指出统计缺陷）、不做成稿写作（交 writing）。所有具体数字（影响因子、审稿周期、接收率、审稿人姓名、编辑指令编号）一律来自用户提供的材料，取不到就写占位，绝不编造。",
   "capabilities": [
     {
@@ -185,7 +185,12 @@
         "review-paper-light",
         "nature-reviewer",
         "paper-audit"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "review.referee",
@@ -368,7 +373,12 @@
         "review-paper",
         "aris-kill-argument",
         "scientific-critical-thinking"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "review.report",
@@ -533,7 +543,12 @@
         "nature-reviewer",
         "scientific-critical-thinking",
         "ars-academic-paper-reviewer"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "review.audit",
@@ -622,6 +637,23 @@
             "区分脚本项与判断项",
             "每条发现标来源类型"
           ]
+        },
+        {
+          "skill": "scientist-two",
+          "verdict": "补强",
+          "best_at": [
+            "四项完整性审计的判据清单",
+            "引用零编造与方法代码一致",
+            "分数可复现的核验口径"
+          ],
+          "limits": [
+            "审计对象是它自己生成的稿件",
+            "不给图像与原始数据取证"
+          ],
+          "take": [
+            "门禁只认证据不认声明",
+            "四维审计写进交付前清单"
+          ]
         }
       ],
       "protocol": [
@@ -699,7 +731,12 @@
         "aris-integrity-forensics",
         "nature-paper-card",
         "paper-audit"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "review.revise",
@@ -865,7 +902,12 @@
         "nature-response",
         "aris-rebuttal",
         "ars-academic-paper-reviewer"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "review.rebuttal",
@@ -954,6 +996,23 @@
             "互盲审稿人各给一份",
             "改后原文用斜体引用"
           ]
+        },
+        {
+          "skill": "scientist-two",
+          "verdict": "补强",
+          "best_at": [
+            "把评审意见当补实验触发器",
+            "元评审把关是否达投稿线",
+            "评审驱动的 idea 精炼案例"
+          ],
+          "limits": [
+            "其评审器是 AI，不是同行评审",
+            "只给闭环结构，不给话术"
+          ],
+          "take": [
+            "每条意见先判缺实验还是缺说明",
+            "补实验后回到消融与 idea"
+          ]
         }
       ],
       "protocol": [
@@ -1032,7 +1091,12 @@
         "scholar-respond",
         "rebuttal-guidance",
         "nature-response"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "review.appeal",
@@ -1181,7 +1245,12 @@
         "scholar-respond",
         "nature-response",
         "aris-rebuttal"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "review.selfcheck",
@@ -1346,7 +1415,12 @@
         "paper-audit",
         "nature-reviewer",
         "review-paper-light"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "review.convergence",
@@ -1471,7 +1545,12 @@
           "instead_of": "逐条全收",
           "why": "收敛目标是可判定的门禁，不是收集所有偏好"
         }
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     }
   ]
 }

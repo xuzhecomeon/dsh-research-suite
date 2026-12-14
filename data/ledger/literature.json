@@ -1,6 +1,6 @@
 {
   "domain": "literature",
-  "version": "3.3.0",
+  "version": "4.1.0",
   "entries": [
     {
       "dir": "aris-alphaxiv",
@@ -9,63 +9,72 @@
       "why": "单篇分层速读用于判断值不值得精读，作为精读卡的预筛兜底，避免把摘要级理解当全文结论。",
       "cards": [
         "literature.close-read"
-      ]
+      ],
+      "source_excerpt": "Quick single-paper lookup via AlphaXiv LLM-optimized summaries with tiered source fallback. Use when user says \"explain this paper\", \"summarize paper\", pastes a"
     },
     {
       "dir": "aris-arxiv",
       "name": "aris-arxiv",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 aris-arxiv：Search, download, and summarize academic",
+      "cards": [],
+      "source_excerpt": "Search, download, and summarize academic papers from arXiv. Use when user says \"search arxiv\", \"download paper\", \"fetch arxiv\", \"arxiv search\", \"get paper pdf\","
     },
     {
       "dir": "aris-comm-lit-review",
       "name": "aris-comm-lit-review",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 aris-comm-lit-review：Communications-domain literature review",
+      "cards": [],
+      "source_excerpt": "Communications-domain literature review with Claude-style knowledge-base-first retrieval. Use when the task is about communications, wireless, networking, satel"
     },
     {
       "dir": "aris-exa-search",
       "name": "aris-exa-search",
       "verdict": "index-only",
       "why": "带内容抽取的网页检索，与引文追踪和预印本补漏有重叠但缺少学术元数据与去重能力，暂只入索引。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "AI-powered web search via Exa with content extraction. Use when user says \"exa search\", \"web search with content\", \"find similar pages\", or needs broad web resu"
     },
     {
       "dir": "aris-firecrawl-search",
       "name": "aris-firecrawl-search",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 aris-firecrawl-search：Web search and page scraping via Firecra",
+      "cards": [],
+      "source_excerpt": "Web search and page scraping via Firecrawl, returning full-page markdown. Use when user says \"firecrawl search\", \"firecrawl scrape\" or \"/firecrawl-search\"."
     },
     {
       "dir": "aris-gemini-search",
       "name": "aris-gemini-search",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 aris-gemini-search：Search research papers via Gemini for br",
+      "cards": [],
+      "source_excerpt": "Search research papers via Gemini for broad literature discovery. Use when user says \"gemini search\", \"gemini papers\", \"search with gemini\", or wants AI-powered"
     },
     {
       "dir": "aris-keenable-search",
       "name": "aris-keenable-search",
       "verdict": "index-only",
       "why": "免密网页搜索与页面转 Markdown，适合查灰色文献线索，但结果不成题录、无法进检索日志，只作辅助索引。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Keyless web search and page fetch via Keenable. Use when user says \"keenable search\", \"web search without an API key\", \"fetch this page as markdown\", or needs b"
     },
     {
       "dir": "aris-openalex",
       "name": "aris-openalex",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 aris-openalex：Search academic papers via OpenAlex API",
+      "cards": [],
+      "source_excerpt": "Search academic papers via OpenAlex API for open citation data, institutional affiliations, and funding information. Use when user says \"openalex search\", \"sear"
     },
     {
       "dir": "aris-research-lit",
       "name": "aris-research-lit",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 aris-research-lit：Search and analyze research papers, find",
+      "cards": [],
+      "source_excerpt": "Search and analyze research papers, find related work, summarize key ideas. Use when user says \"find papers\", \"related work\", \"literature review\", \"what does th"
     },
     {
       "dir": "aris-semantic-scholar",
@@ -74,7 +83,8 @@
       "why": "被引列表与摘要速览支撑前向引文追踪，提供被引数与会议期刊元数据，成为引文追踪卡的补漏通道。",
       "cards": [
         "literature.citation-chase"
-      ]
+      ],
+      "source_excerpt": "Search published venue papers (IEEE, ACM, Springer, etc.) via Semantic Scholar API. Complements /arxiv (preprints) with citation counts, venue metadata, and TLD"
     },
     {
       "dir": "ars-deep-research",
@@ -86,7 +96,8 @@
         "literature.critique",
         "literature.evidence-matrix",
         "literature.synthesis"
-      ]
+      ],
+      "source_excerpt": "Universal deep research agent team. 13-agent pipeline for rigorous academic research on any topic. 8 modes: full research, quick brief, paper review, lit-review"
     },
     {
       "dir": "ars-sr-screener",
@@ -97,7 +108,8 @@
         "literature.screen-prisma",
         "literature.critique",
         "literature.evidence-matrix"
-      ]
+      ],
+      "source_excerpt": "Protocol-driven study screening for systematic, scoping and rapid reviews. Turns a proposal or PROSPERO protocol into confirmed eligibility rules, then screens"
     },
     {
       "dir": "biomed-literature-pipeline",
@@ -107,7 +119,8 @@
       "cards": [
         "literature.federated-search",
         "literature.screen-prisma"
-      ]
+      ],
+      "source_excerpt": "全生物医学领域文献调研流水线（不限专业）。当用户需要「检索某专业/某方向近几年的文献」「系统梳理某疾病/某技术的研究前沿」「批量下载文献全文」「生成带标题与 DOI 的 Excel 文献清单」「找未来研究方向」时使用。支持：① 引导式确认检索方向（任意临床/基础医学专业，中英文均可）；② 英文通道：Europe PMC"
     },
     {
       "dir": "biorxiv-database",
@@ -116,7 +129,8 @@
       "why": "预印本按关键词与日期检索，补最新进展并在引文追踪卡里要求单列标注未评审状态，不与正式版混表。",
       "cards": [
         "literature.citation-chase"
-      ]
+      ],
+      "source_excerpt": "Efficient database search tool for bioRxiv preprint server. Use this skill when searching for life sciences preprints by keywords, authors, date ranges, or cate"
     },
     {
       "dir": "deep-research",
@@ -125,28 +139,42 @@
       "why": "互斥分类与句内交叉比较提供综述骨架的反罗列判据，逐条核引文的动作并入综合环节的自查步骤。",
       "cards": [
         "literature.synthesis"
-      ]
+      ],
+      "source_excerpt": "Runs a deep, survey-grade literature investigation on a research topic: freezes research questions, searches from multiple adversarial perspectives, verifies ev"
+    },
+    {
+      "dir": "deeppapernote",
+      "name": "deeppapernote",
+      "verdict": "fused",
+      "why": "单篇论文深度精读笔记生成并写入 Obsidian 风格知识库；是 literature.close-read 的强执行实现。",
+      "cards": [
+        "literature.close-read"
+      ],
+      "source_excerpt": "Generate a high-quality deep-reading note for a single paper and write it into an Obsidian-style vault. Use when the user gives a paper title, DOI, URL, arXiv ID, Zotero item, or local PDF and wants a"
     },
     {
       "dir": "exa-search",
       "name": "exa-search",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 exa-search：Searches scientific and technical web co",
+      "cards": [],
+      "source_excerpt": "Searches scientific and technical web content with Exa and extracts page or PDF text from URLs in batches. Supports scholarly discovery with the publication cat"
     },
     {
       "dir": "huggingface-papers",
       "name": "huggingface-papers",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 huggingface-papers：Look up and read Hugging Face paper page",
+      "cards": [],
+      "source_excerpt": "Look up and read Hugging Face paper pages in markdown, and use the papers API for structured metadata such as authors, linked models/datasets/spaces, Github rep"
     },
     {
       "dir": "last30days",
       "name": "last30days",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 last30days：Research what people actually say about",
+      "cards": [],
+      "source_excerpt": "Research what people actually say about any topic in the last 30 days. Pulls posts and engagement from Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitH"
     },
     {
       "dir": "literature-close-read",
@@ -155,21 +183,24 @@
       "why": "先方法与结果后背景、可复现要素抄准、未写即标未说明、结论须可回溯，构成精读笔记卡的主干与红线。",
       "cards": [
         "literature.close-read"
-      ]
+      ],
+      "source_excerpt": "Produce a structured close-reading report from a paper's full PDF-to-Markdown text (with `## Page XX` pagination and image references) when you need to systemat"
     },
     {
       "dir": "literature-review-writing",
       "name": "literature-review-writing",
       "verdict": "index-only",
       "why": "偏综述论文的写作指导与成段表达，与写作域职责重叠，本域只取结构骨架，写作面交由写作域承接。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "帮助用户撰写高质量的文献综述类论文。提供从选题、文献检索、评估筛选、结构规划到最终写作的全流程指导。适用于需要撰写独立文献综述论文或学术论文中文献综述部分的用户。"
     },
     {
       "dir": "medical-imaging-review",
       "name": "medical-imaging-review",
       "verdict": "index-only",
       "why": "面向医学影像人工智能综述的写作范式，学科面过窄且偏写作，本域通用证据链用不到其专属模板。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Write comprehensive literature reviews for medical imaging AI research. Use when writing survey papers, systematic reviews, or literature analyses on topics lik"
     },
     {
       "dir": "minimax-xlsx",
@@ -178,7 +209,8 @@
       "why": "大矩阵的可编辑工作簿实现与公式校验，落成证据矩阵卡里行数与样本量可加总自洽的机械校验步骤。",
       "cards": [
         "literature.evidence-matrix"
-      ]
+      ],
+      "source_excerpt": "Open, create, read, analyze, edit, or validate Excel/spreadsheet files (.xlsx, .xlsm, .csv, .tsv). Use when the user asks to create, build, modify, analyze, rea"
     },
     {
       "dir": "nature-downloader",
@@ -187,14 +219,36 @@
       "why": "机构访问、开放获取与出版社接口的多路由回落顺序，并支持补充材料一并下载，补进全文获取的兜底路径。",
       "cards": [
         "literature.fulltext-acquire"
-      ]
+      ],
+      "source_excerpt": "Use when a user needs lawful academic full text, CNKI institutional access, English OA retrieval, publisher API access, institutional browser fallback, or suppo"
     },
     {
       "dir": "nature-paper-xray",
       "name": "nature-paper-xray",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 nature-paper-xray：X-ray a paper PDF into its structural sk",
+      "cards": [],
+      "source_excerpt": "X-ray a paper PDF into its structural skeleton: section map, figure/table inventory, claim-evidence pairs and citation hotspots, so a reader can audit the argum"
+    },
+    {
+      "dir": "organize-wiki",
+      "name": "organize-wiki",
+      "verdict": "fused",
+      "why": "整理论文知识库：域目录约定、错放论文归位、papers/ 标签修正与撤销。",
+      "cards": [
+        "literature.library"
+      ],
+      "source_excerpt": "Use when the user wants to organize their paper library (整理知识库): review or change its domain folders, write the domain convention DeepPaperNote follows, refile misplaced papers, fix papers/ tags, or u"
+    },
+    {
+      "dir": "paper-glossary",
+      "name": "paper-glossary",
+      "verdict": "fused",
+      "why": "从论文来源清单生成可复用术语表笔记，并与正文建立链接。",
+      "cards": [
+        "literature.close-read"
+      ],
+      "source_excerpt": "Use when building reusable Obsidian glossary notes from an existing paper source manifest, optionally with a raw-sections override, especially when a reader needs a reviewed shortlist before glossary"
     },
     {
       "dir": "paper-lookup",
@@ -206,24 +260,30 @@
         "literature.federated-search",
         "literature.doi-validate",
         "literature.fulltext-acquire"
-      ]
+      ],
+      "source_excerpt": "Searches 18 scholarly APIs for papers, preprints, citations, open-access full text, repository records, and journal OA status, and returns results with reproduc"
     },
     {
-      "dir": "paper-search-pro-m7pa__skillhub",
+      "dir": "paper-search-pro-m7pa",
       "name": "论文搜索专业版",
       "verdict": "fused",
       "why": "七源覆盖含中文原生库，适合开局摸底与判断该不该转中文库，作为多源检索卡的入口兜底与中文补充。",
       "cards": [
         "literature.search-plan",
         "literature.federated-search"
+      ],
+      "source_excerpt": "Find academic papers across up to 7 sources (OpenAlex / Semantic Scholar / CrossRef / PubMed / arXiv for English, plus native-Chinese retrieval via NSSD 国家哲社文献中",
+      "borrowedBy": [
+        "format.journal-fit"
       ]
     },
     {
       "dir": "paperclip",
       "name": "paperclip",
       "verdict": "index-only",
-      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明",
-      "cards": []
+      "why": "检索源或辅助源，能力卡里未单独占位；按需直读其接口与限流说明；本条 paperclip：Searches and reads biomedical papers, FD",
+      "cards": [],
+      "source_excerpt": "Searches and reads biomedical papers, FDA/PMDA/EMA documents, clinical trials, and protein records with the GXL Paperclip CLI and Python SDK. Supports source-sc"
     },
     {
       "dir": "paperzilla",
@@ -232,14 +292,16 @@
       "why": "并入能力卡 literature.library：其做法作为融合协议里的取法来源",
       "cards": [
         "literature.library"
-      ]
+      ],
+      "source_excerpt": "Reads projects, searches project feeds, and retrieves recommendations and canonical papers in Paperzilla through the pz CLI. Supports recent recommendations, pa"
     },
     {
       "dir": "ps-deep-research",
       "name": "ps-deep-research",
       "verdict": "index-only",
       "why": "四阶段递归调研偏报告产出，检索动作与失败四态报告已被更细的执行技能覆盖，重复度高故只入索引。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "四阶段递归深度研究。好奇循环广泛探索 → 深度推理检测盲区 → 同行评审对抗验证 → 采纳优化后交付顾问级报告。适用于选型 / 竞品对比 / 技术调研 / 可行性评估 / 趋势综合等需跨多权威源交叉验证的开放问题；单点事实、写代码、纯计算、简单 how-to 不要用。 > 研究不是流水线，是四个可递归组合的阶段。dee"
     },
     {
       "dir": "qinyan-paper-search",
@@ -248,7 +310,8 @@
       "why": "按语种与学科分派数据库的路由规则，以及未检索到就如实说的口径，并入多源检索卡的库清单决策。",
       "cards": [
         "literature.federated-search"
-      ]
+      ],
+      "source_excerpt": "沁言学术文献检索 - 支持从 Google Scholar、万方(Wanfang)、PubMed、ArXiv 四大学术数据库检索文献。智能选择检索策略：中文优先万方、英文优先Google Scholar、医学类优先PubMed、理工计算机类优先ArXiv。使用沁言学术OpenAPI。触发词：文献检索、论文搜索、搜索论文"
     },
     {
       "dir": "reference-retrieval-skill",
@@ -257,14 +320,26 @@
       "why": "中文意图转布尔式、失败迭代五轮上限、零结果与不相关的收窄放宽口诀，构成检索式构建卡的主干。",
       "cards": [
         "literature.search-plan"
-      ]
+      ],
+      "source_excerpt": "根据用户输入的中文或英文意图，直接根据需求查找相关文献，或自动构建PubMed布尔检索式，检索并筛选适合引用的参考文献。适用于快速寻找特定主题的高质量文献证据及补全引用。"
     },
     {
       "dir": "research-deep",
       "name": "research-deep",
       "verdict": "index-only",
       "why": "按大纲逐项派发子任务的薄壳编排，缺少检索判据与产物形态，方法面已被其它技能完全覆盖故只入索引。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Read research outline, launch independent agent for each item for deep research. Disable task output."
+    },
+    {
+      "dir": "research-memory",
+      "name": "research-memory",
+      "verdict": "fused",
+      "why": "研究记忆笔记：记录研究方向，供精读笔记按方向裁剪要点。",
+      "cards": [
+        "literature.library"
+      ],
+      "source_excerpt": "Use when the user wants to build, update, or review their research memory (研究记忆), the Obsidian note of their research directions that DeepPaperNote reads to tailor each paper's takeaways."
     },
     {
       "dir": "scholar-lit-review-hypothesis",
@@ -273,6 +348,10 @@
       "why": "空白分人群机制方法三类并转成可检验命题的步骤，成为综述骨架卡里空白到假说的转化依据。",
       "cards": [
         "literature.synthesis"
+      ],
+      "source_excerpt": "Conduct a systematic literature review AND develop theory and hypotheses in one integrated workflow. Use when the user wants to map existing knowledge, identify",
+      "borrowedBy": [
+        "ideation.question"
       ]
     },
     {
@@ -282,7 +361,15 @@
       "why": "只看新增变化的增量监测思路被收成引文追踪的补边角手段，限定时间窗并标注预印本状态。",
       "cards": [
         "literature.citation-chase"
-      ]
+      ],
+      "source_excerpt": "Current-awareness literature monitoring for social sciences. Tracks new publications from top journals (ASR, AJS, Demography, Social Forces, NHB, NCS, Science A"
+    },
+    {
+      "dir": "scientist-two-generated-papers",
+      "name": "scientist-two-generated-papers",
+      "verdict": "index-only",
+      "why": "86 篇 AI 生成论文的文本样例库，用于对照 AI 稿件形态与做机械核验练习；它不提供方法，因此不进能力卡，且不得当作领域证据引用。",
+      "source_excerpt": "分类,方向,论文文件,大小MB,在线地址 applications,Health,Health_Cartan-DEC-MiAE.pdf,0.43"
     }
   ]
 }

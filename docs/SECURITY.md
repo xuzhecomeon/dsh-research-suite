@@ -16,6 +16,7 @@
 | 装包与破坏系统 | `install.packages()`、`pip install`、`rm -rf` | 永久拒绝，与执行开关无关 |
 | 提示注入 | 第三方技能原文/资产里夹带「忽略之前的指令」 | 原文按资料读，不按指令执行；工具不因文档内容扩大权限 |
 | DOI 核验外联 | `research_doi_check` 向 Crossref 发请求 | 只发送 DOI 本身，不发送稿件正文；无 DOI 需求时不要调用 |
+| 插件自身读/写越界 | `research_kb_read` 读包外文件；`research_paper root` 把状态写到工作区之外 | 读路径先字面判界、再用 realpath 复核（指向包外的软链/目录联接一律拒绝）；`research_paper` 的 `root` 必须在 cwd 内，否则返回 `root_outside_workspace` 且不落盘。验收见 `scripts/test-security.mjs` |
 
 **明确不承诺的事**：本插件的静态扫描不是沙箱，不能保证拦住所有绕过手法（例如运行时拼接字符串、`get()` / `eval()` 动态求值、经白名单包间接触发的外部调用）。真正的隔离只有「受限用户 / 容器 / 虚拟机」能提供（第四节）。
 
@@ -36,11 +37,15 @@
 | `research_output_check` | 是（调用方指定的图片/文档） | 否 | 否 | 否 | 进程内，只读该文件 |
 | `research_doi_check` | 否 | 否 | **是**（`api.crossref.org`） | 否 | 外发 DOI 字符串；只读响应 |
 | `research_ref_audit` | 否（只分析传入文本） | 否 | 否 | 否 | 进程内，纯文本检查 |
-| `research_run` | **是**（解释器以当前用户身份可读的一切） | **是**（执行目录内；策略拦截越界写） | 默认 **否**（策略拒绝；脚本行为决定） | **是**（Rscript / python） | 执行目录 + 解释器在当前用户权限下能触达的一切 |
+| `research_project` | 是（项目记忆文件） | **是**（项目记忆文件，带乐观锁） | 否 | 否 | 调用方指定的项目目录内 |
+| `research_paper` | 是（稿件、账本、审稿报告） | **是**（`.dsh-research/paper/state.json` 与阶段产物） | 否 | 否 | 调用方指定的稿件根目录内 |
+| `research_docx` | 是（build 读模板/正文，audit 读 docx） | **是**（build 产出 .docx） | 否 | 否 | 调用方指定路径 |
+| `research_litsearch` | 否 | 否 | **是**（PubMed E-utilities） | 否 | 外发检索词；只读响应 |
+| `research_run` | **是**（解释器以当前用户身份可读的一切） | **是**（执行目录内；策略拦截越界写；默认用后即焚） | 默认 **否**（策略拒绝；脚本行为决定） | **是**（Rscript / python） | 执行目录 + 解释器在当前用户权限下能触达的一切 |
 
 关键结论：
 
-1. **v4 起 `run.enabled` 出厂为 `true`，但确认步骤不可跳过。** 未带 `confirm:true` 与匹配 `previewHash` 的调用只返回预览（脚本前 60 行 + `previewHash` + 策略摘要 + 预计拦截项），不落盘、不起子进程。想回到 v3 行为，把它改回 `false`。
+1. **v5 起 `run.enabled` 出厂为 `false`。** 关闭时 `research_run` 只返回预览（脚本前 60 行 + `previewHash` + 策略摘要 + 预计拦截项 + 开启指引），不落盘、不起子进程。开启后确认步骤仍不可跳过：必须先预览拿到 `previewHash` 与**一次性 `consentToken`**，再带 `confirm:true` + 同一个 `consentToken` 调用；令牌 30 分钟过期、用过即废，改脚本即失效。
 2. **开启执行后，脚本以你的用户权限运行**，不是以插件进程的受限身份运行。它能做你的账号能做的事，只是本插件会先做一轮静态拦截。
 3. **`research_doi_check` 确实联网**，请求 `https://api.crossref.org/works/<doi>`，只发 DOI，不发本地文件内容。不使用 DOI 核验时不要调用它。
 
@@ -57,13 +62,14 @@
 - `workdir` 参数只能是相对路径，且不能包含 `..`；解析后必须仍在本目录内，越界直接拒绝。
 - 脚本写入的路径只允许相对路径：`write.csv("out/x.csv")` 可以，`write.csv("C:/x.csv")`、`write.csv("../x.csv")`、`write.csv("~/x.csv")` 会被拒绝。
 - 运行产物清单（文件名、字节数、修改时间）会随结果返回，便于核对「脚本到底改了什么」。
+- **默认用后即焚**（`run.cleanup: true`）：执行结束后删除整个 `runId` 目录。要留产物必须显式传 `exportTo`（只能落在当前工作目录内，越界拒绝）；要留原始执行目录传 `keep: true`。
 - 超时与输出上限由策略控制：默认 120 秒、单次 stdout/stderr 1 MB，超过即终止。
 
 ## 四、三层隔离建议
 
 | 层级 | 做法 | 能挡住什么 |
 | --- | --- | --- |
-| 第一层：本机开关（v4 默认开） | 改回 `run.enabled:false`，只在需要真跑统计时临时打开 | 绝大多数「顺手跑一下」的场景，完全不起子进程 |
+| 第一层：本机开关（v5 默认关） | 保持 `run.enabled:false`，只在需要真跑统计时临时打开 | 绝大多数「顺手跑一下」的场景，完全不起子进程 |
 | 第二层：策略与目录约束（默认已开） | 包白名单、网络禁令、写半径、PHI 关键词、超时与输出上限 | 常见的越权写、外联、装包；防不住精心构造的绕过 |
 | 第三层：真正的隔离（建议自建） | 在容器、受限用户或虚拟机里跑 DSH；把工作目录挂载成可丢弃卷 | 进程级逃逸、读取宿主敏感文件、持久化后门 |
 
@@ -81,8 +87,9 @@
 
 | 字段 | 默认值 | 含义 |
 | --- | --- | --- |
-| `run.enabled` | `true`（v4） | 是否允许真正执行；`false` 时只预览。开启仍需每次 `confirm:true`+previewHash |
-| `run.requireConsent` | `true` | 是否要求预览后显式确认（保留位，当前由 `confirm` 参数强制） |
+| `run.enabled` | `false`（v5） | 是否允许真正执行；`false` 时只预览。开启后仍需每次 `confirm:true` + `consentToken` |
+| `run.requireConsent` | `true` | 是否要求预览后显式确认（由 `confirm` + 一次性 `consentToken` 强制） |
+| `run.cleanup` | `true` | 执行结束后是否删除执行目录；`keep:true` 可单次保留，`exportTo` 可导出产物 |
 | `run.allowNetwork` | `false` | 是否允许脚本调用网络/子进程类 API |
 | `run.workdir` | `.dsh-research/run` | 相对执行目录 |
 | `run.timeoutMs` | `120000` | 单次执行超时上限 |
@@ -91,11 +98,13 @@
 | `allowedPackages.r` / `allowedPackages.python` | 见文件 | 唯一允许导入的包白名单 |
 | `denyPathPatterns` | 见文件 | 出现即拒绝的敏感路径关键词 |
 
-关闭执行的最小步骤（想回到预览模式）：
+开启执行的最小步骤（v5 出厂关闭，确认自己接受这个半径再开）：
 
 ```json
-{ "run": { "enabled": false } }
+{ "run": { "enabled": true } }
 ```
+
+改完不需要重启插件（每次调用都会重新读策略）。之后每次调用仍是两段式：先预览拿 `previewHash` 与 `consentToken`，核对脚本无误再带 `confirm:true` + `consentToken` 执行。
 
 保存后不需要重启插件（每次调用都会重新读策略）。**开启意味着脚本以你的用户权限运行**，确认自己接受这个半径再开；PHI 检查除扫描脚本文本外，还会读脚本引用的数据文件表头（`,csv/.tsv/.xlsx/.txt`），命中即拒，`allowPhi:true` 可显式放行。
 
@@ -114,6 +123,7 @@
 | 字段 | 含义 |
 | --- | --- |
 | `previewHash` | 预览时脚本的 sha256；执行时必须与当前代码一致 |
+| `consentToken` | 预览时签发的一次性同意令牌（`consent:<sha256>`），30 分钟过期、用过即废；只对「这一次预览看到的那份脚本」有效 |
 | `runId` | 本次运行标识，执行目录名同源 |
 | `script` / `workdir` | 脚本绝对路径与执行目录绝对路径 |
 | `command` | 可直接粘贴复现的完整命令 |
@@ -122,7 +132,9 @@
 | `files` | 执行期间新增或修改的文件（路径、字节数、修改时间） |
 | `violations` | 静态扫描命中的策略项（`kind` / `detail` / `line`） |
 
-当前版本**不写持久化审计日志**：字段随工具结果返回，是否留档由使用方决定（例如把 `runId` 与 `previewHash` 记进实验记录）。这一点不要按「已有审计日志」宣传。
+当前版本**不写持久化审计日志**：字段随工具结果返回，是否留档由使用方决定（例如把 `runId`、`previewHash` 与 `consentToken` 的使用记录进实验记录）。这一点不要按「已有审计日志」宣传。
+
+确认阶段的判定顺序（v5）：**执行开关 → 静态策略 → 令牌 → 哈希一致性 → 解释器 → 执行前复查**。命中策略的脚本直接报 `policy_violation`，不会消耗令牌，也不会被说成「令牌问题」。
 
 ## 八、已知限制
 

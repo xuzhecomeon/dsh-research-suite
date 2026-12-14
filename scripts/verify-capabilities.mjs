@@ -39,8 +39,23 @@ const VERDICTS = new Set(['主用', '补强', '兜底', '弃用']);
 const TOP_REQUIRED = ['domain', 'label', 'skill', 'version', 'summary'];
 const CAP_KNOWN_KEYS = new Set([
   'id', 'label', 'summary', 'triggers', 'inputs', 'members',
-  'protocol', 'decide', 'gates', 'outputs', 'kb',
+  'protocol', 'decide', 'gates', 'outputs', 'kb', 'runbook',
 ]);
+
+/** runbook 允许的键（v5 改动八）：机械可执行的那一层，不写判断。 */
+const RUNBOOK_KEYS = new Set(['code', 'template', 'check', 'note']);
+
+/**
+ * 工具名真源：直接扫 lib/tools.js 里注册的 name，避免这里写死一份、第二处漂移。
+ */
+const TOOL_NAMES = (() => {
+  try {
+    const src = fs.readFileSync(path.join(ROOT, 'lib', 'tools.js'), 'utf8');
+    return new Set([...src.matchAll(/name:\s*'(research_[a-z0-9_]+)'/g)].map((m) => m[1]));
+  } catch {
+    return new Set();
+  }
+})();
 
 // ---------- 文本/长度工具 ----------
 
@@ -415,6 +430,46 @@ function validateFile(domain, report, catalog, globalIds) {
       if (n < 1) report.error(where, 'kb', '至少 1 个供 research_kb_read 深读的技能名');
       if (n > 4) report.error(where, 'kb', `至多 4 个，实际 ${n} 个`);
       cap.kb.forEach((name, j) => requireInCatalog(report, catalog, `${where}/kb[${j}]`, 'kb', name));
+    }
+
+    // runbook（v5 改动八）：每张卡都必须有这个键。
+    // null = 这张卡是纯判断，没有可盲执行的机械步骤（显式写 null，不允许省略）。
+    // 对象 = 至少给出 code / template / check 之一，且引用的工具与文件必须真实存在。
+    if (!('runbook' in cap)) {
+      report.error(where, 'runbook', '缺少 runbook 键（纯判断类能力也要显式写 null）');
+    } else if (cap.runbook !== null) {
+      const rb = cap.runbook;
+      if (typeof rb !== 'object' || Array.isArray(rb)) {
+        report.error(where, 'runbook', `必须是对象或 null，实际是 ${describeType(rb)}`);
+      } else {
+        for (const k of Object.keys(rb)) {
+          if (!RUNBOOK_KEYS.has(k)) report.warn(where, `runbook.${k}`, '未知键（只认 code/template/check/note）');
+        }
+        const filled = ['code', 'template', 'check'].filter((k) => isNonEmptyStr(rb[k]));
+        if (filled.length === 0) {
+          report.error(where, 'runbook', 'code/template/check 至少要有一项非空；确实没有机械步骤就写 null');
+        }
+        for (const k of ['code', 'check']) {
+          if (rb[k] === undefined || rb[k] === null) continue;
+          if (!isNonEmptyStr(rb[k])) {
+            report.error(where, `runbook.${k}`, '必须是非空字符串或 null');
+          } else if (TOOL_NAMES.size > 0 && !TOOL_NAMES.has(rb[k])) {
+            report.error(where, `runbook.${k}`, `不是已注册的工具名：${rb[k]}（已注册：${[...TOOL_NAMES].join('、')}）`);
+          }
+        }
+        if (rb.template !== undefined && rb.template !== null) {
+          if (!isNonEmptyStr(rb.template)) {
+            report.error(where, 'runbook.template', '必须是非空字符串或 null');
+          } else if (catalog && catalog.names.has(rb.template)) {
+            // 指向某个源技能：合法
+          } else {
+            const abs = path.resolve(ROOT, rb.template);
+            if (!fs.existsSync(abs)) {
+              report.error(where, 'runbook.template', `既不是 catalog 里的技能名，磁盘上也没有这个文件：${rb.template}`);
+            }
+          }
+        }
+      }
     }
   });
 

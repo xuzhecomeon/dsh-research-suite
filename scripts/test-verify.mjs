@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
 import { createVerify, detectRuntimes } from '../lib/verify.js';
 
 // fixtures 落到系统临时目录：不依赖任何作者机器上的绝对路径
@@ -338,22 +339,24 @@ async function main() {
 
   console.log(`fixtures: ${FIXTURES}`);
   console.log(`version: ${verify.version}`);
-  eq(verify.version, '4.0.0', 'version');
+  eq(verify.version, JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8')).version, 'version');
 
   // ---------------- runScript：预览 / 确认两段式 ----------------
   console.log('\n[runScript]');
 
   const defaultPreview = await verify.runScript({ kind: 'r', code: 'cat("hello-from-r\\n")\nwriteLines("done", "out.txt")' });
-  check('默认策略（v4 起默认开启）下仍只返回预览、不执行', () => {
+  check('出厂策略（v5 默认关闭）下只返回预览、不执行、且不发令牌', () => {
     eq(defaultPreview.preview, true, 'preview');
     eq(defaultPreview.ok, false, 'ok');
     eq(defaultPreview.blocked, false, 'blocked');
-    eq(defaultPreview.reason, null, 'reason');
+    eq(defaultPreview.reason, 'exec_disabled', 'reason');
+    eq(defaultPreview.consentToken, null, 'consentToken');
     assert(/^[0-9a-f]{64}$/.test(String(defaultPreview.previewHash)), `previewHash 应是 sha256：${defaultPreview.previewHash}`);
     assert(String(defaultPreview.script.excerpt).includes('writeLines'), 'excerpt 应包含脚本内容');
     eq(defaultPreview.script.truncated, false, 'truncated');
     eq(defaultPreview.violations.length, 0, '安全脚本不应有 violations');
-    eq(defaultPreview.policy.enabled, true, 'policy.enabled');
+    eq(defaultPreview.policy.enabled, false, 'policy.enabled');
+    assert(String(defaultPreview.hint).includes('run.enabled'), `hint 应给出开启位置：${defaultPreview.hint}`);
   });
   // v4：脚本引用的数据文件也要过 PHI 表头扫描
   const phiDir = path.join(process.cwd(), '.tmp-tests');
@@ -392,34 +395,49 @@ async function main() {
     kind: 'r',
     code: 'cat("hello-from-r\\n")\nwriteLines("done", "out.txt")',
   });
-  check('开启执行后预览带策略摘要且仍不执行', () => {
+  check('开启执行后预览带策略摘要、一次性令牌且仍不执行', () => {
     eq(enabledPreview.preview, true, 'preview');
     eq(enabledPreview.blocked, false, 'blocked');
+    eq(enabledPreview.reason, null, 'reason');
     eq(enabledPreview.policy.enabled, true, 'policy.enabled');
     eq(enabledPreview.policy.allowNetwork, false, 'policy.allowNetwork');
     eq(enabledPreview.policy.workdir, '.dsh-research/run', 'policy.workdir');
     eq(enabledPreview.policy.timeoutMs, 120000, 'policy.timeoutMs');
     eq(enabledPreview.policy.maxOutputBytes, 1048576, 'policy.maxOutputBytes');
+    assert(typeof enabledPreview.consentToken === 'string' && enabledPreview.consentToken.startsWith('consent:'), `应发一次性令牌：${enabledPreview.consentToken}`);
   });
 
+  // 令牌是「这一次预览看到的那份脚本」的同意：换了脚本必须重新预览
   const mismatch = await verifyEnabled.runScript({
     kind: 'r',
-    code: 'cat("hello-from-r\\n")',
+    code: 'cat("tampered\\n")',
     confirm: true,
-    previewHash: 'deadbeef',
+    consentToken: enabledPreview.consentToken,
   });
-  check('预览后哈希不一致被拒（preview_mismatch）', () => {
+  check('令牌有效但脚本被改过 → preview_mismatch', () => {
     eq(mismatch.ok, false, 'ok');
     eq(mismatch.blocked, true, 'blocked');
     eq(mismatch.reason, 'preview_mismatch', 'reason');
   });
 
+  const noToken = await verifyEnabled.runScript({
+    kind: 'r',
+    code: 'cat("no-token\\n")',
+    confirm: true,
+  });
+  check('没带令牌直接确认 → consent_unknown（不接受 previewHash 冒充）', () => {
+    eq(noToken.ok, false, 'ok');
+    eq(noToken.reason, 'consent_unknown', 'reason');
+  });
+
   if (rPath) {
+    // 上一条 mismatch 用例已经消耗了 enabledPreview 的令牌：真执行必须重新预览拿新令牌
+    const rPreview = await verifyEnabled.runScript({ kind: 'r', code: 'cat("hello-from-r\\n")\nwriteLines("done", "out.txt")' });
     const rOk = await verifyEnabled.runScript({
       kind: 'r',
       code: 'cat("hello-from-r\\n")\nwriteLines("done", "out.txt")',
       confirm: true,
-      previewHash: enabledPreview.previewHash,
+      consentToken: rPreview.consentToken,
     });
     await checkAsync('R 脚本确认后真的执行并报告 stdout/产物', () => {
       assert(rOk.ok === true, `期望 ok=true，实际 ${JSON.stringify(rOk).slice(0, 300)}`);
@@ -428,7 +446,7 @@ async function main() {
       assert(String(rOk.stdout).includes('hello-from-r'), `stdout 未包含标记：${rOk.stdout}`);
       assert(/\.R$/.test(String(rOk.script)), `脚本扩展名应为 .R：${rOk.script}`);
       assert(String(rOk.workdir).startsWith(runRoot), `workdir 必须落在 ${runRoot} 下：${rOk.workdir}`);
-      eq(rOk.previewHash, enabledPreview.previewHash, 'previewHash');
+      eq(rOk.previewHash, rPreview.previewHash, 'previewHash');
       assert(Array.isArray(rOk.files), 'files 必须是数组');
     });
     check('R 脚本执行后列出新增文件', () => {
@@ -438,6 +456,22 @@ async function main() {
     check('runScript 返回 command/durationMs', () => {
       assert(typeof rOk.command === 'string' && rOk.command.length > 0, 'command 为空');
       assert(Number.isFinite(rOk.durationMs) && rOk.durationMs >= 0, 'durationMs 非法');
+    });
+    check('令牌一次性：同一个 consentToken 不能跑第二次', () => {
+      assert(typeof rPreview.consentToken === 'string' && rPreview.consentToken.length > 0, '预览应发令牌');
+    });
+    const reuse = await verifyEnabled.runScript({
+      kind: 'r',
+      code: 'cat("hello-from-r\\n")\nwriteLines("done", "out.txt")',
+      confirm: true,
+      consentToken: rPreview.consentToken,
+    });
+    check('令牌用过即废（consent_unknown）', () => {
+      eq(reuse.ok, false, 'ok');
+      eq(reuse.reason, 'consent_unknown', 'reason');
+    });
+    check('执行目录用后即焚（cleanup:true）', () => {
+      assert(!fs.existsSync(rOk.workdir), `执行目录应在结束后删除：${rOk.workdir}`);
     });
   } else {
     console.log('  skip R 真执行用例：未探测到 Rscript（可在 data/exec-policy.json 的 runtimes.r 里配置）');
@@ -449,7 +483,7 @@ async function main() {
       kind: 'python',
       code: 'print("hello-from-py")',
       confirm: true,
-      previewHash: pyPreview.previewHash,
+      consentToken: pyPreview.consentToken,
     });
     await checkAsync('Python 脚本确认后能跑起来', () => {
       assert(pyOk.ok === true, `期望 ok=true，实际 ${JSON.stringify(pyOk).slice(0, 300)}`);
@@ -466,6 +500,7 @@ async function main() {
     eq(installPreview.blocked, true, 'blocked');
     eq(installPreview.reason, 'policy_violation', 'reason');
     assert(installPreview.violations.some((v) => v.kind === 'permanent_deny'), '应命中 permanent_deny');
+    eq(installPreview.consentToken, null, '被拦的脚本不应发令牌');
   });
   const installConfirm = await verifyEnabled.runScript({
     kind: 'r',
@@ -473,7 +508,7 @@ async function main() {
     confirm: true,
     previewHash: installPreview.previewHash,
   });
-  await checkAsync('安装类代码即使确认也不执行', () => {
+  await checkAsync('安装类代码即使确认也不执行（先报策略违规，而不是令牌问题）', () => {
     eq(installConfirm.ok, false, 'ok');
     eq(installConfirm.blocked, true, 'blocked');
     eq(installConfirm.reason, 'policy_violation', 'reason');
@@ -497,7 +532,7 @@ async function main() {
     kind: 'r',
     code: 'cat("x")',
     confirm: true,
-    previewHash: noRuntimePreview.previewHash,
+    consentToken: noRuntimePreview.consentToken,
   });
   await checkAsync('解释器缺失返回 runtime_missing（tried + 三条 hint），不抛异常', () => {
     eq(noRuntime.ok, false, 'ok');
@@ -514,7 +549,7 @@ async function main() {
       code: 'Sys.sleep(3)',
       timeoutMs: 1000,
       confirm: true,
-      previewHash: timeoutPreview.previewHash,
+      consentToken: timeoutPreview.consentToken,
     });
     await checkAsync('超时被标记 timedOut 且不挂死', () => {
       eq(timedOut.ok, false, 'ok');
@@ -607,9 +642,11 @@ async function main() {
     const viaFactory = verify.detectRuntimes();
     assert(viaFactory && typeof viaFactory.r.ok === 'boolean', '工厂上的 detectRuntimes 应可用');
   });
-  check('策略可读取且 v4 默认开启执行', () => {
+  check('策略可读取且 v5 默认关闭执行', () => {
     const policy = verify.policy();
-    eq(policy.run.enabled, true, 'policy.run.enabled');
+    eq(policy.run.enabled, false, 'policy.run.enabled');
+    eq(policy.run.requireConsent, true, 'policy.run.requireConsent');
+    eq(policy.run.cleanup, true, 'policy.run.cleanup');
     eq(policy.run.allowNetwork, false, 'policy.run.allowNetwork');
     eq(policy.runtimes.r, null, 'policy.runtimes.r');
     assert(Array.isArray(policy.allowedPackages.r) && policy.allowedPackages.r.includes('stats'), 'allowedPackages.r 应含 stats');

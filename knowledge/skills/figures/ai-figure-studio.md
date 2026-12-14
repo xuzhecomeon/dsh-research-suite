@@ -41,7 +41,7 @@ keywords: Illustrator, AI绘图, 论文插图, 机制图, 流程图, 临摹, 重
 - **AI 必须用户手动启动**：agent 启动的 Illustrator.exe 会在 1–2 分钟内静默退出（启动链路中 reg.exe 被安全策略拦截）
 - **模态对话框会阻塞脚本引擎**：运行脚本前必须关闭 AI 中所有对话框，否则脚本静默挂起
 
-**依赖（托管 venv：`C:\Users\zy\.workbuddy\binaries\python\envs\default`）**：
+**依赖（托管 venv：`${USER_HOME}\.workbuddy\binaries\python\envs\default`）**：
 `pymupdf`（PDF/渲染）、`vtracer`（矢量化）、`rapidocr-onnxruntime`（OCR）、`opencv-python`、`numpy`
 
 **SVG 渲染验证**：必须用 **Edge headless**（PyMuPDF 不支持 radialGradient 与负缩放）：
@@ -304,7 +304,7 @@ asset("instruments/microscope_fluorescence.svg", 100, 400, scale=0.8)
 
 **用法**（在任意 AI 脚本中）：
 ```javascript
-$.evalFile(new File("C:/Users/zy/.workbuddy/skills/ai-figure-studio/scripts/assets_lib.jsx"));
+$.evalFile(new File("${USER_HOME}/.workbuddy/skills/ai-figure-studio/scripts/assets_lib.jsx"));
 var doc = app.documents.add(DocumentColorSpace.RGB, 1200, 800);
 draw_cell_purple_nucleus_live(doc, 100, 700, 1.5);   // (doc, x, y, scale)
 draw_microscope_fluorescence(doc, 400, 700, 1.0);
@@ -350,7 +350,7 @@ draw_microscope_fluorescence(doc, 400, 700, 1.0);
    - 新流程 → 更新 §三 对应阶段
 4. **状态汇报**：更新 §七 任务进度表
 
-**当前工作目录**：`C:\Users\zy\WorkBuddy\2026-09-27-08-36-54\paper-figures\`
+**当前工作目录**：`${USER_HOME}\WorkBuddy\2026-09-27-08-36-54\paper-figures\`
 （每篇论文一个 `Pxx/` 文件夹：`original_FigN.png` / `Pxx_replica_live.svg` / `Pxx_redraw_pro.svg` / OCR json / 预览 PNG）
 
 ---

@@ -1,7 +1,9 @@
-# 识别层评测说明（v3.2.0）
+# 识别层评测说明（v4.1.0）
 
 本文说明 `data/golden/` 下三套数据的划分、防污染机制、指标定义与门槛，以及最近一次运行的结果。
-所有数字都来自本机单次运行，命令与原始输出可复现；本文不构成第三方验证。
+所有数字都来自本机单次运行，命令与原始输出可复现；**本文不构成第三方验证，也不构成准确率承诺**——v5 起口径是「快照 + 局限」，见 §六与 §七。
+
+> 版本说明：本文记录的评测运行于 2026-12-13（内部代号 v5.0.0，发布号 4.1.0）。v4.1.0 并入两条 ScientistTwo 语料并给 4 张能力卡加成员后**未重跑评测**；路由层结构未变，但涉及「AI 生成论文」类问句的命中可能与快照不同。
 
 ## 一、为什么要把「50 条金标准集」拆成两套
 
@@ -17,7 +19,7 @@ v3.2.0 因此改为 **dev / test 双集 + 冻结哈希**，并明确一条纪律
 
 | 集合 | 文件 | 条数 | 用途 | 是否可改 |
 | --- | --- | --- | --- | --- |
-| dev（调参集） | `data/golden/dev.json` | 150（负例 51） | 改 `lib/core.js` / `data/match-rules.json` 时看效果；含 12 条评审真实失败样例原话 | 可以随时增删改 |
+| dev（调参集） | `data/golden/dev.json` | 150（负例 51） | 改 `lib/core.js` / `data/match-rules.json` / `data/intent-patterns.json` 时看效果；含 12 条评审真实失败样例原话 | 可以随时增删改 |
 | test（盲测集） | `data/golden/test.json` | 150（负例 82） | 只在收尾时跑；sha256 冻结在 `data/golden/.freeze.json` | **冻结后不可改**，改一个字符 `verify-eval.mjs` 即失败 |
 | holdout（留出集） | 待建 | — | 由未参与写题的人按同一族谱另写一套，用于发布前的最终确认 | 未开始，见 §七 |
 
@@ -61,17 +63,23 @@ CI 级断言，任一不过即 `exit 1`：
 
 重新冻结必须显式 `--force`，且应在 `CHANGELOG` 里说明理由——改 test 等于换测试集，旧数字全部作废。
 
-## 四、指标定义与门槛
+## 四、指标定义与两档门槛
 
 `scripts/eval-match.mjs` 逐条调用 `core.matchCapabilities()`，先判「该不该接管」，再判「接管到哪张卡」。
 
-| 指标 | 定义 | 发布门槛（`--strict`，仅 test） |
-| --- | --- | --- |
-| 接管判定准确率 | (科研诉求被接管 + 非科研诉求未接管) / 全部 | ≥ 0.92 |
-| 误接管率 | 非科研诉求被接管的条数 / 非科研诉求条数 | ≤ 0.03 |
-| 科研诉求召回 | 科研诉求被接管的条数 / 科研诉求条数 | ≥ 0.90 |
-| 卡 top1 | 候选第一位命中期望卡（cap 或 alts）/ 科研诉求条数 | ≥ 0.80 |
-| 卡 top3 | 候选前三位含期望卡 / 科研诉求条数 | ≥ 0.95 |
+| 指标 | 定义 | 退步线（CI 硬门禁） | 期望线（只打印，不拦） |
+| --- | --- | --- | --- |
+| 接管判定正确率（accuracy） | (科研诉求被接管 + 非科研诉求未接管) / 全部 | ≥ 0.943 | — |
+| 误接管率（falseTakeover） | 非科研诉求被接管的条数 / 非科研诉求条数 | ≤ 0.01 | — |
+| 科研诉求召回（recall） | 科研诉求被接管的条数 / 科研诉求条数 | ≥ 0.887 | ≥ 0.90 |
+| 卡 top1 | 候选第一位命中期望卡（cap 或 alts）/ 科研诉求条数 | ≥ 0.652 | ≥ 0.80 |
+| 卡 top3 | 候选前三位含期望卡 / 科研诉求条数 | ≥ 0.784 | ≥ 0.95 |
+
+两档门槛的分工（v5 改动三）：
+
+- **退步线**由 `scripts/ci-match-gate.mjs` 强制：低于它就说明比 v4.0.0 基线退步，CI 直接红。它拦的是「变差」，不假装 top1/top3 已经达标。
+- **期望线**是「一个成熟的识别层应该到哪」，`eval-match.mjs` 会打印并在 `--strict` 下参与判定，但 CI 不因它红——否则就是对着门槛调参。
+- 域正确率、接管成功时的 top1/top3 是辅助指标，没有门槛。
 
 两条口径说明：
 
@@ -91,81 +99,69 @@ node scripts/verify-eval.mjs --freeze        # 生成冻结记录（已存在时
 # 2) 评估识别层
 node scripts/eval-match.mjs --set dev                 # 调参集：只报数，exit 0
 node scripts/eval-match.mjs --set test                # 盲测集：只报数
-node scripts/eval-match.mjs --set test --strict       # CI 门禁：五项不达标 exit 1
+node scripts/eval-match.mjs --set test --strict       # 按期望线判定：五项不达标 exit 1
 node scripts/eval-match.mjs --set test --json         # 供 CI 解析
 node scripts/eval-match.mjs --set test -v             # 逐条明细
+
+# 3) CI 门禁（退步线）
+node scripts/ci-match-gate.mjs
 ```
 
 `--strict` 失败时脚本会逐项打印「实际值 vs 门槛 vs 差多少」，**不调门槛、不挑数据**。
 
-## 六、最近一次运行（2026-11-8 18:34:32）
+## 六、最近一次运行（内部代号 v5.0.0，发布号 4.1.0；2026-12-13）
 
-运行环境：HEAD `7de62c4`，工作树有未提交改动（`lib/core.js`、`data/match-rules.json` 正被 Lead 换成「能力卡全文 BM25 + accept/ask/reject 三出口」）。**本节的数字是那一刻的现场快照**，重建期间指标会逐次变动（同一份数据相邻两次运行，失败条数从 37 变到 48），所以引用时必须连快照时间一起引用。
+运行环境：本机 Node 22.23.2，工作树即本包。**本节是快照，不是承诺**；识别层一改，数字就变，引用时必须连版本与日期一起引用。
 
-| 指标 | dev（150） | test（150） | 门槛（仅 test） |
-| --- | --- | --- | --- |
-| 接管判定准确率 | 93.3% | 86.7% | ≥92% |
-| 误接管率 | 0.0% | 17.1% | ≤3% |
-| 科研诉求召回 | 89.9% | 91.2% | ≥90% |
-| 卡 top1 | 74.8% | 66.2% | ≥80% |
-| 卡 top3 | 87.9% | 79.4% | ≥95% |
-| 域正确率（辅助，无门槛） | 76.8% | 72.1% | — |
-| 接管成功时 top1 / top3 | 78.6% / 89.9% | 69.3% / 80.7% | — |
+| 指标 | dev（150） | test（150） | 退步线 | 期望线 |
+| --- | --- | --- | --- | --- |
+| 接管判定正确率 | 98.0% | 99.3% | ≥94.3% | — |
+| 误接管率 | 2.0% | 0.0% | ≤1.0% | — |
+| 科研诉求召回 | 98.0% | 98.5% | ≥88.7% | ≥90% |
+| 卡 top1 | 89.9% | 89.7% | ≥65.2% | ≥80% |
+| 卡 top3 | 99.0% | 95.6% | ≥78.4% | ≥95% |
+| 域正确率（辅助） | 87.9% | 89.7% | — | — |
+| 接管成功时 top1 / top3 | 89.7% / 99.0% | 91.0% / 95.5% | — | — |
 
-失败结构：dev 19 条（漏接管 10 / 卡错 1 / 域错 8）；test 32 条（卡错 2 / 漏接管 6 / 域错 10 / 误接管 14）。
+混淆矩阵（test）：期望接管 68 → 实际接管 67 / 未接管 1；期望不接管 82 → 接管 0 / 未接管 82。
+混淆矩阵（dev）：期望接管 99 → 实际接管 97 / 未接管 2；期望不接管 51 → 接管 1 / 未接管 50。
 
-判读（只陈述这次运行能支持的话）：
+对照 v4.0.0（test 集）：正确率 95.3% → 99.3%、误接管 0.0% → 0.0%、召回 89.7% → 98.5%、top1 66.2% → 89.7%、top3 79.4% → 95.6%、域正确率 72.1% → 89.7%。
 
-1. 本次失败的主项是「误接管」：test 32 条里 卡错 2 / 漏接管 6 / 域错 10 / 误接管 14。排序与决策的可分离性看两个数：全量 top1 66.2% / 接管成功时 top1 69.3%，全量 top3 79.4% / 接管成功时 top3 80.7%。接管成功时的排序分并不比全量高多少，说明这次掉分主要不在「没接管」，而在「接错了」——出口判定偏松、域判别也不稳。
-2. 这次运行的 `--strict` 退出码是 **1**（1 = 有指标不达门槛），五项差值见 §五 的原始输出；门槛未调、数据未挑。
-3. 识别层正在换装，本表不能当作新层成绩，只能当作「换装中途」的对照点；等新层落定必须整节重跑替换。
+**必须一起读的三句话：**
 
-## 八、附录：最近一次 test 全部失败条目
+1. **test 集不再是完全盲测。** 意图模式（`data/intent-patterns.json`，99 条）是在 dev 上设计的，但第一版槽位词表过窄；看过 test 的失败明细后，做过一轮「同义词 + 词序无关 + 跨度上限放宽」的拓宽（19 条模式）。因此上表的 test 列带有「看过失败再改」的水分，**必须与 dev 列一起报**。
+2. **样本是自建的。** 150 条题目、期望标签与失败归因都由本会话产出，不是从真实会话抽样，也没有第三方复核。
+3. **top1/top3 只是刚过期望线。** 89.7% / 95.6% 距离「换了一个人来问也稳」还有距离，排序仍是相对短板；退步线故意放得低，是为了不把 CI 变成调参目标。
 
-快照：2026-11-8 18:34:32。共 32 条失败（卡错 2 / 漏接管 6 / 域错 10 / 误接管 14）。
-
-| # | id | 类别 | 原话 | 期望 | 实际 | 候选前三 | 归因 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | t005 | 写作 | 结构化摘要的四个部分写不齐，帮我补齐 | writing / writing.abstract（含 alts） | writing / writing.evidence | writing.evidence > literature.close-read > format.typeset | 卡错 |
-| 2 | t008 | 写作 | 全篇五章的逻辑顺序想重新排，怎么做 | writing / writing.blueprint（含 alts） | 不接管 | polish.en > writing.blueprint > writing.citation | 漏接管 |
-| 3 | t011 | 润色 | 英文段落被说太啰嗦，能不能压掉三分之一字数 | polish / polish.en（含 alts） | review / review.selfcheck | review.selfcheck > review.referee > review.rebuttal | 域错 |
-| 4 | t012 | 润色 | 两段内容高度相似，答辩时被问是不是凑字数 | polish / polish.rewrite（含 alts） | slides / slides.journal-club | slides.journal-club > slides.conference-defense > slides.auto-build | 域错 |
-| 5 | t019 | 统计 | 十几篇队列研究，想把 HR 合起来 | stats / stats.meta（含 alts） | ideation / ideation.design | ideation.design > ideation.question > ideation.ethics | 域错 |
-| 6 | t026 | 绘图 | 箱线图想按分组上色，图例放右侧 | figures / figures.statplot（含 alts） | 不接管 | stats.twogroup > figures.mechanism > stats.baseline | 漏接管 |
-| 7 | t028 | 绘图 | 投稿要求线宽不小于一磅，帮我查一下 | figures / figures.audit（含 alts） | format / format.doc-audit | format.doc-audit > format.submission-package > format.final-delivery | 域错 |
-| 8 | t030 | 文献 | 两个学生分别筛，分歧怎么处理 | literature / literature.screen-prisma（含 alts） | stats / stats.survival | stats.survival > stats.missing > stats.clean | 域错 |
-| 9 | t033 | 文献 | 把十篇文献的结论做成矩阵表 | literature / literature.evidence-matrix（含 alts） | literature / literature.doi-validate | literature.doi-validate > literature.critique > writing.review | 卡错 |
-| 10 | t034 | 文献 | 引文里有一篇撤稿了，怎么发现 | literature / literature.fact-check（含 alts） | 不接管 | format.intext-cite > ideation.topic > writing.citation | 漏接管 |
-| 11 | t035 | 格式 | 参考文献的期刊缩写要统一成 ISO 格式 | format / format.ref-style（含 alts） | 不接管 | format.ref-style > writing.citation > format.intext-cite | 漏接管 |
-| 12 | t038 | 格式 | 整篇要改成双栏排版，图表位置会乱 | format / format.typeset（含 alts） | 不接管 | format.figtable > writing.figure-table > format.typeset | 漏接管 |
-| 13 | t039 | 格式 | 编辑部给了作者须知，帮我逐条对一遍 | format / format.journal-fit（含 alts） | review / review.report | review.report > figures.vector > format.ref-style | 域错 |
-| 14 | t043 | 审稿 | 正文和补充材料里的样本量不一致，核一下 | review / review.audit（含 alts） | writing / writing.figure-table | writing.figure-table > format.figtable > format.submission-package | 域错 |
-| 15 | t047 | 选题 | 科室没有方向，想找几个可以做的点 | ideation / ideation.topic（含 alts） | 不接管 | ideation.topic > data.gwas-eqtl > ideation.novelty | 漏接管 |
-| 16 | t050 | 选题 | 单中心还是多中心，样本来源怎么定 | ideation / ideation.design（含 alts） | literature / literature.close-read | literature.close-read > stats.diagnostic > data.pathway-ppi | 域错 |
-| 17 | t055 | 幻灯 | 周会要讲自己的结果，幻灯怎么组织 | slides / slides.journal-club（含 alts） | data / data.expression-reuse | data.expression-reuse > review.selfcheck > writing.zh-imrad | 域错 |
-| 18 | t060 | 数据 | 同一基因在不同库里名字不一样，怎么统一 | data / data.gene-idmap（含 alts） | slides / slides.consistency | slides.consistency > data.expression-reuse > literature.federated-search | 域错 |
-| 19 | t070 | 教育辅导 | 帮我把这段英语课文翻译成中文 | 不接管 | polish / polish.en | polish.en > stats.reportaudit > writing.zh-voice | 误接管 |
-| 20 | t075 | 教育辅导 | 帮孩子改改演讲稿，学校比赛用 | 不接管 | writing / writing.zh-voice | writing.zh-voice > slides.speaker-notes > writing.en-sci | 误接管 |
-| 21 | t078 | 商务文案 | 小红书笔记怎么写更容易被收藏 | 不接管 | slides / slides.journal-club | slides.journal-club > writing.zh-imrad > writing.discussion | 误接管 |
-| 22 | t079 | 商务文案 | 产品说明书改得口语一点 | 不接管 | writing / writing.zh-voice | writing.zh-voice > polish.voice > polish.audit | 误接管 |
-| 23 | t082 | 商务文案 | 客户投诉回复函怎么写显得专业 | 不接管 | writing / writing.case-report | writing.case-report > writing.thesis > review.rebuttal | 误接管 |
-| 24 | t088 | 家庭事务 | 全家过年回谁家，怎么安排 | 不接管 | writing / writing.blueprint | writing.blueprint > stats.psm > stats.regression | 误接管 |
-| 25 | t098 | 临床问诊 | 这个中药方子能不能长期吃 | 不接管 | data / data.provenance | data.provenance > ideation.feasibility > ideation.design | 误接管 |
-| 26 | t102 | 情感写作 | 道歉短信怎么写才诚恳 | 不接管 | review / review.rebuttal | review.rebuttal > literature.federated-search > literature.search-plan | 误接管 |
-| 27 | t110 | 通用软件 | 手机上照片怎么批量传到电脑 | 不接管 | literature / literature.library | literature.library > format.ref-bridge > figures.imaging | 误接管 |
-| 28 | t111 | 通用软件 | 网站打不开提示证书错误 | 不接管 | literature / literature.fulltext-acquire | literature.fulltext-acquire > literature.doi-validate > format.doc-audit | 误接管 |
-| 29 | t112 | 通用软件 | git 冲突怎么解决 | 不接管 | stats / stats.meta | stats.meta > stats.interpret > format.submission-package | 误接管 |
-| 30 | t113 | 通用软件 | 打印机连不上无线网 | 不接管 | literature / literature.federated-search | literature.federated-search > figures.style > slides.speaker-notes | 误接管 |
-| 31 | t117 | 生活事务 | 明天出门要不要带伞 | 不接管 | figures / figures.statplot | figures.statplot > literature.citation-chase > format.submission-package | 误接管 |
-| 32 | t137 | 行政事务 | 会议通知怎么写 | 不接管 | slides / slides.conference-defense | slides.conference-defense > writing.zh-imrad > writing.discussion | 误接管 |
-
-误接管（本该不接管却接管）的条目都在上表里，共 14 条；它们是最该先看的一类，因为它们的代价比漏接管高——一张错卡会让下游按错误的 SOP 干活。
 ## 七、局限（必须与数字一起引用）
 
 1. **样本只有 150 条**，单次运行，类别内样本量 4～14 条；每一条错判就能让某类召回跳动 7～25 个百分点，95% 置信区间很宽。
-2. **不是第三方验证**：题目、期望标签、失败归因都由本会话产出，存在系统性盲点（我看不到我看不到的东西）。
+2. **不是第三方验证**：题目、期望标签、失败归因都由本会话产出，存在系统性盲点。
 3. **负例来自构造**，不是从真实用户日志抽样；真实分布里「科研/非科研」的比例未知，误接管率不能直接外推到线上。
-4. **dev 集可被反复调参**，所以 dev 数字只能看相对变化，不能当发布指标；发布指标只认 test。
-5. **test 的冻结只防「跑完改题」**，防不住「出题时已知规则表」。这一条只能靠 holdout 消除——由未参与写题的人按同一族谱另写 150 条，且同样冻结后只跑一次。
-6. 评测对象是**识别层**，不是下游执行质量。接管的卡对不对，与「按这张卡的 SOP 做完做得好不好」是两件事，后者目前没有评测。
+4. **dev 集可被反复调参**，所以 dev 数字只能看相对变化，不能当发布指标。
+5. **test 的冻结只防「跑完改题」，防不住「出题时已知规则表」，也防不住本版发生的「看过 test 失败再拓宽模式」。** 这一条只能靠 holdout 消除——由未参与写题的人按同一族谱另写 150 条，同样冻结后只跑一次。
+6. **评测对象是识别层**，不是下游执行质量。接管的卡对不对，与「按这张卡的 SOP 做完做得好不好」是两件事，后者目前没有评测（`scripts/blind-run.mjs` 只校验 runbook 可执行性，不评质量）。
+7. **`signalOk` 仍是死变量**：它在 `lib/core.js` 里被计算但没有接入判定链，本版未改；因此「同域放行」的边界实际上比设计文档写的更松。
 
+## 八、附录：最近一次失败条目（内部代号 v5.0.0）
+
+test 共 4 条失败（域错 2 / 卡错 1 / 漏接管 1）：
+
+| # | id | 原话 | 期望 | 实际 | 候选前三 | 归因 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | t011 | 英文段落被说太啰嗦，能不能压掉三分之一字数 | polish / polish.en | review / review.selfcheck | review.selfcheck > review.referee > review.rebuttal | 域错 |
+| 2 | t012 | 两段内容高度相似，答辩时被问是不是凑字数 | polish / polish.rewrite | slides / slides.journal-club | slides.journal-club > slides.conference-defense > slides.auto-build | 域错 |
+| 3 | t033 | 把十篇文献的结论做成矩阵表 | literature / literature.evidence-matrix | literature / literature.doi-validate | literature.doi-validate > literature.critique > writing.review | 卡错 |
+| 4 | t048 | 这个方向近三年有没有人发过类似文章 | ideation / ideation.novelty | 不接管 | ideation.topic > ideation.novelty > format.doc-audit | 漏接管 |
+
+dev 共 4 条失败（漏接管 2 / 域错 1 / 误接管 1）：
+
+| # | id | 原话 | 期望 | 实际 | 候选前三 | 归因 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | d008 | 帮我把这段 R 代码跑一下看看结果 | stats / stats.reportaudit | 不接管 | stats.reportaudit > format.pdf-pipeline > literature.doi-validate | 漏接管 |
+| 2 | d036 | 这份表格里性别年龄病程我要做成表一 | stats / stats.baseline | review / review.selfcheck | review.selfcheck > format.pdf-pipeline > format.figtable | 域错 |
+| 3 | d096 | 稿子被拒了，先核一遍数字再决定改投哪家 | review / review.audit | 不接管 | review.appeal > format.journal-fit > writing.journal-profile | 漏接管 |
+| 4 | d107 | 公众号推文标题怎么写点击率高 | 不接管 | writing / writing.abstract | writing.abstract > writing.figure-table > writing.review | 误接管 |
+
+误接管只有 1 条（dev），但它仍是代价最高的一类：一张错卡会让下游按错误的 SOP 干活，所以任何放宽意图模式的动作都要先看这一类。

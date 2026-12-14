@@ -1,14 +1,18 @@
 {
   "domain": "format",
-  "version": "3.3.0",
+  "version": "4.1.0",
   "entries": [
     {
-      "dir": "academic-reference-enhancer__skillhub",
+      "dir": "academic-reference-enhancer",
       "name": "academic-reference-enhancer",
       "verdict": "fused",
       "why": "按载体补全并插入参考文献的多格式路径，收成参考文献表卡里最后一步的多载体落位与纯文本兜底。",
       "cards": [
         "format.ref-style"
+      ],
+      "source_excerpt": "Add, verify, format, and insert academic references for papers, thesis chapters, technical reports, stage reports, Markdown, Word, LaTeX, PDF-derived text, or F",
+      "borrowedBy": [
+        "literature.fact-check"
       ]
     },
     {
@@ -16,7 +20,8 @@
       "name": "paper-website",
       "verdict": "index-only",
       "why": "交付载体或格式工具，未单列为成员；按需直读其用法与模板",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Build a digital edition of an academic paper, a simple static website for an academic audience made from the paper's LaTeX source. The paper's text is split int"
     },
     {
       "dir": "arf-pdf-to-markdown",
@@ -25,6 +30,10 @@
       "why": "长文分块转 Markdown 的做法，作为 PDF 摄取的兜底通道，并附带转换后必须人工复核的部位清单。",
       "cards": [
         "format.pdf-pipeline"
+      ],
+      "source_excerpt": "Split a PDF into chunks and convert it to readable markdown text. Use when the user wants to read, extract, or convert a PDF document.",
+      "borrowedBy": [
+        "literature.close-read"
       ]
     },
     {
@@ -34,6 +43,10 @@
       "why": "拼写、术语一致性、交叉引用与无支撑主张三类机械检查，构成投稿前体检里可穷尽的那一层。",
       "cards": [
         "format.doc-audit"
+      ],
+      "source_excerpt": "Run a fast 3-agent mechanical check of an economics paper — spelling and grammar, internal consistency and cross-references, and unsupported claims. Reports fix",
+      "borrowedBy": [
+        "literature.critique"
       ]
     },
     {
@@ -41,14 +54,16 @@
       "name": "review-paper-code",
       "verdict": "index-only",
       "why": "论文与代码复现性对照偏实验科学复现审查，与排版权式无交集，本域只入索引备查。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Review research code for reproducibility and quality, extract the paper's main empirical claims, compare paper to code, and write a constructive markdown report"
     },
     {
       "dir": "aris-citation-audit",
       "name": "aris-citation-audit",
       "verdict": "index-only",
       "why": "交付载体或格式工具，未单列为成员；按需直读其用法与模板",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Zero-context verification that every bibliographic entry in the paper is real, correctly attributed, and used in a context the cited paper actually supports — c"
     },
     {
       "dir": "aris-citation-crosscheck",
@@ -57,6 +72,10 @@
       "why": "两路独立抽取再逐字段比对差异的做法，成为题录抓取卡的双路核字段步骤与降级说明。",
       "cards": [
         "format.cite-bind"
+      ],
+      "source_excerpt": "Conditionally double-blind bibliographic cross-check (double-blind only when the host can isolate the web agent; a flag-only heuristic when isolation can't be a",
+      "borrowedBy": [
+        "literature.fact-check"
       ]
     },
     {
@@ -64,7 +83,8 @@
       "name": "aris-formula-derivation",
       "verdict": "out-of-scope",
       "why": "公式推导与理论线梳理属写作与统计内容，与排版权式无关，建议改派 writing 或 stats。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Structures and derives research formulas when the user wants to 推导公式, build a theory line, organize assumptions, turn scattered equations into a coherent deriva"
     },
     {
       "dir": "aris-overleaf-sync",
@@ -73,7 +93,8 @@
       "why": "本地与在线工程双向同步与冲突处理，补进书目绑定卡的协作场景与文件组织方式。",
       "cards": [
         "format.cite-bind"
-      ]
+      ],
+      "source_excerpt": "Two-way sync between a local paper directory and an Overleaf project, so ARIS audit/edit workflows stay on the local copy while collaborators edit in the Overle"
     },
     {
       "dir": "aris-paper-compile",
@@ -82,7 +103,8 @@
       "why": "编译并逐条修未定义引用与缺图直到出 PDF，构成终稿交付卡里 LaTeX 链路的执行主体。",
       "cards": [
         "format.final-delivery"
-      ]
+      ],
+      "source_excerpt": "Compile LaTeX paper to PDF, fix errors, and verify output. Use when user says \"编译论文\", \"compile paper\", \"build PDF\", \"生成PDF\", or wants to compile LaTeX into a su"
     },
     {
       "dir": "bib-search-citation",
@@ -91,7 +113,8 @@
       "why": "在本地书目检索并生成可粘贴引用片段，成为软件桥接卡在没有管理软件时的纯文本退路。",
       "cards": [
         "format.ref-bridge"
-      ]
+      ],
+      "source_excerpt": "Search and cite from local BibTeX/BibLaTeX .bib libraries, including Zotero exports. Use to find, filter, preview, export, or generate LaTeX/Typst citation snip"
     },
     {
       "dir": "citation-management",
@@ -100,7 +123,8 @@
       "why": "按标识符取权威元数据并整理成可引用条目，构成题录抓取卡的主干取数与批量整理。",
       "cards": [
         "format.cite-bind"
-      ]
+      ],
+      "source_excerpt": "Comprehensive citation management for academic research. Search OpenAlex, PubMed, and Google Scholar for papers, extract accurate metadata, validate citations,"
     },
     {
       "dir": "citation-manager",
@@ -109,7 +133,8 @@
       "why": "基于权威源的字段归一与多风格校验，补强参考文献表卡的条目清洗与国标西文并存校验。",
       "cards": [
         "format.ref-style"
-      ]
+      ],
+      "source_excerpt": "Add real references and standardize citations for research papers and theses. Supports CrossRef integration, multiple citation formats (APA/MLA/Chicago/GB-T), b"
     },
     {
       "dir": "docx",
@@ -119,17 +144,19 @@
       "cards": [
         "format.typeset",
         "format.final-delivery"
-      ]
+      ],
+      "source_excerpt": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word doc"
     },
     {
-      "dir": "docx__skillhub",
+      "dir": "docx-2",
       "name": "docx",
       "verdict": "fused",
       "why": "与内置 docx 同名的轻量版本，能力面重叠，作为终稿交付卡里生成与回读的补充实现。",
       "cards": [
         "format.typeset",
         "format.final-delivery"
-      ]
+      ],
+      "source_excerpt": "当用户想要创建、读取、编辑或操作 Word 文档（.docx 文件）时，始终使用本技能。触发情形包括：任何提及 'Word doc'、'word document'、'.docx'，或请求生成带目录、标题、页码或信头等格式的专业文档。也用于从 .docx 文件中提取或重组内容、在文档中插入或替换图片、在 Word 文件"
     },
     {
       "dir": "find-paper-references",
@@ -138,7 +165,8 @@
       "why": "按知识点密度插入引用标记并限定章节范围，补强正文引用卡里标记插入位置与密度的规则。",
       "cards": [
         "format.intext-cite"
-      ]
+      ],
+      "source_excerpt": "自动为学术论文 Markdown 文件查找参考文献。读取论文全文，识别每个需要引用的知识点（流行病学数据、机制描述、已有研究结论等），为每个知识点通过 PubMed 检索 3-5 篇最相关文献，在原文句末插入 [PMID:XXXXXXXX] 标记，并生成独立的候选参考文献列表文件。 本 skill 止步于 PMID 标"
     },
     {
       "dir": "format-references-endnote",
@@ -147,7 +175,8 @@
       "why": "未格式化占位符加书目文件与题名归一规则，成为软件桥接卡里 EndNote 路线的完整步骤。",
       "cards": [
         "format.ref-bridge"
-      ]
+      ],
+      "source_excerpt": "EndNote 版文献排版工作流 — 将 Markdown 手稿中的 [PMID: xxxx] 标记转换为 Word (.docx)，使用 EndNote CWYW 识别的 {Author, Year, Title} 占位符，同时生成 .ris 文件自动导入本地 EndNote 库，用户在 Word 中点一次「Upda"
     },
     {
       "dir": "format-references-zotero",
@@ -156,7 +185,8 @@
       "why": "注入原生域代码并绑定样式、刷新后持久的做法，构成软件桥接卡的主干路线。",
       "cards": [
         "format.ref-bridge"
-      ]
+      ],
+      "source_excerpt": "Zotero 版文献排版工作流。将 Markdown 手稿中的 [PMID: xxxx] 标记转换为 Word (.docx)，直接写入原生 Zotero 域代码（ADDIN ZOTERO_ITEM / ADDIN ZOTERO_BIBL），用户在 Word 中点一次「Refresh」即可完成排版。 内置 search"
     },
     {
       "dir": "geng-academic-fraud-detector",
@@ -165,14 +195,26 @@
       "why": "图像复用与数据统计异常的排查方式，收进投稿前体检卡里硬问题排查步骤并限定措辞分寸。",
       "cards": [
         "format.doc-audit"
-      ]
+      ],
+      "source_excerpt": "学术论文打假检测器，致敬耿同学。分析学术论文 PDF，检测数据造假、图片复用/拼接、Western blot 操纵、统计异常等学术不端行为。当用户提供论文 PDF 要求\"查重\"、\"打假\"、\"检测造假\"、\"论文分析\"、\"学术打假\"时使用。"
     },
     {
       "dir": "huggingface-paper-publisher",
       "name": "huggingface-paper-publisher",
       "verdict": "index-only",
       "why": "交付载体或格式工具，未单列为成员；按需直读其用法与模板",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Publish and manage research papers on Hugging Face Hub. Supports creating paper pages, linking papers to models/datasets, claiming authorship, and generating pr"
+    },
+    {
+      "dir": "iso-standards-readiness",
+      "name": "iso-standards-readiness",
+      "verdict": "fused",
+      "why": "ISO 13485/14971/17025 管理体系与实验室能力认可的就绪证据准备与结构化审查；属科研合规与交付规范。",
+      "cards": [
+        "format.final-delivery"
+      ],
+      "source_excerpt": "Prepares and structurally reviews readiness evidence for ISO management-system and laboratory-competence standards - ISO 13485 medical device QMS, ISO 14971 device risk management, ISO/IEC 17025 testi"
     },
     {
       "dir": "latex-output",
@@ -182,7 +224,8 @@
       "cards": [
         "format.typeset",
         "format.final-delivery"
-      ]
+      ],
+      "source_excerpt": "Use when user requests LaTeX format output or has provided school/journal LaTeX templates"
     },
     {
       "dir": "liteparse",
@@ -192,6 +235,11 @@
       "cards": [
         "format.pdf-pipeline",
         "format.doc-audit"
+      ],
+      "source_excerpt": "Local document and PDF parsing that returns spatial text with bounding boxes. Use for extracting text from PDFs, DOCX, Office files, and images; running OCR on",
+      "borrowedBy": [
+        "literature.close-read",
+        "literature.fulltext-acquire"
       ]
     },
     {
@@ -201,7 +249,8 @@
       "why": "任意常见格式快速转 Markdown 便于批量比对，作为体检卡里跨格式取文本的兜底手段。",
       "cards": [
         "format.doc-audit"
-      ]
+      ],
+      "source_excerpt": "Converts heterogeneous documents and selected URIs to Markdown with Microsoft MarkItDown for text analysis, search, and LLM/RAG ingestion. Covers safe local con"
     },
     {
       "dir": "nature-citation",
@@ -210,14 +259,16 @@
       "why": "把正文主张逐句映射到具体来源并导出引用清单，作为正文引用卡里主张与来源对应的兜底。",
       "cards": [
         "format.intext-cite"
-      ]
+      ],
+      "source_excerpt": "Find and verify Nature/CNS-family literature supporting manuscript claims, with claim-to-source mapping and reference-manager export. Use for Nature系列引用、CNS支撑文献"
     },
     {
       "dir": "nature-literature-pipeline",
       "name": "nature-literature-pipeline",
       "verdict": "index-only",
       "why": "多源检索到精读排版的长期流水线偏文献侧，其排版环节粗，本域只作索引不融卡。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Complete automated literature discovery pipeline: multi-source search → six-dimension scoring → fine reading → formatted delivery → archival. Combines a configu"
     },
     {
       "dir": "nature-paper2word",
@@ -227,7 +278,8 @@
       "cards": [
         "format.typeset",
         "format.final-delivery"
-      ]
+      ],
+      "source_excerpt": "Compile an academic Markdown manuscript into a journal- or school-compliant Word (.docx): declared typography, native OMML equations, three-line tables, cross-r"
     },
     {
       "dir": "nature-ref-verifier",
@@ -236,6 +288,11 @@
       "why": "先做 DOI 可解析性检查再逐字段比对的顺序与严重度分级，成为参考文献表卡的排前体检。",
       "cards": [
         "format.ref-style"
+      ],
+      "source_excerpt": "对学术文献逐条执行多源交叉验证，逐字段对比作者、标题、年份、卷期、页码， 标记卷年/DOI年冲突、作者顺序异常、页码偏差等问题，输出结构化验证报告。 可批量处理整篇论文/开题报告的参考文献列表，也可单条校验，支持与 Zotero 同步修正。",
+      "borrowedBy": [
+        "literature.doi-validate",
+        "literature.fact-check"
       ]
     },
     {
@@ -243,16 +300,25 @@
       "name": "openalex-database",
       "verdict": "index-only",
       "why": "被 ideation/literature 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Query and analyze scholarly literature using the OpenAlex database. This skill should be used when searching for academic papers, analyzing research trends, fin",
+      "borrowedBy": [
+        "ideation.novelty",
+        "literature.citation-chase",
+        "literature.doi-validate",
+        "literature.federated-search",
+        "literature.search-plan"
+      ]
     },
     {
-      "dir": "paper-reference-formatter__skillhub",
+      "dir": "paper-reference-formatter",
       "name": "paper-reference-formatter",
       "verdict": "fused",
       "why": "先定样式再解析字段、类型保守推断、缺字段显式标记的六步流程，构成参考文献表卡主干。",
       "cards": [
         "format.ref-style"
-      ]
+      ],
+      "source_excerpt": "Format academic reference entries from user-provided journal article, thesis/dissertation, conference paper, book, report, preprint, or web literature metadata."
     },
     {
       "dir": "pdf",
@@ -261,7 +327,8 @@
       "why": "内置与用户侧同名两份实现合并计一条：文字图片抽取与受损文件容错，补强 PDF 摄取卡。",
       "cards": [
         "format.pdf-pipeline"
-      ]
+      ],
+      "source_excerpt": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple P"
     },
     {
       "dir": "pdfkit-py",
@@ -270,7 +337,8 @@
       "why": "内置与用户侧同名两份实现合并计一条：页面级拆分合并与加密处理，补强 PDF 摄取卡。",
       "cards": [
         "format.pdf-pipeline"
-      ]
+      ],
+      "source_excerpt": "仅用于对已存在的 .pdf 文件进行处理（读取/提取/编辑/合并/拆分/转换/水印/加密/OCR/表单/签名）。当且仅当用户输入或工作区中存在 .pdf 文件，且操作对象是该 PDF 时使用。不处理 docx/xlsx/pptx/html/md/txt/图片等非 PDF 文件，不承担论文写作、文本润色、内容创作、项目管"
     },
     {
       "dir": "pubmed-database",
@@ -279,6 +347,10 @@
       "why": "按标识符精确取卷期页与作者、批量导出字段的写法，成为题录抓取卡的权威取数通道。",
       "cards": [
         "format.cite-bind"
+      ],
+      "source_excerpt": "Direct REST API access to PubMed. Advanced Boolean/MeSH queries, E-utilities API, batch processing, citation management. For Python workflows, prefer biopython",
+      "borrowedBy": [
+        "literature.search-plan"
       ]
     },
     {
@@ -288,6 +360,10 @@
       "why": "批量取全量条目与导出书目的接口方式，成为软件桥接卡在 Zotero 路线的备料手段。",
       "cards": [
         "format.ref-bridge"
+      ],
+      "source_excerpt": "Manages Zotero reference libraries using the pyzotero Python client: retrieves, creates, updates, and deletes items, collections, tags, and attachments via the",
+      "borrowedBy": [
+        "literature.library"
       ]
     },
     {
@@ -297,16 +373,22 @@
       "why": "七种样式覆盖与缺失字段处理表、禁编造卷期页的口径，构成参考文献表卡的条目模板来源。",
       "cards": [
         "format.ref-style"
-      ]
+      ],
+      "source_excerpt": "沁言学术文献引用 - 先通过沁言学术OpenAPI检索文献，然后按照GB/T 7714、IEEE、APA、MLA、Chicago、Harvard等标准格式输出引用参考文献。严格遵循学术规范，未获取的信息保留省略号。触发词：文献引用、参考文献、引用格式、citation、reference format、生成引用、引用管"
     },
     {
-      "dir": "reference-verification__skillhub",
+      "dir": "reference-verification",
       "name": "reference-verification",
       "verdict": "fused",
       "why": "问题代码表与批量抽样分层策略，用在体检卡的引用条目核对与抽样比例披露要求。",
       "cards": [
         "format.ref-style",
         "format.doc-audit"
+      ],
+      "source_excerpt": "参考文献真伪核验技能。针对论文、研究报告、课题资料等学术文件，系统性地识别并核验全部参考文献条目的真实性。适用于：用户上传/提供论文/报告需要验证参考文献、怀疑文献存在编造或信息错误、毕业论文查重附带文献核查、课题结题验收前文献核实等场景。当用户提出\"核验参考文献\"、\"验证文献真实性\"、\"查一下这些引用是否真实\"、\"文",
+      "borrowedBy": [
+        "literature.doi-validate",
+        "literature.fact-check"
       ]
     },
     {
@@ -314,14 +396,16 @@
       "name": "scholar-analyze",
       "verdict": "out-of-scope",
       "why": "社科分析与发表级图表生成属数据分析与绘图，非格式排版，建议改派 stats 或 figures。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Run data analytics and produce publication-quality tables and visualizations for social science research. Saves regression tables (HTML/TeX/docx), figures (PDF/"
     },
     {
       "dir": "scholar-auto-research",
       "name": "scholar-auto-research",
       "verdict": "index-only",
       "why": "端到端社科研究流水线体量巨大且强绑定其自身结构，格式细节埋得深，只入索引备查。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Stable, deterministic social-science research-paper pipeline from idea or data to verified manuscript, citations, replication package, and final md/docx/tex/pdf"
     },
     {
       "dir": "scholar-citation",
@@ -330,33 +414,40 @@
       "why": "审计与编号重建模式、样式互转规则，构成正文引用与编号体系卡的主干执行链条。",
       "cards": [
         "format.intext-cite"
-      ]
+      ],
+      "source_excerpt": "Full citation management for social science manuscripts. Eight modes: (1) INSERT — add in-text citations to uncited claims; (2) AUDIT — find orphans, missing re"
     },
     {
       "dir": "scholar-lit-review",
       "name": "scholar-lit-review",
       "verdict": "index-only",
       "why": "被 literature 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Conduct a systematic literature review that maps the current landscape of a research question. Produces a structured literature landscape map (field evolution,",
+      "borrowedBy": [
+        "literature.synthesis"
+      ]
     },
     {
-      "dir": "thesis-format-zh__skillhub",
+      "dir": "thesis-format-zh",
       "name": "thesis-format-zh",
       "verdict": "fused",
       "why": "并入能力卡 format.typeset：其做法作为融合协议里的取法来源",
       "cards": [
         "format.typeset"
-      ]
+      ],
+      "source_excerpt": "中文论文格式检查工具。解析学校模板docx，提取格式规则，对比论文生成差异报告。支持页边距/标题/正文/页眉/页码/三线表/引用格式检查。触发词：论文排版、格式检查、Word格式、毕业论文。"
     },
     {
-      "dir": "wang-paper-ct__skillhub",
+      "dir": "wang-paper-ct",
       "name": "paper-ct-scan",
       "verdict": "fused",
       "why": "七维权重体检与只诊断不改写的边界，同时服务投稿前体检的排序与投稿包的就绪判断。",
       "cards": [
         "format.doc-audit",
         "format.submission-package"
-      ]
+      ],
+      "source_excerpt": "论文CT、论文检测、论文漏洞扫描、论文审校、论文体检、学术鉴真、论文真实性检测、论文可行性分析、 论文AI检测、论文排版检查、论文格式审查、学术论文质检、期刊论文审核、论文内容真伪鉴别、 论文参考文献核查、论文数据验证、国家级刊物论文检测、省级论文审核、论文发表前自检、 论文查重预检、论文学术规范检查、论文质量评估、p"
     },
     {
       "dir": "xlsx",
@@ -365,6 +456,10 @@
       "why": "可编辑表格交付形态与数值格式设置，作为图表核查卡里表格交付与格式校验的兜底。",
       "cards": [
         "format.figtable"
+      ],
+      "source_excerpt": "Full lifecycle for Excel files: create workbooks with formulas and formatting, build charts and pivot tables, read and clean data, batch-edit cells, and apply c",
+      "borrowedBy": [
+        "literature.evidence-matrix"
       ]
     }
   ]

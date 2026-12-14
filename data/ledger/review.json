@@ -1,15 +1,16 @@
 {
   "domain": "review",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "entries": [
     {
-      "dir": "academic-pre-review-committee__skillhub",
+      "dir": "academic-pre-review-committee",
       "name": "academic-pre-review-committee",
       "verdict": "fused",
       "why": "五席预审（理论贡献、方法论、文献对话、逻辑链条、主编预筛）里最有价值的是主编预筛那一步——它直接给「放行还是秒拒」与 1-10 分，正好补上投稿前自审最缺的一层判断；其余四席按需单点调用，不整轮跑。",
       "cards": [
         "review.presubmit"
-      ]
+      ],
+      "source_excerpt": "由五位资深审稿人组成的\"学术预审委员会\"，根据用户需求调度对应的审稿人角色进行论文审查。支持全面审稿（依次调度全部五个角色）和指定维度审稿。触发关键词：审稿、预审、论文审查、理论贡献、方法论、文献对话、逻辑链条、主编预筛、desk reject。"
     },
     {
       "dir": "arf-review-pap",
@@ -18,7 +19,8 @@
       "why": "六席预分析计划预审覆盖注册口径、主次结局、多重校正与可执行性，是「审稿人视角」在稿件尚无结果时的正确形态；审稿人视角卡在兜底位接它，避免把计划当成稿来解释。",
       "cards": [
         "review.referee"
-      ]
+      ],
+      "source_excerpt": "Run a 6-agent pre-submission review of a pre-analysis plan (PAP) for a specified registration target or journal"
     },
     {
       "dir": "arf-review-paper",
@@ -27,7 +29,8 @@
       "why": "八席分工的预投稿审稿报告，分节取证与推荐等级绑定，与主用技能的席位面板互补：主用给结构与裁定，它给更细的分节问题定位。",
       "cards": [
         "review.referee"
-      ]
+      ],
+      "source_excerpt": "Run a 7-agent pre-submission referee report for an academic paper targeting a specified journal, with a verification pass that removes wrong and marginal findin"
     },
     {
       "dir": "arf-review-paper-light",
@@ -36,8 +39,10 @@
       "why": "两席一分钟快速检查（贡献四档、五类贡献划分、识别策略外生性三问、至多五条必做分析）适合投稿窗口前的最后一检，也适合作为审稿质量自查时判断「我是否要求了超范围分析」的对照尺。",
       "cards": [
         "review.presubmit",
-        "review.selfcheck"
-      ]
+        "review.selfcheck",
+        "review.convergence"
+      ],
+      "source_excerpt": "Run a fast 2-agent pre-submission check for an economics paper — focuses on contribution, identification, and causal overclaiming. Completes in ~1 minute."
     },
     {
       "dir": "aris-auto-review-loop",
@@ -46,21 +51,24 @@
       "why": "多轮评审的停止条件（总分≥6、verdict∈{ready,almost}、阻断项为空）与轮次上限被保留，外部评审后端改成宿主无关的 REVIEW_REPORT.json，不再要求在循环里直接改稿。",
       "cards": [
         "review.convergence"
-      ]
+      ],
+      "source_excerpt": "Autonomous multi-round research review loop. In Copilot CLI it defaults to the native complementary rubber-duck subagent with host-event model evidence; elsewhe"
     },
     {
       "dir": "aris-auto-review-loop-minimax",
       "name": "aris-auto-review-loop-minimax",
       "verdict": "index-only",
       "why": "审稿视角方法，与本域卡重叠；按需直读其检查表",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Autonomous multi-round research review loop using MiniMax API. Use when you want to use MiniMax instead of Codex MCP for external review. Trigger with \"auto rev"
     },
     {
       "dir": "aris-experiment-audit",
       "name": "aris-experiment-audit",
       "verdict": "index-only",
       "why": "审稿视角方法，与本域卡重叠；按需直读其检查表",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Audit experiment integrity before claiming results. Uses cross-model review (external reviewer backend) to check for fake ground truth, score normalization frau"
     },
     {
       "dir": "aris-integrity-forensics",
@@ -69,7 +77,8 @@
       "why": "图像重复、整数一致性、统计量自洽这类确定性检查是证据核验里唯一能给出「不是我觉得，是算出来不符」的部分；其分级（阻断／警告／无新问题）与「命中只提示需作者解释」的措辞纪律被核验卡直接采用。",
       "cards": [
         "review.audit"
-      ]
+      ],
+      "source_excerpt": "Run the Anti-Autoresearch integrity-forensics sweep (span-anchored evidence ledger → GPT auditors propose findings → a rules-only reporter that lists every prop"
     },
     {
       "dir": "aris-kill-argument",
@@ -78,6 +87,10 @@
       "why": "两百字最强拒稿备忘录加新线程逐点辩护，是判断「哪条质疑真能杀死这篇稿」的最快路径；它只做对抗不给严重度，正好当审稿人视角卡里的对抗席。",
       "cards": [
         "review.referee"
+      ],
+      "source_excerpt": "Two-thread adversarial review: a fresh reviewer constructs the strongest 200-word rejection memo, then a second fresh reviewer defends the paper point-by-point",
+      "borrowedBy": [
+        "ideation.feasibility"
       ]
     },
     {
@@ -87,7 +100,8 @@
       "why": "零上下文核验是证据核验卡的主干方法：只看论文与原始结果文件，不看叙述性总结，逐条判通过与否并给文件路径与字段，从机制上防止被作者叙事带偏。",
       "cards": [
         "review.audit"
-      ]
+      ],
+      "source_excerpt": "Zero-context verification that every number, comparison, and scope claim in the paper matches raw result files. Uses a fresh cross-model reviewer with NO prior"
     },
     {
       "dir": "aris-rebuttal",
@@ -98,7 +112,8 @@
         "review.revise",
         "review.rebuttal",
         "review.appeal"
-      ]
+      ],
+      "source_excerpt": "Workflow 4: Submission rebuttal pipeline. Parses external reviews, enforces coverage and grounding, drafts a safe text-only rebuttal under venue limits, and man"
     },
     {
       "dir": "aris-research-review",
@@ -107,14 +122,16 @@
       "why": "五维评审拆解与证据一致性核查作为收敛卡的评审面；轮次控制由收敛卡补上。",
       "cards": [
         "review.convergence"
-      ]
+      ],
+      "source_excerpt": "Get a deep critical review of research from a selected reviewer (Codex by default, Gemini, Grok, Claude Code, or manual). Use when user says \"review my research"
     },
     {
       "dir": "aris-resubmit-pipeline",
       "name": "aris-resubmit-pipeline",
       "verdict": "index-only",
       "why": "审稿视角方法，与本域卡重叠；按需直读其检查表",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Workflow 5: orchestrate a text-only resubmit of a polished paper to a different venue under hard constraints (no new experiments, no bib edits, no framework cha"
     },
     {
       "dir": "ars-academic-paper-reviewer",
@@ -125,14 +142,16 @@
         "review.referee",
         "review.report",
         "review.revise"
-      ]
+      ],
+      "source_excerpt": "Multi-perspective academic paper review with dynamic reviewer personas. Runs a 5-seat, role-separated review panel (Journal-Fit Reviewer + 3 peer-review roles +"
     },
     {
       "dir": "ars-academic-pipeline",
       "name": "ars-academic-pipeline",
       "verdict": "index-only",
       "why": "它是跨写作、完整性检查、评审、修回、复评的总编排器，单域内只用到其中一段，整条链在本包里跨多个域，不宜作为本域能力卡成员。收录备查，读者可按其阶段顺序自行编排。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Orchestrator for the full academic research pipeline: research -> write -> integrity check -> review -> revise -> re-review -> re-revise -> final integrity chec"
     },
     {
       "dir": "nature-paper-card",
@@ -141,7 +160,8 @@
       "why": "把方法与证据链拆成「每个实验对应哪条主张」的结构化精读卡，是核验卡在缺少原始结果文件时的降级路径：不做数据核对，但能看出主张与实验的对应是否成立；其明确声明「不是正式同行评议」，边界清楚。",
       "cards": [
         "review.audit"
-      ]
+      ],
+      "source_excerpt": "Build a structured deep-reading Paper Card for one scientific paper, analysing methods, experiment-to-claim evidence, limitations, and research ideas. Use for 论"
     },
     {
       "dir": "nature-response",
@@ -152,7 +172,8 @@
         "review.revise",
         "review.rebuttal",
         "review.appeal"
-      ]
+      ],
+      "source_excerpt": "Draft, audit, or revise responses to peer review, revision cover letters, and marked-manuscript or LaTeX revision packages. Use for 审稿意见回复、逐点回复、返修信、 rebuttals a"
     },
     {
       "dir": "nature-reviewer",
@@ -163,7 +184,8 @@
         "review.presubmit",
         "review.report",
         "review.selfcheck"
-      ]
+      ],
+      "source_excerpt": "Provide evidence-grounded mock peer review of scientific manuscripts or excerpts, covering significance, validity, and major/minor concerns. Use for 模拟审稿、投稿前自审、"
     },
     {
       "dir": "paper-audit",
@@ -174,7 +196,8 @@
         "review.presubmit",
         "review.audit",
         "review.selfcheck"
-      ]
+      ],
+      "source_excerpt": "Reviewer-style audit and submission gate for academic papers in .tex, .typ, or .pdf. Use for peer-review critique, readiness/gate decisions, blocker triage, rev"
     },
     {
       "dir": "peer-review",
@@ -184,7 +207,8 @@
       "cards": [
         "review.report",
         "review.selfcheck"
-      ]
+      ],
+      "source_excerpt": "Prepares evidence-bounded, constructive peer-review drafts and structured manuscript assessments. Supports authorized review of scientific manuscripts, protocol"
     },
     {
       "dir": "pre-submission-reviewer",
@@ -193,7 +217,8 @@
       "why": "五维预审（宏观逻辑、写作细节、语言、排版、图件）加严重度分级与 AI 腔词表，是投稿前自审卡的主用方法，也是本域唯一覆盖「格式与图件机械项」的技能。",
       "cards": [
         "review.presubmit"
-      ]
+      ],
+      "source_excerpt": "Runs a pre-submission review of a technical paper across five dimensions: macro logic, writing details, English grammar, LaTeX formatting, and figure quality. U"
     },
     {
       "dir": "rebuttal-guidance",
@@ -202,14 +227,19 @@
       "why": "条件说服框架（按审稿人心智类型选策略）与九类意见归型，解决的是「同样是反驳，为什么有的被接受有的激怒审稿人」；它只出策略不写正文，正好当回复信卡在动笔前的判断层。",
       "cards": [
         "review.rebuttal"
-      ]
+      ],
+      "source_excerpt": "Provides actionable peer-review rebuttal guidance (not full rebuttal prose) using conditional persuasion P(Z|X,Y): match reviewer mindset X, recommend strategy"
     },
     {
       "dir": "scholar-ethics",
       "name": "scholar-ethics",
       "verdict": "index-only",
       "why": "被 ideation 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Research ethics toolkit for social scientists. Covers (1) AI tool data privacy audit — document and report how data was handled when using tools like Claude Cod",
+      "borrowedBy": [
+        "ideation.ethics"
+      ]
     },
     {
       "dir": "scientific-critical-thinking",
@@ -219,6 +249,10 @@
       "cards": [
         "review.referee",
         "review.report"
+      ],
+      "source_excerpt": "Evaluates scientific claims and evidence quality. Applies to experimental design validity, biases and confounders, statistical interpretation, evidence grading",
+      "borrowedBy": [
+        "literature.critique"
       ]
     }
   ]

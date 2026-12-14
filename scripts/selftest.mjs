@@ -12,7 +12,7 @@
  * 用法：node scripts/selftest.mjs        （退出码 0 = 全过）
  */
 
-import { readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { readdirSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import os from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,6 +42,44 @@ function check(label, condition, detail) {
 }
 function section(title) {
   console.log(`\n${title}`);
+}
+
+/**
+ * v5 结构化输出信封的形状校验。
+ * 0.2.x / 0.3.0-rc.1 的执行管线会先 snapshotJsonValue 再按 output.schema 校验，
+ * 所以工具必须返回「可无损 JSON 化 + 字段齐备」的信封，否则整次调用判 INVALID_TOOL_OUTPUT。
+ */
+function envelopeOf(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  if (typeof value.ok !== 'boolean' || typeof value.code !== 'string' || typeof value.text !== 'string') return null;
+  if (typeof value.message !== 'string' || typeof value.retryable !== 'boolean') return null;
+  return value;
+}
+
+/**
+ * 宿主 schema 关键字白名单（DSH 0.2.x / 0.3.0-rc.1 的 assertSupportedJsonSchema 实测口径）。
+ * 超出这个集合的关键字（minimum / maximum / pattern / format / allOf …）在走 schema 编译的路径上会被拒，
+ * 表现为「工具整批注册失败」或「静默消失」，所以放在自测里当回归防线。
+ */
+const ALLOWED_SCHEMA_KEYS = new Set([
+  'type', 'oneOf', 'properties', 'required', 'additionalProperties', 'items', 'enum', 'const',
+  'description', 'title', 'default', 'examples',
+]);
+function unsupportedKeywords(node, path, out = []) {
+  if (!node || typeof node !== 'object') return out;
+  if (Array.isArray(node)) {
+    node.forEach((n, i) => unsupportedKeywords(n, `${path}[${i}]`, out));
+    return out;
+  }
+  for (const [k, v] of Object.entries(node)) {
+    if (!ALLOWED_SCHEMA_KEYS.has(k)) out.push(`${path}.${k}`);
+    if (k === 'properties' && v && typeof v === 'object') {
+      for (const [name, sub] of Object.entries(v)) unsupportedKeywords(sub, `${path}.properties.${name}`, out);
+    } else if (k === 'items' || k === 'oneOf') {
+      unsupportedKeywords(v, `${path}.${k}`, out);
+    }
+  }
+  return out;
 }
 
 function fakeServices(record) {
@@ -188,6 +226,32 @@ async function main() {
   const badBase = record.skills.filter((s) => s.resourceBase?.kind !== 'directory' || typeof s.resourceBase?.path !== 'string');
   check('技能 resourceBase 为目录型', badBase.length === 0, badBase.map((s) => s.name).join(','));
 
+  // ---------- 改动十一：SOP 薄入口验收 ----------
+  const skillBytes = skillFiles.reduce((a, f) => a + statSync(join(ROOT, 'skills', f)).size, 0);
+  check('skills/*.md 总量 < 50 KB（薄入口）', skillBytes < 50 * 1024, `${skillBytes} 字节`);
+
+  const domainFiles = skillFiles.filter((f) => f !== 'research-suite.md');
+  const sopMissing = domainFiles.filter((f) => !existsSync(join(ROOT, 'knowledge', 'sop', f)));
+  check('每个域技能都有完整协议 knowledge/sop/<name>.md', sopMissing.length === 0, sopMissing.join(','));
+
+  const idxProblems = [];
+  for (const f of domainFiles) {
+    const domain = f.replace(/^research-/, '').replace(/\.md$/, '');
+    const capFile = join(ROOT, 'data', 'capabilities', `${domain}.json`);
+    if (!existsSync(capFile)) { idxProblems.push(`${f}: 缺能力卡文件`); continue; }
+    const caps = JSON.parse(readFileSync(capFile, 'utf8'));
+    const ids = new Set((caps.capabilities || []).map((c) => c.id));
+    const lines = readFileSync(join(ROOT, 'skills', f), 'utf8').split(/\r?\n/);
+    const start = lines.findIndex((l) => /^## .*能力卡索引/.test(l));
+    if (start < 0) { idxProblems.push(`${f}: 缺能力卡索引节`); continue; }
+    const end = lines.findIndex((l, i) => i > start && /^## /.test(l));
+    const body = lines.slice(start + 1, end < 0 ? lines.length : end).join('\n');
+    const listed = new Set([...body.matchAll(/`([a-z][a-z0-9]*\.[a-z0-9-]+)`/g)].map((m) => m[1]));
+    for (const id of ids) if (!listed.has(id)) idxProblems.push(`${f}: 索引缺 ${id}`);
+    for (const id of listed) if (!ids.has(id)) idxProblems.push(`${f}: 索引多出 ${id}`);
+  }
+  check('能力卡 id 与 SOP 索引双向一致', idxProblems.length === 0, idxProblems.slice(0, 5).join('；'));
+
   check('工具注册数 = 16', record.tools.length === 16, `注册 ${record.tools.length}`);
   check('策略段注册数 = 1', record.sections.length === 1, `注册 ${record.sections.length}`);
   check('注册了 ctx.effect 清理钩子', record.effects.length >= 1);
@@ -230,8 +294,18 @@ async function main() {
     if (tool.parameters?.type !== 'object') bad(`工具 ${tool.name} parameters 不是 object schema`);
     if (tool.parameters && tool.parameters.additionalProperties !== false) warn(`工具 ${tool.name} additionalProperties 未设为 false`);
     if (typeof tool.output?.render !== 'function') bad(`工具 ${tool.name} output.render 不是函数`);
-    if (tool.output?.schema?.type !== 'string') bad(`工具 ${tool.name} output.schema 不是 string`);
+    if (tool.output?.schema?.type !== 'object') bad(`工具 ${tool.name} output.schema 不是 object schema`);
+    else {
+      const req = tool.output.schema.required ?? [];
+      const miss = ['ok', 'code', 'message', 'retryable', 'text'].filter((k) => !req.includes(k));
+      if (miss.length) bad(`工具 ${tool.name} output.schema 缺信封必填字段`, miss.join(','));
+    }
     if (typeof tool.execute !== 'function') bad(`工具 ${tool.name} execute 不是函数`);
+    const badKeys = [
+      ...unsupportedKeywords(tool.parameters, `${tool.name}.parameters`),
+      ...unsupportedKeywords(tool.output?.schema, `${tool.name}.output.schema`),
+    ];
+    if (badKeys.length) bad(`工具 ${tool.name} 用了宿主不认的 schema 关键字`, [...new Set(badKeys)].join(','));
   }
   ok(`16 个工具形态检查完成（${[...seen].join('、')}）`);
 
@@ -256,9 +330,9 @@ async function main() {
   const missingTools = expectTools.filter((n) => !seen.has(n));
   check('16 个约定工具全部存在', missingTools.length === 0, missingTools.join(','));
 
-  // render 契约
+  // render 契约：v5 传的是信封对象，render 只负责把 text 渲染成 ContentBlock[]
   const sampleTool = record.tools[0];
-  const blocks = sampleTool.output.render({}, 'hello');
+  const blocks = sampleTool.output.render({}, { ok: true, code: 'ok', message: 'ok', retryable: false, text: 'hello' });
   check('output.render 返回 ContentBlock[]', Array.isArray(blocks) && blocks[0]?.type === 'text' && blocks[0]?.text === 'hello');
 
   // ---------- 4) 工具真实执行 ----------
@@ -271,10 +345,16 @@ async function main() {
     if (!tool) return bad(`执行 ${name}`, '工具不存在');
     try {
       const value = await tool.execute(args, execCtx);
-      if (typeof value !== 'string' || !value.trim()) return bad(`执行 ${name}`, `返回 ${typeof value}`);
-      if (value.startsWith('[research-suite]') && value.includes('执行失败')) return bad(`执行 ${name}`, value.slice(0, 160));
-      ok(`执行 ${name}`, `${String(value).length} 字符`);
-      return value;
+      const env = envelopeOf(value);
+      if (!env) return bad(`执行 ${name}`, `返回值不是合规信封：${typeof value}`);
+      if (!env.ok) return bad(`执行 ${name}`, `${env.code}：${env.message}`);
+      try {
+        JSON.parse(JSON.stringify(env));
+      } catch (err) {
+        return bad(`执行 ${name}`, `信封不可 JSON 化：${err.message}`);
+      }
+      ok(`执行 ${name}`, `${env.text.length} 字符`);
+      return env.text;
     } catch (err) {
       bad(`执行 ${name}`, err.message);
     }
@@ -314,9 +394,17 @@ async function main() {
   if (gate) check('research_gate 渲染出门禁小节', /数据六道闸门|交付自检/.test(gate), gate.slice(0, 80));
   if (status) check('research_suite_status 报告装载规模', /能力卡/.test(status));
 
-  // 路径穿越
+  // 路径穿越：v5 返回的是失败信封（ok:false），不是裸字符串
   const escape = await byName.research_kb_read.execute({ file: '../../../package.json' }, execCtx);
-  check('research_kb_read 拒绝路径穿越', typeof escape === 'string' && (escape.includes('越界') || escape.includes('拒绝')), String(escape).slice(0, 80));
+  const escEnv = envelopeOf(escape);
+  check(
+    'research_kb_read 拒绝路径穿越',
+    Boolean(escEnv) && escEnv.ok === false && /越界|拒绝/.test(escEnv.text),
+    JSON.stringify(escape).slice(0, 120),
+  );
+
+  // 错误信封必须给模型下一步（hint / retryable），否则模型只会原地重试
+  if (escEnv) check('失败信封带 code 与 hint', typeof escEnv.code === 'string' && escEnv.code.length > 0 && typeof escEnv.hint === 'string');
 
   // ---------- 5) 策略段 ----------
   section('5. 系统提示策略段');
@@ -384,7 +472,9 @@ async function main() {
   for (const rel of ['knowledge/catalog.json', 'knowledge/INDEX.md', 'knowledge/FUSION.md']) {
     check(`存在 ${rel}`, existsSync(join(ROOT, rel)));
   }
-  check('references 有内置规范', existsSync(join(ROOT, 'references')) && readdirSync(join(ROOT, 'references')).filter((f) => /^\d\d_.*\.md$/.test(f)).length >= 5);
+  // v4.2：文件名用连字符（01-format-zh-cn.md），旧正则只认下划线，这项一直空跑成失败；
+  // 同时 B-7 把被移走的科研技能索引/自动调用工作流两份规范剔出包，最低份数按 7 算。
+  check('references 有内置规范', existsSync(join(ROOT, 'references')) && readdirSync(join(ROOT, 'references')).filter((f) => /^\d\d[-_].*\.md$/.test(f)).length >= 7);
 
   return finish();
 }

@@ -2,7 +2,7 @@
   "domain": "literature",
   "label": "文献检索与精读",
   "skill": "research-literature",
-  "version": "4.0.0",
+  "version": "4.2.0",
   "summary": "把「找得到、筛得清、读得懂、信得过」做成可复现的证据链：从研究问题拆出检索式，多库执行并留下检索日志，用 DOI 四态核验与开放获取全文把「有这条文献」变成「读过这份全文」，再双人筛选出可自洽的 PRISMA 数字、精读出可回溯的笔记、评出与设计匹配的偏倚风险、拼成证据矩阵与综述骨架，最后由核验环节判定引用真假。本域不管「怎么排成目标期刊的样子」，也不替用户下期刊结论；灰区一律不给通过。",
   "capabilities": [
     {
@@ -183,7 +183,12 @@
         "reference-retrieval-skill",
         "pubmed-database",
         "paper-lookup"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.federated-search",
@@ -360,7 +365,12 @@
         "paper-lookup",
         "openalex-database",
         "qinyan-paper-search"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.doi-validate",
@@ -514,7 +524,12 @@
         "reference-verification",
         "nature-ref-verifier",
         "nature-downloader"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.fulltext-acquire",
@@ -659,7 +674,12 @@
       "kb": [
         "nature-downloader",
         "paper-lookup"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.screen-prisma",
@@ -819,7 +839,12 @@
         "ars-sr-screener",
         "ars-deep-research",
         "literature-review"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.close-read",
@@ -902,6 +927,42 @@
             "预筛该不该精读的判断依据",
             "分层回退的降级方式"
           ]
+        },
+        {
+          "skill": "deeppapernote",
+          "verdict": "补强",
+          "best_at": [
+            "单篇精读笔记的成稿结构",
+            "写入 Obsidian 风格知识库",
+            "要点按研究方向裁剪"
+          ],
+          "limits": [
+            "依赖本地知识库目录约定",
+            "不负责检索与筛选",
+            "笔记质量取决于全文可得性"
+          ],
+          "take": [
+            "笔记字段与命名约定",
+            "精读必须落到可复用条目"
+          ]
+        },
+        {
+          "skill": "paper-glossary",
+          "verdict": "补强",
+          "best_at": [
+            "从来源清单生成术语表",
+            "术语与正文建立双向链接",
+            "可复用术语笔记模板"
+          ],
+          "limits": [
+            "只做术语层，不做综述",
+            "依赖已有来源清单",
+            "不核验术语定义真伪"
+          ],
+          "take": [
+            "术语表字段与链接约定",
+            "一术语一条目不合并"
+          ]
         }
       ],
       "protocol": [
@@ -978,7 +1039,12 @@
         "literature-close-read",
         "pdf",
         "pdf-to-markdown"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.critique",
@@ -1137,7 +1203,12 @@
         "ars-deep-research",
         "scientific-critical-thinking",
         "ars-sr-screener"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.evidence-matrix",
@@ -1290,7 +1361,12 @@
         "ars-deep-research",
         "minimax-xlsx",
         "xlsx"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.synthesis",
@@ -1450,7 +1526,12 @@
         "scholar-lit-review",
         "scholar-lit-review-hypothesis",
         "deep-research"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.citation-chase",
@@ -1609,7 +1690,12 @@
         "openalex-database",
         "aris-semantic-scholar",
         "scholar-monitor"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.library",
@@ -1695,6 +1781,42 @@
             "推荐流只作线索，入库前补全元数据",
             "导出 JSON 后再做去重"
           ]
+        },
+        {
+          "skill": "organize-wiki",
+          "verdict": "补强",
+          "best_at": [
+            "知识库域目录约定",
+            "错放论文归位与撤销",
+            "papers 标签修正"
+          ],
+          "limits": [
+            "只管本地库的目录与标签结构",
+            "不改动论文正文与元数据",
+            "批量移动前需确认"
+          ],
+          "take": [
+            "目录约定与标签规范",
+            "可撤销的批量操作原则"
+          ]
+        },
+        {
+          "skill": "research-memory",
+          "verdict": "补强",
+          "best_at": [
+            "记录研究方向供精读裁剪",
+            "研究记忆笔记的更新与回顾",
+            "方向变更时保留历史"
+          ],
+          "limits": [
+            "只记方向，不记结论",
+            "不能替代系统综述与证据评价",
+            "方向描述需人工确认"
+          ],
+          "take": [
+            "方向笔记的字段与更新节奏",
+            "精读前先读方向笔记"
+          ]
         }
       ],
       "protocol": [
@@ -1771,7 +1893,12 @@
         "pyzotero",
         "open-notebook",
         "aris-research-wiki"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     },
     {
       "id": "literature.fact-check",
@@ -1930,7 +2057,12 @@
         "nature-ref-verifier",
         "reference-verification",
         "aris-citation-crosscheck"
-      ]
+      ],
+      "runbook": {
+        "code": "research_litsearch",
+        "template": null,
+        "check": "research_doi_check"
+      }
     }
   ]
 }

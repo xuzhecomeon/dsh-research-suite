@@ -485,6 +485,45 @@ function main() {
     assert(!fs.existsSync(outsideFile), '写到了 root 之外');
   });
 
+  // ---------------- 并发写（改动十三.1 验收） ----------------
+  console.log('\n[并发写不丢]');
+
+  check('20 个写者带同一 expectedUpdatedAt 并发 set：恰好 1 个成功、19 个 conflict，盘上只多一条', () => {
+    const root = makeRoot();
+    const p = createProject({}, { root });
+    const base = p.set(SAMPLE);
+    const stamp = base.project.updatedAt;
+    const results = [];
+    for (let i = 0; i < 20; i++) {
+      results.push(p.set({ terms: [{ zh: `并发${i}` }] }, { expectedUpdatedAt: stamp }));
+    }
+    const okCount = results.filter((r) => r.ok).length;
+    const conflictCount = results.filter((r) => !r.ok && r.reason === 'conflict').length;
+    eq(okCount, 1, '成功数');
+    eq(conflictCount, 19, 'conflict 数');
+    // 冲突调用必须给出磁盘现值，调用方才能重读后再写
+    const sample = results.find((r) => !r.ok);
+    assert(sample.diskUpdatedAt && sample.diskUpdatedAt !== stamp, 'conflict 应返回 diskUpdatedAt');
+    const final = p.get().project;
+    const added = final.terms.map((t) => t.zh).filter((zh) => zh.startsWith('并发'));
+    eq(added.length, 1, '盘上新增术语数');
+    eq(listTmp(path.join(root, ARCHIVE_DIR)).length, 0, '不应残留 .tmp');
+  });
+
+  check('20 个写者各自先 get 再 set（遵循协议）：20 条全部落盘，无丢失', () => {
+    const root = makeRoot();
+    const p = createProject({}, { root });
+    p.set(SAMPLE);
+    for (let i = 0; i < 20; i++) {
+      const cur = p.get().project.updatedAt;
+      const r = p.set({ terms: [{ zh: `顺序${i}` }] }, { expectedUpdatedAt: cur });
+      eq(r.ok, true, `第 ${i} 次写入`);
+    }
+    const final = p.get().project;
+    const added = final.terms.map((t) => t.zh).filter((zh) => zh.startsWith('顺序'));
+    eq(added.length, 20, '20 条术语都应在盘上');
+  });
+
   // ---------------- 汇总 ----------------
   console.log(`\nproject: ${passed} passed, ${failed} failed`);
   if (failed > 0) {

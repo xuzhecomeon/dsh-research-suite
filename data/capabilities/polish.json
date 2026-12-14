@@ -2,7 +2,7 @@
   "domain": "polish",
   "label": "润色与语体",
   "skill": "research-polish",
-  "version": "4.0.0",
+  "version": "4.2.0",
   "summary": "本域把「改到像人写的、像这个刊物写的」拆成五类活：去 AI 痕迹、英文化与投稿级语言、语体指纹迁移、降重与结构重写、改后审校与交付。核心不是替换同义词，而是先立标杆、锁事实，再按结构层→句子层的顺序动手，字数与事实都有硬闸。",
   "capabilities": [
     {
@@ -91,6 +91,24 @@
           "take": [
             "交付前 60 秒快扫清单"
           ]
+        },
+        {
+          "skill": "academic-humanizer",
+          "verdict": "补强",
+          "best_at": [
+            "学术语域的 AI 痕迹识别",
+            "句法层模板句的拆解与替换",
+            "论文与基金申请书通用"
+          ],
+          "limits": [
+            "以英文与学术英语为主",
+            "不给中文期刊体例细则",
+            "不替代查重与事实核验"
+          ],
+          "take": [
+            "去 AI 味的判定清单",
+            "模板句与替换句对照表"
+          ]
         }
       ],
       "protocol": [
@@ -173,7 +191,12 @@
         "paper-deweight",
         "humanizer-zh",
         "no-ai-slop"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "polish.en",
@@ -260,6 +283,24 @@
             "英文 AI 痕迹的十类模式",
             "删除夸张修饰词的具体替换"
           ]
+        },
+        {
+          "skill": "academic-humanizer",
+          "verdict": "补强",
+          "best_at": [
+            "学术语域的 AI 痕迹识别",
+            "句法层模板句的拆解与替换",
+            "论文与基金申请书通用"
+          ],
+          "limits": [
+            "以英文与学术英语为主",
+            "不给中文期刊体例细则",
+            "不替代查重与事实核验"
+          ],
+          "take": [
+            "去 AI 味的判定清单",
+            "模板句与替换句对照表"
+          ]
         }
       ],
       "protocol": [
@@ -336,7 +377,12 @@
         "paper-polish",
         "nature-polishing",
         "wb-academic-polish"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "polish.voice",
@@ -421,6 +467,24 @@
           "take": [
             "仅作文体迁移手法的参照，不采用其输出"
           ]
+        },
+        {
+          "skill": "dhdna-profiler",
+          "verdict": "补强",
+          "best_at": [
+            "推理与写作模式画像",
+            "改写前的写作习惯诊断",
+            "给出可执行的风格调整项"
+          ],
+          "limits": [
+            "探索性框架，不是测量工具",
+            "不产出可直接投稿的句子",
+            "画像结论需人工复核"
+          ],
+          "take": [
+            "先画像后改写的顺序",
+            "风格调整项要落到具体句式"
+          ]
         }
       ],
       "protocol": [
@@ -497,7 +561,12 @@
         "scholar-polish",
         "nature-polishing",
         "academic-polish"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "polish.rewrite",
@@ -653,7 +722,12 @@
         "paper-deweight",
         "paper-polisher",
         "qinyan-paper-polish"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     },
     {
       "id": "polish.audit",
@@ -807,7 +881,12 @@
         "paper-revision-sop",
         "paper-polisher",
         "scholar-polish"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_gate"
+      }
     }
   ]
 }

@@ -13,8 +13,13 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
-import { createPaper, STAGES, GATES } from '../lib/paper.js';
+// v4.2（A-1）：门禁只认「检查器本进程真跑过」签发的一次性凭证。检查器在工具层是
+// research_output_check / research_ref_audit / research_docx 这些真动作，测试里没有那些
+// 上游，用 mintGateTicket() 直接模拟「检查器刚 PASS 过」这一步，然后验证门禁能开、
+// 而没签过凭证的手写证据一律进不去。
+import { createPaper, mintGateTicket, STAGES, GATES } from '../lib/paper.js';
 
 let passed = 0;
 let failed = 0;
@@ -48,7 +53,10 @@ const cleanup = () => {
 };
 
 function fresh() {
-  fs.rmSync(path.join(ROOT, '.dsh-research'), { recursive: true, force: true });
+  // 每个用例从干净目录起步：状态文件与稿件产物都清掉，避免上一个用例的账本/坏稿漏进来
+  for (const dir of ['.dsh-research', 'paper', 'sections']) {
+    fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+  }
   return createPaper({ root: ROOT });
 }
 
@@ -85,8 +93,8 @@ function main() {
     assert(stateOf().title === '测试稿', '重复 init 不应改标题');
   });
 
-  // ---------------- 阶段推进与门禁 ----------------
-  check("阶段推进、门禁记录与回退", () => {
+  // ---------------- 阶段推进与门禁（v5：证据驱动） ----------------
+  check("阶段推进、门禁证据化与回退", () => {
     const p = fresh();
     p.runAction('init', {});
     const bad = p.runAction('stage', { stage: 'nope' });
@@ -96,22 +104,75 @@ function main() {
     assert(plan.includes('阶段已设为：plan'), '应能进入 plan');
     assert(stateOf().stage === 'plan', '状态文件应记录 plan');
 
+    // v5（改动一第四步）：draft 及以上全部硬拦，不再有 force 旁路
     const draft = p.runAction('stage', { stage: 'draft' });
-    assert(draft.includes('⚠'), '缺 claims/figures 门禁时应告警');
-    assert(draft.includes('claims'), '告警应点名 claims');
+    assert(draft.includes('未通过门禁'), `缺 claims/figures 时应硬拦：${draft}`);
+    assert(draft.includes('claims'), '拒绝理由应点名 claims');
+    assert(stateOf().stage === 'plan', '被拒时阶段不应改变');
 
-    p.runAction('gate', { gate: 'claims', result: 'passed' });
-    assert(stateOf().gates.claims === 'passed', 'claims 门禁应记为 passed');
+    const forced = p.runAction('stage', { stage: 'draft', force: true });
+    assert(forced.includes('force'), `force 应被明确拒绝：${forced}`);
+    assert(stateOf().stage === 'plan', 'force 不应改变阶段');
+
+    // v5（改动一第二步）：手工置位一律拒绝
+    const manual = p.runAction('gate', { gate: 'claims', result: 'passed' });
+    assert(manual.includes('不接受'), `手工置位应被拒：${manual}`);
+    assert(stateOf().gates.claims === 'pending', '状态不应被手工置位改写');
 
     const badGate = p.runAction('gate', { gate: 'nope', result: 'passed' });
     assert(badGate.includes('门禁名无效'), '非法门禁应被拒绝');
-    const badResult = p.runAction('gate', { gate: 'claims', result: 'maybe' });
-    assert(badResult.includes('门禁状态无效'), '非法门禁状态应被拒绝');
 
-    p.runAction('gate', { gate: 'figures', result: 'passed' });
+    const reset = p.runAction('gate', { gate: 'figures', result: 'pending' });
+    assert(reset.includes('pending'), `result=pending 应可用于重置：${reset}`);
+
+    // 伪造证据：没跑过检查器就手写 evidence，现在连凭证这关都过不去（比 4.1.0 的
+    // 「产物不存在/哈希不符」更早被拦：4.1.0 只要 checker+verdict 写对就能开门）
+    const forged = p.runAction('gate', {
+      gate: 'claims',
+      evidence: { checker: 'ledger', verdict: 'PASS', artifactHash: 'sha256:deadbeef' },
+    });
+    assert(/不接受手写证据|凭证/.test(forged), `伪造证据应被拒：${forged}`);
+    assert(stateOf().gates.claims === 'pending', '伪造证据不应开门禁');
+
+    const wrongChecker = p.runAction('gate', {
+      gate: 'figures',
+      evidence: { checker: 'ledger', verdict: 'ok' },
+    });
+    assert(wrongChecker.includes('需要'), `检查器不匹配应被拒：${wrongChecker}`);
+
+    // 合法证据：检查器真跑过（这里用 mint 模拟 output 检查器 PASS）+ figures 必须交真图（A-4）
+    const png = Buffer.from(
+      '89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63fcffff3f030005fe02fea6b0e2c70000000049454e44ae426082',
+      'hex',
+    );
+    write('paper/figures/fig1.png', png);
+    mintGateTicket('figures', 'output', 'ok');
+    const figOk = p.runAction('gate', {
+      gate: 'figures',
+      evidence: { checker: 'output', verdict: 'ok', artifact: 'paper/figures/fig1.png' },
+    });
+    assert(figOk.includes('证据'), `figures 应可由 output 证据打开：${figOk}`);
+    const st1 = stateOf();
+    assert(st1.gates.figures === 'passed', 'figures 门禁应记为 passed');
+    assert(st1.evidence.figures.checker === 'output', 'evidence 应记录 checker');
+    // A-4 起 figures 必须交一张真图，所以证据里带的是这张图的哈希，不再是 null
+    const figHash = `sha256:${crypto.createHash('sha256').update(png).digest('hex')}`;
+    assert(st1.evidence.figures.artifactHash === figHash, 'figures 证据哈希必须等于图件实际哈希');
+
+    // claims 由真实检查器打开：账本全 verified → ledger() 自动记账
+    write('paper/plan/CLAIM_LEDGER.json', JSON.stringify({
+      claims: [{ id: 'C1', claim: '方法在三个基准上超过基线', status: 'verified', evidence: 'tab:main' }],
+    }));
+    const ledgerOut = p.runAction('ledger');
+    assert(ledgerOut.includes('结论：PASS'), `全 verified 应 PASS：${ledgerOut.slice(0, 160)}`);
+    const st2 = stateOf();
+    assert(st2.gates.claims === 'passed', 'ledger PASS 应自动把 claims 置为 passed');
+    const ledgerFile = path.join(ROOT, 'paper', 'plan', 'CLAIM_LEDGER.json');
+    const realHash = `sha256:${crypto.createHash('sha256').update(fs.readFileSync(ledgerFile)).digest('hex')}`;
+    assert(st2.evidence.claims.artifactHash === realHash, 'evidence.claims.artifactHash 必须等于产物实际哈希');
+
     const okDraft = p.runAction('stage', { stage: 'draft' });
-    assert(okDraft.includes('阶段已设为：draft'), '两门禁齐后可进 draft');
-    assert(!okDraft.includes('⚠'), '门禁齐后不应再告警');
+    assert(okDraft.includes('阶段已设为：draft'), `两门禁齐后可进 draft：${okDraft}`);
     assert(stateOf().gates.claims === 'passed', '门禁状态不应被阶段推进清掉');
 
     const back = p.runAction('stage', { stage: 'intake' });
@@ -181,7 +242,7 @@ function main() {
   });
 
   // ---------------- 审稿判分 ----------------
-  check("审稿判分：阈值、阻断项与报告格式", () => {
+  check("审稿判分：阈值、阻断项、外部来源与时间戳", () => {
     const p = fresh();
     p.runAction('init', {});
     assert(p.runAction('review').includes('没找到'), '无审稿报告时应提示');
@@ -195,11 +256,27 @@ function main() {
       scores: { soundness: 5, novelty: 4, clarity: 6, evidence: 4, repro: 5 },
       verdict: 'revise',
       blocking: [{ id: 'B1', problem: '主结果缺消融', fix: '补三组消融' }],
+      reviewer: { kind: 'external-human' },
+      generatedAt: '2026-12-13T10:00:00Z',
     }));
     const fail = p.runAction('review');
     assert(fail.includes('结论：FAIL'), '低分加阻断项应 FAIL');
     assert(fail.includes('主结果缺消融'), '应列出阻断项');
     assert(stateOf().gates.review === 'failed', 'FAIL 应把 review 门禁记为 failed');
+
+    // v5（改动一第五步）：自己写的报告不算独立评审
+    write('paper/review/REVIEW_REPORT.json', JSON.stringify({
+      round: 2,
+      overall: 6.2,
+      verdict: 'almost',
+      blocking: [],
+    }));
+    const selfReview = p.runAction('review');
+    assert(selfReview.includes('结论：FAIL'), `缺外部来源与时间戳不得通过：${selfReview.slice(0, 200)}`);
+    // v4.2（A-2）：文案从「外部评审」改成白名单口径——写一个 kind:'reviewer' 不再算外部
+    assert(selfReview.includes('白名单'), '应说明 reviewer.kind 不在白名单');
+    assert(selfReview.includes('时间戳'), '应说明缺时间戳');
+    assert(stateOf().gates.review !== 'passed', '未标外部来源的报告不应开门禁');
 
     write('paper/review/REVIEW_REPORT.json', JSON.stringify({
       round: 2,
@@ -207,34 +284,84 @@ function main() {
       verdict: 'almost',
       blocking: [],
       non_blocking: ['补一句 limitation'],
+      reviewer: { kind: 'external-human' },
+      generatedAt: '2026-12-13T10:00:00Z',
     }));
     const pass = p.runAction('review');
-    assert(pass.includes('结论：PASS'), '达标应 PASS');
-    assert(stateOf().gates.review === 'passed', 'PASS 应把 review 门禁记为 passed');
-    assert(stateOf().artifacts.review, '应把报告路径写进 artifacts');
+    assert(pass.includes('结论：PASS'), `达标且来源可信应 PASS：${pass.slice(0, 200)}`);
+    const st = stateOf();
+    assert(st.gates.review === 'passed', 'PASS 应把 review 门禁记为 passed');
+    assert(st.artifacts.review, '应把报告路径写进 artifacts');
+    const reportFile = path.join(ROOT, 'paper', 'review', 'REVIEW_REPORT.json');
+    const reportHash = `sha256:${crypto.createHash('sha256').update(fs.readFileSync(reportFile)).digest('hex')}`;
+    assert(st.evidence.review.artifactHash === reportHash, 'review 证据哈希必须等于报告实际哈希');
 
     write('paper/review/REVIEW_REPORT.json', JSON.stringify({ overall: 11, verdict: 'ready', blocking: [] }));
     assert(p.runAction('review').includes('越界'), '总分越界应被拒绝');
 
-    write('paper/review/REVIEW_REPORT.json', JSON.stringify({ scores: { a: 6 }, verdict: 'ready', blocking: [] }));
+    write('paper/review/REVIEW_REPORT.json', JSON.stringify({
+      scores: { a: 6 },
+      verdict: 'ready',
+      blocking: [],
+      reviewer: 'external-model',
+      generatedAt: '2026-12-13T10:00:00Z',
+    }));
     assert(p.runAction('review').includes('PASS'), '无 overall 时用五维均值判分');
   });
 
   // ---------------- 下一步建议 ----------------
-  check("下一步建议", () => {
+  check("下一步建议（门禁只能由证据打开）", () => {
     const p = fresh();
     p.runAction('init', {});
-    // v4：review/submission 是硬门禁，缺 compile 时直接拒绝进入
+    // v5：review/submission 是硬门禁，缺 compile 时直接拒绝进入
     const refused = p.runAction('stage', { stage: 'review' });
     assert(refused.includes('未通过门禁'), `review 缺 compile 应被硬拦：${refused}`);
-    for (const g of ['claims', 'figures', 'manuscript', 'compile']) p.runAction('gate', { gate: g, result: 'passed' });
+
+    // claims：真跑 ledger
+    write('paper/plan/CLAIM_LEDGER.json', JSON.stringify({
+      claims: [{ id: 'C1', claim: '主结果成立', status: 'verified', evidence: 'tab:1' }],
+    }));
+    assert(p.runAction('ledger').includes('结论：PASS'), 'ledger 应 PASS');
+    // figures / citations / compile：显式提交检查器证据（v4.2 起每个检查器都要先真跑过签发凭证）
+    write('paper/figures/fig1.png', Buffer.from(
+      '89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63fcffff3f030005fe02fea6b0e2c70000000049454e44ae426082',
+      'hex',
+    ));
+    mintGateTicket('figures', 'output', 'ok');
+    p.runAction('gate', { gate: 'figures', evidence: { checker: 'output', verdict: 'ok', artifact: 'paper/figures/fig1.png' } });
+    mintGateTicket('citations', 'ref_audit', 'clean');
+    p.runAction('gate', { gate: 'citations', evidence: { checker: 'ref_audit', verdict: 'clean' } });
+    mintGateTicket('compile', 'docx', 'ok');
+    p.runAction('gate', { gate: 'compile', evidence: { checker: 'docx', verdict: 'ok' } });
+    // manuscript：真跑 lint
+    write('sections/clean.tex', '\\section{Introduction}\nWe report results.~\\cite{vaswani2017}\n');
+    write('paper/plan/refs.bib', '@inproceedings{vaswani2017, title={Attention}}\n');
+    const lintOut = p.runAction('lint', { path: 'sections', bib: 'paper/plan/refs.bib' });
+    assert(lintOut.includes('结论：PASS'), `干净稿应 PASS：${lintOut.slice(0, 160)}`);
+    assert(stateOf().gates.manuscript === 'passed', 'lint PASS 应自动把 manuscript 置为 passed');
+
     p.runAction('stage', { stage: 'review' });
     assert(p.runAction('next').includes('research_paper action=review'), 'review 阶段应指向判分动作');
+
     const subRefused = p.runAction('stage', { stage: 'submission' });
     assert(subRefused.includes('未通过门禁'), 'review 门禁未过时 submission 应被硬拦');
-    p.runAction('gate', { gate: 'review', result: 'passed' });
+
+    write('paper/review/REVIEW_REPORT.json', JSON.stringify({
+      overall: 7.5,
+      verdict: 'ready',
+      blocking: [],
+      reviewer: { kind: 'external-human' },
+      generatedAt: '2026-12-13T10:00:00Z',
+    }));
+    assert(p.runAction('review').includes('结论：PASS'), '外部评审达标应 PASS');
     p.runAction('stage', { stage: 'submission', note: '测试放行' });
     assert(!p.runAction('next').includes('还没到投稿'), '门禁全过后允许投稿');
+
+    // 验收：state.json 里任何 passed 门禁都必须有 evidence
+    const st = stateOf();
+    for (const [gate, status] of Object.entries(st.gates)) {
+      if (status === 'passed') assert(st.evidence[gate], `门禁 ${gate} 为 passed 却没有 evidence 条目`);
+    }
   });
 
   console.log(`\npaper: ${passed} passed, ${failed} failed`);

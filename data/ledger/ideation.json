@@ -1,6 +1,6 @@
 {
   "domain": "ideation",
-  "version": "3.3.0",
+  "version": "4.1.0",
   "entries": [
     {
       "dir": "arf-review-grant",
@@ -9,30 +9,34 @@
       "why": "六席预审（清晰度／内部一致性／意义与指南契合／设计与可行性／预算团队／对抗式资助建议）是标书定稿前最接近真实评审会的结构，标书卡第六步直接采用；每席输出必改与建议改两张表，可机械核对是否落地。",
       "cards": [
         "ideation.grant"
-      ]
+      ],
+      "source_excerpt": "Run a 6-agent pre-submission panel review for a grant proposal targeting a specified funder or program"
     },
     {
       "dir": "aris-ablation-planner",
       "name": "aris-ablation-planner",
       "verdict": "index-only",
       "why": "选题或转化方法，未单列为成员；按需直读其流程与模板",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Use when main results pass result-to-claim (claim_supported=yes or partial) and ablation studies are needed for paper submission."
     },
     {
       "dir": "aris-claims-drafting",
       "name": "aris-claims-drafting",
       "verdict": "fused",
-      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源",
+      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源；本条 aris-claims-drafting：Draft patent claims for an invention",
       "cards": [
         "ideation.patent-draft"
-      ]
+      ],
+      "source_excerpt": "Draft patent claims for an invention. Use when user says \"撰写权利要求\", \"draft claims\", \"写权利要求书\", \"claim drafting\", or wants to create patent claims. The core skill"
     },
     {
       "dir": "aris-embodiment-description",
       "name": "aris-embodiment-description",
       "verdict": "out-of-scope",
       "why": "内容是专利说明书与权利要求书的撰写（实施例描述、从权布局、支持性说明），属知识产权文书，不是选题到立项的环节。建议归入「知识产权与成果转化」域，或与 aris-patent-review／aris-patent-novelty-check／uspto-database 合并成专利子域。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Write detailed embodiment descriptions for patent specifications. Use when user says \"撰写实施例\", \"write embodiment\", \"实施例描述\", \"detailed description\", or wants to d"
     },
     {
       "dir": "aris-experiment-plan",
@@ -41,7 +45,8 @@
       "why": "claim 分解、主结果表先行、run order 与五段里程碑是设计卡的主干方法；其对「成功判据与失败解释成对」的要求，正是本域防止「做完实验拼不出结论」的关键约束。",
       "cards": [
         "ideation.design"
-      ]
+      ],
+      "source_excerpt": "Turn a refined research proposal or method idea into a detailed, claim-driven experiment roadmap. Use after `research-refine`, or when the user asks for a detai"
     },
     {
       "dir": "aris-grant-proposal",
@@ -50,7 +55,8 @@
       "why": "覆盖 NSFC（面上／青年／优青／杰青／海外优青／重点）与 NSF／NIH／ERC／KAKENHI 等多套结构，且明确「标书论证未来工作而非已完成结果」「目标之间独立可解」「金额与个人信息一律占位」，与本地域不得编造数字的铁律一致，作标书卡主用。",
       "cards": [
         "ideation.grant"
-      ]
+      ],
+      "source_excerpt": "Draft a structured grant proposal from research ideas and literature. Supports KAKENHI (Japan), NSF (US), NSFC (China, including 面上/青年/优青/杰青/海外优青/重点), ERC (EU),"
     },
     {
       "dir": "aris-idea-creator",
@@ -59,7 +65,8 @@
       "why": "六字段候选产出（假说／最小实验／类型／风险／工作量）与五个结构缺口 lens 直接支撑选题卡的「发散出量」与「缺口补位」两步，且要求淘汰只按机械事实、被杀候选必须留在报告里。",
       "cards": [
         "ideation.topic"
-      ]
+      ],
+      "source_excerpt": "Generate and rank research ideas given a broad direction. Use when user says \"找idea\", \"brainstorm ideas\", \"generate research ideas\", \"what can we work on\", or w"
     },
     {
       "dir": "aris-idea-discovery",
@@ -68,39 +75,44 @@
       "why": "端到端多阶段流水线与 checkpoint 编排，适合用户明确要求「一路推到底」且愿意等的情况；因轮次多、依赖外部评审通道，选题卡把它放在兜底位，只借其分阶段产物结构。",
       "cards": [
         "ideation.topic"
-      ]
+      ],
+      "source_excerpt": "Workflow 1: Full idea discovery pipeline to go from a broad research direction to validated, pilot-tested ideas. Use when user says \"找idea全流程\", \"idea discovery"
     },
     {
       "dir": "aris-idea-discovery-robot",
       "name": "aris-idea-discovery-robot",
       "verdict": "index-only",
       "why": "机器人／具身智能方向的选题流水线变体，依赖同族 idea-discovery 与 experiment-plan 以及外部评审后端，通用选题不切到它。收录备查，不进卡。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Workflow 1 adaptation for robotics and embodied AI. Orchestrates robotics-aware literature survey, idea generation, novelty check, and critical review to go fro"
     },
     {
       "dir": "aris-invention-structuring",
       "name": "aris-invention-structuring",
       "verdict": "fused",
-      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源",
+      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源；本条 aris-invention-structuring：Structure a raw invention idea into a fo",
       "cards": [
         "ideation.patent-draft"
-      ]
+      ],
+      "source_excerpt": "Structure a raw invention idea into a formal invention disclosure. Use when user says \"构建发明\", \"structure invention\", \"发明构建\", \"invention disclosure\", or wants to"
     },
     {
       "dir": "aris-jurisdiction-format",
       "name": "aris-jurisdiction-format",
       "verdict": "fused",
-      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源",
+      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源；本条 aris-jurisdiction-format：Compile patent application into jurisdic",
       "cards": [
         "ideation.patent-draft"
-      ]
+      ],
+      "source_excerpt": "Compile patent application into jurisdiction-specific filing format. Use when user says \"格式转换\", \"jurisdiction format\", \"国家格式\", \"compile patent\", or wants format"
     },
     {
       "dir": "aris-meta-apply",
       "name": "aris-meta-apply",
       "verdict": "out-of-scope",
       "why": "用途是自我修改技能库（改 SKILL.md、跨模型评审后再写回），属工具链维护动作，不是科研流程；且涉及写自己所在的技能目录与人工放行流程，与研究者的选题无关。建议归入「技能库维护」类而非本域。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Privileged applier that LANDS meta-optimize / corpus-audit patches the user approved — the ONLY skill permitted to mutate the skill corpus from a self-modificat"
     },
     {
       "dir": "aris-novelty-check",
@@ -109,32 +121,36 @@
       "why": "抽可核 claim、多式检索、四轴差异、PROCEED／CAUTION／ABANDON 三档裁决与可核查定位句，完整覆盖查新卡；本域额外加硬一条：ABANDON 必须点名具体已发表论文，点不出只能 CAUTION。",
       "cards": [
         "ideation.novelty"
-      ]
+      ],
+      "source_excerpt": "Verify research idea novelty against recent literature. Use when user says \"查新\", \"novelty check\", \"有没有人做过\", \"check novelty\", or wants to verify a research idea"
     },
     {
       "dir": "aris-patent-novelty-check",
       "name": "aris-patent-novelty-check",
       "verdict": "out-of-scope",
       "why": "专利法口径的新颖性／创造性判断（现有技术、权利要求要素比对），与论文查新的「贡献差异」不是同一套判据；混用会让研究者把「论文够新」误当「可授权」。建议归入知识产权域。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Assess patent novelty and non-obviousness against prior art. Use when user says \"专利查新\", \"patent novelty\", \"可专利性评估\", \"patentability check\", or wants to evaluate"
     },
     {
       "dir": "aris-patent-pipeline",
       "name": "aris-patent-pipeline",
       "verdict": "fused",
-      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源",
+      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源；本条 aris-patent-pipeline：Full patent drafting pipeline from inven",
       "cards": [
         "ideation.patent-draft"
-      ]
+      ],
+      "source_excerpt": "Full patent drafting pipeline from invention description to jurisdiction-formatted filing documents. Supports CN (CNIPA), US (USPTO), EP (EPO). Supports inventi"
     },
     {
       "dir": "aris-patent-review",
       "name": "aris-patent-review",
       "verdict": "fused",
-      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源",
+      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源；本条 aris-patent-review：Get an external patent examiner review o",
       "cards": [
         "ideation.patent-draft"
-      ]
+      ],
+      "source_excerpt": "Get an external patent examiner review of a patent application. Use when user says \"专利审查\", \"patent review\", \"审查意见\", \"examiner review\", or wants critical feedbac"
     },
     {
       "dir": "aris-prior-art-search",
@@ -143,30 +159,34 @@
       "why": "专利库检索（Google Patents／Espacenet）、IPC／CPC 分类、重叠风险 HIGH／MEDIUM／LOW 分级与 [VERIFY] 标注纪律，被查新卡借用来做「可核库检索」与「逐条比对」两步；其 FTO 部分只在专利情形下提示，不越权判断。",
       "cards": [
         "ideation.novelty"
-      ]
+      ],
+      "source_excerpt": "Search patent databases and academic literature for prior art relevant to an invention. Use when user says \"现有技术检索\", \"prior art search\", \"专利检索\", \"check patents\""
     },
     {
       "dir": "aris-research-refine",
       "name": "aris-research-refine",
       "verdict": "index-only",
       "why": "选题或转化方法，未单列为成员；按需直读其流程与模板",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Turn a vague research direction into a problem-anchored, elegant, frontier-aware, implementation-oriented method plan via iterative GPT-6-Astra review. Use when"
     },
     {
       "dir": "aris-research-refine-pipeline",
       "name": "aris-research-refine-pipeline",
       "verdict": "deprecated",
       "why": "它是 research-refine 与 experiment-plan 的串联编排器，评审槽位默认走 Codex MCP 外部后端，纯 DSH 环境不可用；其「先把论点稳定再规划大实验」的原则已写进设计卡第一步，技能本身不采用。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Run an end-to-end workflow that chains `research-refine` and `experiment-plan`. Use when the user wants a one-shot pipeline from vague research direction to foc"
     },
     {
       "dir": "aris-specification-writing",
       "name": "aris-specification-writing",
       "verdict": "fused",
-      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源",
+      "why": "并入能力卡 ideation.patent-draft：其做法作为融合协议里的取法来源；本条 aris-specification-writing：Write the full patent specification from",
       "cards": [
         "ideation.patent-draft"
-      ]
+      ],
+      "source_excerpt": "Write the full patent specification from claims and invention disclosure. Use when user says \"撰写说明书\", \"write specification\", \"写说明书\", \"patent description\", or wa"
     },
     {
       "dir": "basic-research-design-extractor",
@@ -175,14 +195,16 @@
       "why": "把一篇基础研究论文拆成「实验1.1」式可执行模块，并要求缺失参数写「待定」、分子名可匿名化、预期结果写成筛选判据而非结论，是本域防编造的天然范例；设计卡的生物医学分支以它做兜底。",
       "cards": [
         "ideation.design"
-      ]
+      ],
+      "source_excerpt": "Extract a basic biomedical research design from one article and quickly produce a detailed Markdown-document experimental plan. Use when the user provides one b"
     },
     {
       "dir": "benchling-integration",
       "name": "benchling-integration",
       "verdict": "out-of-scope",
       "why": "Benchling 实验室信息系统的 API 集成（样本、序列、记录同步），属实验数据管理工具，不是选题与立项判断。建议归入 data 域或工具箱。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Benchling Python SDK and REST API integration for registry entities, inventory, ELN entries, workflows, Benchling Apps, and Data Warehouse queries. Use when aut"
     },
     {
       "dir": "clinical-research-design-extractor",
@@ -191,21 +213,24 @@
       "why": "从临床论文抽纳排标准、干预、终点与随访窗口，把范式转成可执行方案，并区分原文做法与本文设计；设计卡借此补齐临床分支，同时保留「缺失参数写待定」的纪律。",
       "cards": [
         "ideation.design"
-      ]
+      ],
+      "source_excerpt": "Extract a clinical research design from one clinical article and quickly produce a formatted Chinese project-application-style clinical study proposal. Use when"
     },
     {
       "dir": "experimental-design",
       "name": "experimental-design",
       "verdict": "index-only",
       "why": "选题或转化方法，未单列为成员；按需直读其流程与模板",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Designs experiments and studies BEFORE data is collected — choosing a design, randomizing, blocking, and laying out treatment combinations so results are interp"
     },
     {
       "dir": "hypogenic",
       "name": "hypogenic",
       "verdict": "deprecated",
       "why": "面向表格数据集的 LLM 自动假设生成框架，需要跑它的 Python 流水线与数据集脚本，产出的是待验证候选假设而非可立项的研究问题；在本包内无法直接执行，且其产物质量不构成证据。相关需求由 hypothesis-generation 覆盖。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Plans and audits use of ChicagoHAI HypoGeniC/HypoRefine for LLM-assisted hypothesis generation from labeled text datasets. Use for the `hypogenic` package, its"
     },
     {
       "dir": "hypothesis-generation",
@@ -214,7 +239,8 @@
       "why": "八步流程（理解现象→文献→证据综合→竞争假说→质量评估→实验测试→可检验预测→结构化输出）与假说质量五问是假说卡主干；其「强制 AI 配图」要求不采用，机制图交 figures 域。",
       "cards": [
         "ideation.question"
-      ]
+      ],
+      "source_excerpt": "Formulates evidence-bounded scientific questions, candidate hypotheses, rival explanations, causal or associational claims, discriminating predictions, measurem"
     },
     {
       "dir": "idea-evaluator",
@@ -223,21 +249,24 @@
       "why": "八步评估（首印象与类型→致命缺陷→生命周期与能力→五维打分→范式跃迁探针→可行性→完整性闸门→裁决）正是本域唯一可否决的闸门所需结构；五维只认证据、无证据标未评，被可行性卡直接采用。",
       "cards": [
         "ideation.feasibility"
-      ]
+      ],
+      "source_excerpt": "Evaluates a preliminary research idea against a five-dimension framework (Higher, Faster, Stronger, Cheaper, Broader) plus idea-lifecycle and student-capability"
     },
     {
       "dir": "labarchive-integration",
       "name": "labarchive-integration",
       "verdict": "out-of-scope",
       "why": "LabArchives 电子实验记录的 API 集成，属实验记录与数据管理工具。建议归入 data 域；本域只关心「数据能不能拿到」，不落实验记录。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Integrates with the official LabArchives ELN REST-like API and Inventory API v1. Supports regional endpoint selection, signed-request construction, user authori"
     },
     {
       "dir": "nature-experiment-log",
       "name": "nature-experiment-log",
       "verdict": "out-of-scope",
       "why": "标准化实验日志的记录规范，用在实验做完之后的记录阶段，属数据与执行域；本域在开工前做判断。建议归入 data 域的实验记录类。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "标准化实验日志记录——直接上传或读取本地图片、语音和文字，产出带 YAML frontmatter 的 Markdown；可选集成飞书 CLI 与 Obsidian。"
     },
     {
       "dir": "nature-proposal-writer",
@@ -246,28 +275,32 @@
       "why": "中文立项依据的论证式写法、关键科学问题凝练与创新点「相对谁」的表述，补足 aris-grant-proposal 偏英文体系的口径差，在标书卡做补强。",
       "cards": [
         "ideation.grant"
-      ]
+      ],
+      "source_excerpt": "Compose, revise, or audit research proposals, opening reports, and research plans from supporting evidence. Use for 研究计划、开题报告、科研项目申请书. Invoked as researchwrite"
     },
     {
       "dir": "opentrons-integration",
       "name": "opentrons-integration",
       "verdict": "out-of-scope",
       "why": "Opentrons 移液机器人的协议控制 API，属实验室自动化执行，与立项判断无关。建议归入工具箱。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Authors, reviews, migrates, simulates, and troubleshoots official Opentrons Python Protocol API v2 protocols for Flex and OT-2 robots. Use for robot-specific li"
     },
     {
       "dir": "pylabrobot",
       "name": "pylabrobot",
       "verdict": "out-of-scope",
       "why": "PyLabRobot 实验室自动化编排库，同属执行层工具。建议归入工具箱；若将来建「实验执行」域可迁入。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Develops and reviews PyLabRobot lab-automation resources, liquid-handling plans, offline simulations, and supported-device integrations. Supports PyLabRobot pro"
     },
     {
       "dir": "qinyan-topic-analysis",
       "name": "qinyan-topic-analysis",
       "verdict": "deprecated",
       "why": "依赖沁言（Qinyan）外部 API 的选题分析服务，需单独申请密钥并按次计费，纯本地环境不可用；选题分析需求由 airs-brainstorming-research-ideas 与 aris-idea-creator 覆盖，查新由 aris-novelty-check 覆盖。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "沁言学术AI选题分析 - 基于大量文献检索结果，为科研人员提供智能选题建议，包括选题方向、研究价值、研究内容概述、研究难点分析和相关文献推荐。使用沁言学术OpenAPI进行文献检索。触发词：选题分析、选题建议、研究选题、topic analysis、research topic、帮我选题、选题推荐"
     },
     {
       "dir": "research-grants",
@@ -276,7 +309,8 @@
       "why": "源清单里 research-grants 出现两次（builtin 5 文件与 user 12 文件，dir 同名）。按目录唯一性合并为一条：它提供 NSF／NIH／DOE／DARPA／NSTC 的评审标准对照、预算论证与五类常见错误清单，正是标书卡从「评审表反推写法」所需的外部基准；其强制 AI 配图要求不采用，图件交 figures 域。",
       "cards": [
         "ideation.grant"
-      ]
+      ],
+      "source_excerpt": "Supports research proposal preparation and review for NSF, NIH, DOE, DARPA, and Taiwan NSTC, including opportunity-specific requirements, aims, review criteria,"
     },
     {
       "dir": "scholar-brainstorm",
@@ -285,14 +319,16 @@
       "why": "从数据与材料反推可实证问题、每条问题点名真实变量、加权打分只排序不否决，补足纯发散框架缺实证锚点的问题；选题卡第三、四步借它的收敛与反推。",
       "cards": [
         "ideation.topic"
-      ]
+      ],
+      "source_excerpt": "Generate research questions from existing materials — codebooks, survey questionnaires, datasets, or published papers/abstracts. Three modes: DATA (data files w"
     },
     {
       "dir": "scholar-causal",
       "name": "scholar-causal",
       "verdict": "out-of-scope",
       "why": "因果推断方法库（识别策略、估计量与敏感性分析），属统计与因果识别域；本域只在设计卡里画 DAG 与声明识别策略，估计与检验交 stats。建议归入 stats 域。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Comprehensive causal inference toolkit for social science research. Covers DAG construction, method selection, and thirteen identification strategies (OLS, DiD,"
     },
     {
       "dir": "scholar-data",
@@ -301,7 +337,8 @@
       "why": "开放数据源目录、数据采集工具与量表选型、IRB 材料与数据管理清单，落在伦理卡的「材料包」与「数据可得性」两处，作为先行查已有数据、再谈采集的兜底。",
       "cards": [
         "ideation.ethics"
-      ]
+      ],
+      "source_excerpt": "Comprehensive open data directory (100+ datasets across 14 categories) with auto-fetch capability, plus data collection instrument design, variable dictionaries"
     },
     {
       "dir": "scholar-design",
@@ -310,7 +347,8 @@
       "why": "设计选择决策树、七类实验设计模块、变量字典与 DAG、预分析计划模板、稳健性清单，是设计卡补强的核心来源；其功效分析部分按边界交 stats 执行，本域只定参数与理由。",
       "cards": [
         "ideation.design"
-      ]
+      ],
+      "source_excerpt": "Plan a rigorous research design, run power analysis, specify variables, select an analytic strategy, design computational studies (NLP/ML/networks/ABM), write a"
     },
     {
       "dir": "scholar-idea",
@@ -319,14 +357,16 @@
       "why": "从文献矛盾点抽可检验问题、界定问题边界与范围条件、把问题写成点名变量的研究问句，补足假说卡在「问题句怎么写」上的缺口。",
       "cards": [
         "ideation.question"
-      ]
+      ],
+      "source_excerpt": "Explore broad social science ideas and convert them into formal, researchable questions. Use when the user has an early-stage topic, puzzle, or rough question a"
     },
     {
       "dir": "scholar-simulate",
       "name": "scholar-simulate",
       "verdict": "out-of-scope",
       "why": "LLM 社会模拟与硅采样（用模型扮演被试生成数据），属数据生成与计算方法，不属立项判断；且生成的合成样本不能替代真实被试，使用时必须显式披露。建议归入 stats／计算社科方法域。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Run LLM-powered social simulations at scale: silicon sampling, generative ABM, survey/vignette/conjoint experiments, opinion dynamics. Multi-provider (Anthropic"
     },
     {
       "dir": "scientific-brainstorming",
@@ -335,7 +375,8 @@
       "why": "对话式发散、想法太安全时鼓励冒险、发散与批评分阶段，补足选题卡在「用户自己没想法」时的引导路径；其流程偏松，故只在发散阶段借力。",
       "cards": [
         "ideation.topic"
-      ]
+      ],
+      "source_excerpt": "Facilitates evidence-aware scientific ideation with independent generation, structured discussion, explicit assumptions, transparent evaluation, adversarial rev"
     },
     {
       "dir": "tech-paper-template",
@@ -344,14 +385,16 @@
       "why": "贡献类型判定与「结论不超出证据」的自洽性检查，用来防止把新场景写成新方法；可行性卡第一、二步借它做类型定位与贡献强度判断。",
       "cards": [
         "ideation.feasibility"
-      ]
+      ],
+      "source_excerpt": "Structures a technical paper's full logical skeleton using a thinking-template table (research background, limitations, key idea or goal, challenges, methodolog"
     },
     {
       "dir": "uspto-database",
       "name": "uspto-database",
       "verdict": "out-of-scope",
       "why": "USPTO 专利数据库接口（检索、著录、法律状态），属专利检索工具，本域只在专利情形下提示走 Google Patents／Espacenet，不接数据库 API。建议归入知识产权域或 data 域。",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Access USPTO APIs for patent/trademark searches, examination history (PEDS), assignments, citations, office actions, TSDR, for IP analysis and prior art searche"
     },
     {
       "dir": "venue-templates",
@@ -360,6 +403,26 @@
       "why": "基金与期刊的 LaTeX／Word 模板与页数格式参数，标书卡最后一步的格式核对用它兜底；只给模板不给内容判断，模板版本必须由当年指南覆盖。",
       "cards": [
         "ideation.grant"
+      ],
+      "source_excerpt": "Prepares journal manuscripts, conference papers, research posters, and grant documents using venue-specific formatting guidance and bundled LaTeX scaffolds. Sup",
+      "borrowedBy": [
+        "format.figtable",
+        "format.journal-fit"
+      ]
+    },
+    {
+      "dir": "scientist-two",
+      "name": "scientist-two",
+      "verdict": "fused",
+      "why": "自主科研六阶段流水线（抽局限→按新颖度发散→子集验证→消融→评审反驳→元评审）与 107 题实测口径：选题卡借它「发散前先写清局限」，设计卡借「子集验证 + 与自己复现的基线比」，审稿两卡借评审—反驳闭环与四项完整性审计。",
+      "cards": [
+        "ideation.topic",
+        "ideation.design"
+      ],
+      "source_excerpt": "ScientistTwo is a fully autonomous multi-agent framework designed to realize this vision. Specifically, ScientistTwo takes an initial problem as input, establishes state-of-the-art baselines, formulates novel hypotheses, and coordinates specialized agents",
+      "borrowedBy": [
+        "review.rebuttal",
+        "review.audit"
       ]
     }
   ]

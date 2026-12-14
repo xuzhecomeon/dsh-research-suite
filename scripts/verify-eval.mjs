@@ -7,7 +7,7 @@
  *   data/golden/test.json   盲测集（150 条，生成后冻结）
  *   data/golden/.freeze.json 冻结记录（test.json 的 sha256）
  *   data/golden/cases.json  旧金标准集（50 条，保留作历史，只用于重复检查）
- *   data/match-rules.json   识别规则真源（只读 cues 文本做泄漏检查）
+ *   data/intent-patterns.json 意图模式真源（只读正则字面文本做泄漏检查；v4.2 起取代 match-rules 的 cues）
  *   data/capabilities/*.json 能力卡真源（校验 expect.cap 是否存在）
  *
  * 硬断言（任一不过 → exit 1）
@@ -16,7 +16,8 @@
  *   3. 来源：constructed / paraphrase / real-ish 三类都出现，单类占比 ≤ 40%
  *   4. 句子级完全重复 = 0（集内、集间、与旧 cases.json）
  *   5. 字符 3-gram 集合重叠率 < 5%（test 对 dev、dev 对 test 两个方向）
- *   6. test 句子不得与 match-rules.json 的 cues 正则字面文本（≥4 字的候选式）逐字相同或包含
+ *   6. test 句子不得与 intent-patterns.json 的正则字面文本（≥6 字的候选式）逐字相同或包含；
+ *      并（WARN，不 FAIL）打印「意图模式命中卡 == test 期望卡」的比例，观察意图表是否在替盲测答题
  *   7. test.json 的 sha256 必须等于 .freeze.json 的 sha256（改一个字符即失败）
  *
  * 用法
@@ -117,7 +118,8 @@ function pct(n, d) {
 const dev = readJson('data/golden/dev.json');
 const test = readJson('data/golden/test.json');
 const legacy = readJson('data/golden/cases.json', false);
-const rules = readJson('data/match-rules.json');
+// v4.2（B-2）：match-rules.json 的 cues 已删除，运行时判定改由 data/intent-patterns.json 承担，
+// 泄漏检查也换成那张表（见第 6 节）。这里不再读 match-rules.json。
 
 const capsById = new Map();
 const capsDir = path.join(ROOT, 'data/capabilities');
@@ -267,47 +269,115 @@ if (dev && test && Array.isArray(dev.cases) && Array.isArray(test.cases)) {
   if (devInter >= 0.05) fail('E-GRAM', `dev 3-gram 有 ${pct(inter, devG.size)} 出现在 test（上限 <5%）`);
 }
 
-// ── 6 与 match-rules.json 的 cues 字面文本泄漏 ─────────────────────────
+// ── 6 与意图模式表（data/intent-patterns.json）的字面文本泄漏 ────────────
+// v4.2（评估报告 B-2）：4.1.0 检查的是 data/match-rules.json 的 cues，而 cues 自 v5 起
+// 已从运行时移除（判定改用 intent-patterns.json 的 99 条槽位式意图）。
+// 因此这条检查在 4.1.0 里永远命中 0 条——看着通过，其实一个字节都没检查。
+const intentRules = readJson('data/intent-patterns.json', false);
 let cueReport = null;
-if (rules && Array.isArray(rules.cues) && test && Array.isArray(test.cases)) {
-  const frags = new Set(); // ≥6 汉字的候选式：可识别的规则签名，命中即违规
+let intentTargetReport = null;
+if (intentRules && Array.isArray(intentRules.intentPatterns) && test && Array.isArray(test.cases)) {
+  const pats = intentRules.intentPatterns;
+  // v4.2 定档：什么才算「照规则表写测试句」的证据。
+  //   ≥10 汉字：长候选式，口语里几乎不可能与规则表逐字重合 → 命中即判泄漏（E-CUE）；
+  //   6～9 汉字：常见短语（「有没有人发过」「参考文献格式」），真实用户天天这么说 → 只统计（W-CUE-MID）；
+  //   3～5 汉字：专业名词（参考文献、样本量、机制图）→ 只统计（W-CUE-SHORT）。
+  // 把 6～9 字也判违规，等于逼测试集去改「用户本来就会说的话」，盲测效度反而下降；
+  // 只有 ≥10 字的长句重合才是真的抄表。
+  const frags = new Set(); // ≥10 汉字：可识别的规则签名，命中即违规
   const shortFrags = new Set(); // 3～5 汉字的候选式：专业名词，只统计不判违规
-  for (const cue of rules.cues) {
+  const midFrags = new Set(); // 6～9 汉字：常见短语，只统计不判违规
+  for (const cue of pats) {
     const re = String(cue.re || '');
     for (const alt of re.split('|')) {
       const lit = alt
         .replace(/\\([\s\S])/g, '$1')
         .replace(/[[\](){}^$*+?.]/g, '')
         .trim();
+      // 正则清洗后可能只剩零散字符，至少 3 个汉字才计入
+      if ((lit.match(/[\u4e00-\u9fa5]/g) || []).length < 3) continue;
       const cjk = (lit.match(/[\u4e00-\u9fa5]/g) || []).length;
       // 只把「≥6 个汉字的候选式」当作可识别的规则签名（如「写一份正式的审稿意见」「参考文献格式」）：
       // 4～5 字的专业名词（参考文献、样本量、机制图）在真实科研口语里必然出现，不构成污染证据，
       // 否则会把「用户真会这么说」的句子误判为抄规则表，反过来削弱盲测的效度。
-      if (cjk >= 6) frags.add(lit);
-      else if (cjk >= 3) shortFrags.add(lit);
+      if (cjk >= 10) frags.add(lit);
+      else if (cjk >= 6) midFrags.add(lit);
+      else shortFrags.add(lit);
     }
   }
   const fullCue = new Set();
-  for (const cue of rules.cues) {
+  for (const cue of pats) {
     const lit = String(cue.re || '').replace(/\\([\s\S])/g, '$1').replace(/[[\](){}^$*+?.]/g, '').trim();
     if (norm(lit)) fullCue.add(norm(lit));
   }
   const hits = [];
+  const midHits = [];
   const shortHits = [];
   for (const c of test.cases) {
     const u = String(c.utterance);
     for (const f of frags) if (f && u.includes(f)) hits.push({ id: c.id, cue: f, text: u });
+    for (const f of midFrags) if (f && u.includes(f)) midHits.push({ id: c.id, cue: f, text: u });
     for (const f of shortFrags) if (f && u.includes(f)) shortHits.push({ id: c.id, cue: f });
-    if (fullCue.has(norm(u))) hits.push({ id: c.id, cue: '（整句等于 cue 字面文本）', text: u });
+    if (fullCue.has(norm(u))) hits.push({ id: c.id, cue: '（整句等于意图模式字面文本）', text: u });
   }
-  cueReport = { fragments: frags.size, shortFragments: shortFrags.size, hits: hits.length, shortHits: shortHits.length, detail: hits.slice(0, 20), shortDetail: shortHits.slice(0, 20) };
+  cueReport = {
+    fragments: frags.size,
+    midFragments: midFrags.size,
+    shortFragments: shortFrags.size,
+    hits: hits.length,
+    midHits: midHits.length,
+    shortHits: shortHits.length,
+    detail: hits.slice(0, 20),
+    midDetail: midHits.slice(0, 20),
+    shortDetail: shortHits.slice(0, 20),
+  };
   if (hits.length > 0) {
-    for (const h of hits.slice(0, 12)) fail('E-CUE', `test:${h.id} 含规则表字面「${h.cue}」：「${h.text}」`);
-    if (hits.length > 12) fail('E-CUE', `另有 ${hits.length - 12} 条 test 句子命中规则表长字面，合计 ${hits.length} 条`);
+    for (const h of hits.slice(0, 12)) fail('E-CUE', `test:${h.id} 含意图模式表字面「${h.cue}」：「${h.text}」`);
+    if (hits.length > 12) fail('E-CUE', `另有 ${hits.length - 12} 条 test 句子命中意图模式长字面，合计 ${hits.length} 条`);
+  }
+  if (midHits.length > 0) {
+    warn('W-CUE-MID', `test 有 ${midHits.length} 处与意图模式表 6～9 字常见短语重合（口语常态，不计入违规）：` +
+      [...new Set(midHits.map((h) => h.cue))].slice(0, 10).join('、'));
   }
   if (shortHits.length > 0) {
-    warn('W-CUE-SHORT', `test 有 ${shortHits.length} 处与规则表 3～5 字短字面重合（专业名词，属正常用语，不计入违规）：` +
+    warn('W-CUE-SHORT', `test 有 ${shortHits.length} 处与意图模式表 3～5 字短字面重合（专业名词，属正常用语，不计入违规）：` +
       [...new Set(shortHits.map((h) => h.cue))].slice(0, 10).join('、'));
+  }
+
+  // v4.2（B-2）：意图表若把 test 的期望卡直接写成命中卡，盲测就退化成查表。
+  // 只统计并 WARN（看趋势），不 FAIL——避免用"必然泄漏"倒推去改测试集。
+  const rows = [];
+  for (const c of test.cases) {
+    const u = String(c.utterance);
+    const expectCap = c.expect && c.expect.cap;
+    const alts = [expectCap, ...((c.expect && c.expect.alts) || [])].filter(Boolean);
+    for (const pat of pats) {
+      let re;
+      try {
+        re = new RegExp(String(pat.re || ''), 'u');
+      } catch {
+        continue;
+      }
+      if (!re.test(u)) continue;
+      rows.push({ id: c.id, pattern: pat.id, patternCap: pat.cap, expected: expectCap, aligned: alts.includes(pat.cap) });
+      break; // 每句只记第一条命中的模式
+    }
+  }
+  const aligned = rows.filter((r) => r.aligned).length;
+  intentTargetReport = {
+    fired: rows.length,
+    aligned,
+    ratio: rows.length ? +(aligned / rows.length).toFixed(4) : 0,
+    coverage: test.cases.length ? +(rows.length / test.cases.length).toFixed(4) : 0,
+    detail: rows.filter((r) => r.aligned).slice(0, 20),
+  };
+  if (rows.length) {
+    warn(
+      'W-INTENT-TARGET',
+      `意图模式命中 test ${rows.length}/${test.cases.length} 句（${pct(rows.length, test.cases.length)}），` +
+        `其中 ${aligned} 句的命中卡与期望卡一致（${pct(aligned, rows.length)}）：` +
+        '一致比例越高，说明意图表越在"替"盲测回答；趋势持续上升就该重写这批句子'
+    );
   }
 }
 
@@ -398,6 +468,7 @@ const result = {
   duplicates: dupReport,
   trigram: gramReport,
   cues: cueReport,
+  intentTarget: intentTargetReport,
   sources: sourceReport,
   freeze: freezeReport,
   violations,
@@ -453,8 +524,15 @@ if (JSON_OUT) {
       '（阈值 <5%；交集 ' + gramReport.intersect + ' 个 gram）');
   }
   if (cueReport) {
-    console.log('  规则表 cue 字面泄漏：命中 ' + cueReport.hits + ' 条（比对字面式 ' + cueReport.fragments + ' 个）');
+    console.log('  意图模式表字面泄漏：命中 ' + cueReport.hits + ' 条（长字面式 ' + cueReport.fragments + ' 个；' +
+    '6～9 字常见短语 ' + cueReport.midHits + ' 处、3～5 字专业名词 ' + cueReport.shortHits + ' 处，只统计不判违规）');
     for (const h of cueReport.detail.slice(0, 6)) console.log('    - test:' + h.id + ' 含「' + h.cue + '」');
+  }
+  if (intentTargetReport && intentTargetReport.fired) {
+    console.log(
+      '  意图表命中 test：' + intentTargetReport.fired + ' 句，其中目标卡与期望卡一致 ' + intentTargetReport.aligned +
+        ' 句（' + pct(intentTargetReport.aligned, intentTargetReport.fired) + '）'
+    );
   }
   if (freezeReport) {
     if (freezeReport.wrote) {

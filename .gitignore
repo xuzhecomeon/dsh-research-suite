@@ -1,5 +1,7 @@
+﻿node_modules/
 .tmp-tests/
-.tmp-docx-fixtures/
 .dsh-research/
-node_modules/
 *.tgz
+package-lock.json
+.DS_Store
+.tmp-docx-fixtures/

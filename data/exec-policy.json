@@ -1,12 +1,13 @@
 {
   "run": {
-    "enabled": true,
+    "enabled": false,
     "requireConsent": true,
     "allowNetwork": false,
+    "cleanup": true,
     "workdir": ".dsh-research/run",
     "timeoutMs": 120000,
     "maxOutputBytes": 1048576,
-    "note": "v4.0.0：默认开启执行（仍要求 confirm:true 与包白名单）；执行半径 .dsh-research/run/<runId>，临时目录钉在 runDir 内"
+    "note": "v5：默认关闭执行（专家改动二 A 方案）。research_run 只能由用户改本文件 run.enabled=true 后重启 DSH Desktop 开启；调用参数（allowPhi / keep / exportTo / consentToken）只能限定一次执行的写入与导出行为，不能开启执行。consentToken 一次性、30 分钟过期、用过即废；执行后默认删除 runDir（cleanup=true），要留产物必须传 exportTo（只能导出到 cwd 内）。"
   },
   "runtimes": {
     "r": null,
@@ -44,7 +45,7 @@
     "idcard",
     "身份证"
   ],
-  "notes": "run.enabled=false 时 research_run 必须拒绝并给出开启指引",
+  "notes": "run.enabled=false 时 research_run 必须拒绝并给出开启指引；cleanup=true 表示执行结束后删除 runDir，产物要保留必须显式 exportTo（受 isInside(cwd) 约束）",
   "denyPhiColumns": [
     "姓名",
     "name",

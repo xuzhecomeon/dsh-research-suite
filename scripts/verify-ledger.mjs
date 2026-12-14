@@ -45,11 +45,27 @@ if (!catalog || !Array.isArray(catalog)) {
 }
 const catalogByDomain = new Map();
 const byDir = new Map();
+const byName = new Map();
 for (const c of catalog) {
   if (!c || typeof c.dir !== 'string') continue;
   byDir.set(c.dir, c);
+  if (typeof c.name === 'string' && !byName.has(c.name)) byName.set(c.name, c);
   if (!catalogByDomain.has(c.domain)) catalogByDomain.set(c.domain, []);
   catalogByDomain.get(c.domain).push(c);
+}
+
+/**
+ * 全域账本索引（v5 改动九的反向对账要用）：能力卡会跨域借成员，
+ * 只看本域账本会误判成「没人认领」。
+ */
+const globalEntryByDir = new Map();
+for (const f of fs.readdirSync(path.join(ROOT, 'data', 'ledger')).filter((x) => x.endsWith('.json'))) {
+  let doc = null;
+  try { doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'ledger', f), 'utf8')); } catch { continue; }
+  const d = f.replace(/\.json$/, '');
+  for (const e of (doc && doc.entries) || []) {
+    if (e && typeof e.dir === 'string') globalEntryByDir.set(e.dir, { domain: d, entry: e });
+  }
 }
 
 function domainSource(domain) {
@@ -142,6 +158,55 @@ for (const domain of DOMAINS) {
   const extra = [...seen.keys()].filter((d) => !srcSet.has(d));
   if (missing.length) errors.push(`${domain}: 有 ${missing.length} 个源技能未进账本 → ${missing.slice(0, 6).join(', ')}${missing.length > 6 ? ' …' : ''}`);
   if (extra.length) errors.push(`${domain}: 账本里有 ${extra.length} 个不属于本域源清单的 dir → ${extra.slice(0, 6).join(', ')}`);
+
+  // ── 改动九尾项：source_excerpt 必填 + 同域 why 去重门禁 ──────────
+  // 判定理由必须能落到原文：每条账本带一段 ≥20 字的原文片段；
+  // 同一域内完全相同的 why 不得超过 3 条（否则「逐条判」就退化成模板填空）。
+  const whyCount = new Map();
+  for (const e of entries) {
+    const ex = typeof e.source_excerpt === 'string' ? e.source_excerpt.trim() : '';
+    if ([...ex].length < 20) {
+      errors.push(`${domain}: ${e.dir} 缺 source_excerpt（原文片段至少 20 字，证明这条判定读过原文）`);
+    }
+    const k = String(e.why || '').trim();
+    whyCount.set(k, (whyCount.get(k) || 0) + 1);
+  }
+  for (const [k, n] of whyCount) {
+    if (n > 3) {
+      errors.push(`${domain}: 有 ${n} 条账本的 why 完全相同（「${k.slice(0, 24)}…」），同域相同判定理由不得超过 3 条`);
+    }
+  }
+
+  // ── 反向对账（v5 改动九）：能力卡列出的每个成员，账本必须认领 ──────────
+  // 同域成员：账本条目的 cards 必须包含这张卡，否则「卡里有、账本说没有」= 判定失真 → ERROR。
+  // 跨域成员：账本按域记 cards，跨域借来的成员无法在对方账本里声明本域卡，
+  //           这里只要求它在 catalog 里存在、且没有被判死（deprecated / out-of-scope）。
+  let borrowed = 0;
+  for (const [id, cap] of capIndex) {
+    for (const m of cap.members || []) {
+      const c = byName.get(m.skill);
+      if (!c) continue; // 名字不在 catalog 由 verify-capabilities 报
+      const hit = globalEntryByDir.get(c.dir);
+      if (!hit) { errors.push(`${domain}: 能力卡 ${id} 的成员 ${m.skill}（${c.dir}）在任何域的账本里都没有条目`); continue; }
+      const cards = Array.isArray(hit.entry.cards) ? hit.entry.cards : [];
+      if (c.domain === domain) {
+        if (!cards.includes(id)) {
+          errors.push(`${domain}: 能力卡 ${id} 列了同域成员 ${m.skill}，但账本条目的 cards 里没有 ${id}（账本与卡不一致）`);
+        }
+      } else {
+        borrowed++;
+        if (hit.entry.verdict === 'deprecated' || hit.entry.verdict === 'out-of-scope') {
+          errors.push(`${domain}: 能力卡 ${id} 借用了 ${hit.domain} 域已判 ${hit.entry.verdict} 的技能 ${m.skill}`);
+        }
+        // v5：跨域借用必须在对方账本里用 borrowedBy 认领，否则这条引用无法双向追溯。
+        const borrowedBy = Array.isArray(hit.entry.borrowedBy) ? hit.entry.borrowedBy : [];
+        if (!borrowedBy.includes(id)) {
+          errors.push(`${domain}: 能力卡 ${id} 跨域借用了 ${hit.domain} 域的 ${m.skill}，但该账本条目的 borrowedBy 里没有 ${id}（引用无法双向追溯）`);
+        }
+      }
+    }
+  }
+  if (borrowed) console.log(`  [INFO] ${domain}: ${borrowed} 个跨域借用成员，已在对方账本用 borrowedBy 认领`);
 
   const byVerdict = {};
   for (const e of entries) byVerdict[e.verdict] = (byVerdict[e.verdict] || 0) + 1;

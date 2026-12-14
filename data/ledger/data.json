@@ -1,13 +1,14 @@
 {
   "domain": "data",
-  "version": "3.3.0",
+  "version": "4.1.0",
   "entries": [
     {
       "dir": "adaptyv",
       "name": "adaptyv",
       "verdict": "deprecated",
       "why": "云实验室蛋白测试需 API key 与付费通道，且要把序列上传第三方，与本地处理闸门冲突",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Uses the Adaptyv Bio Foundry API and Python SDK to design protein characterization experiments, estimate costs, submit sequences, monitor laboratory progress, a"
     },
     {
       "dir": "alphafold-database",
@@ -16,28 +17,32 @@
       "why": "按 accession 取预测结构与 pLDDT／PAE，模型版本可固定，是本域结构取数的预测通道",
       "cards": [
         "data.protein-structure"
-      ]
+      ],
+      "source_excerpt": "Access AlphaFold 200M+ AI-predicted protein structures. Retrieve structures by UniProt ID, download PDB/mmCIF files, analyze confidence metrics (pLDDT, PAE), fo"
     },
     {
       "dir": "alphagenome",
       "name": "alphagenome",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 alphagenome：Looks up precomputed AlphaGenome Atlas e",
+      "cards": [],
+      "source_excerpt": "Looks up precomputed AlphaGenome Atlas effects for any GRCh38 single-nucleotide variant (AVI score with Phred and 18 SHAP feature attributions, plus raw and qua"
     },
     {
       "dir": "arf-explain-diff",
       "name": "explain-diff",
       "verdict": "out-of-scope",
       "why": "读代码 diff 生成离线讲解页，属工程协作辅助，与科研数据获取与注释无关",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Explain a code change as a standalone offline HTML page with a five-question quiz. Reads the diff and the surrounding code from scratch, states the consequences"
     },
     {
       "dir": "arf-paper-version",
       "name": "paper-version",
       "verdict": "out-of-scope",
       "why": "把 LaTeX 论文转政策简报与网页，属写作与传播产物，应归 writing 域",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Convert a LaTeX research paper into a policy brief, 1-page summary, or 5-page summary for a general audience, with factual review and a standalone HTML page for"
     },
     {
       "dir": "bindingdb-database",
@@ -46,14 +51,16 @@
       "why": "按 UniProt 靶点取实测 Ki／Kd 并支持整包下载，是小分子亲和力取数的第二来源",
       "cards": [
         "data.chem-target"
-      ]
+      ],
+      "source_excerpt": "Query BindingDB for measured drug-target binding affinities (Ki, Kd, IC50, EC50). Search by target (UniProt ID), compound (SMILES/name), or pathogen. Essential"
     },
     {
       "dir": "brenda-database",
       "name": "brenda-database",
       "verdict": "deprecated",
       "why": "SOAP 接口需单独申请认证凭据，凭据即账号且不可自动化，按本域硬规则降级",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Access BRENDA enzyme database via SOAP API. Retrieve kinetic parameters (Km, kcat), reaction equations, organism data, and substrate-specific enzyme information"
     },
     {
       "dir": "cbioportal-database",
@@ -62,7 +69,8 @@
       "why": "TCGA 与 GENIE 的表达、突变、临床与生存可取，datahub 打包文件可离线复现",
       "cards": [
         "data.expression-reuse"
-      ]
+      ],
+      "source_excerpt": "Query cBioPortal for cancer genomics data including somatic mutations, copy number alterations, gene expression, and survival data across hundreds of cancer stu"
     },
     {
       "dir": "chembl-database",
@@ -71,7 +79,8 @@
       "why": "活性记录带靶点与测定条件，药物与适应症成体系，字段过滤语法适合批量筛",
       "cards": [
         "data.chem-target"
-      ]
+      ],
+      "source_excerpt": "Query ChEMBL bioactive molecules and drug discovery data. Search compounds by structure/properties, retrieve bioactivity data (IC50, Ki), find inhibitors, perfo"
     },
     {
       "dir": "clinpgx-database",
@@ -80,7 +89,8 @@
       "why": "开放接口无需认证，给基因-药物对与 CPIC 指南，是变异药物基因组注释的证据源",
       "cards": [
         "data.variant-annot"
-      ]
+      ],
+      "source_excerpt": "Access ClinPGx pharmacogenomics data (successor to PharmGKB). Query gene-drug interactions, CPIC guidelines, allele functions, for precision medicine and genoty"
     },
     {
       "dir": "clinvar-database",
@@ -90,35 +100,40 @@
       "cards": [
         "data.variant-annot",
         "data.provenance"
-      ]
+      ],
+      "source_excerpt": "Query NCBI ClinVar for variant clinical significance. Search by gene/position, interpret pathogenicity classifications, access via E-utilities API or FTP, annot"
     },
     {
       "dir": "cobrapy",
       "name": "cobrapy",
       "verdict": "out-of-scope",
       "why": "约束建模与通量分析工具，属计算建模而非数据获取，应归 stats 或建模场景",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Performs constraint-based metabolic modeling with COBRApy, including FBA, pFBA, FVA, gene knockouts, flux sampling, growth media, production envelopes, gap fill"
     },
     {
       "dir": "cosmic-database",
       "name": "cosmic-database",
       "verdict": "deprecated",
       "why": "需注册账号，官方脚本要求明文传入邮箱与密码，凭据风险高，按硬规则弃用",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Access COSMIC cancer mutation database. Query somatic mutations, Cancer Gene Census, mutational signatures, gene fusions, for cancer research and precision onco"
     },
     {
       "dir": "database-lookup",
       "name": "database-lookup",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 database-lookup：Queries documented public database APIs",
+      "cards": [],
+      "source_excerpt": "Queries documented public database APIs with explicit endpoints, filters, pagination, and provenance. Used when a scientific, regulatory, financial, or other da"
     },
     {
       "dir": "datacommons-client",
       "name": "datacommons-client",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 datacommons-client：Work with Data Commons, a platform provi",
+      "cards": [],
+      "source_excerpt": "Work with Data Commons, a platform providing programmatic access to public statistical data from global sources. Use this skill when working with demographic da"
     },
     {
       "dir": "depmap",
@@ -127,21 +142,24 @@
       "why": "按基因取 CRISPR 依赖性打分，细胞系谱系分布可看选择性，版本命名清晰",
       "cards": [
         "data.expression-reuse"
-      ]
+      ],
+      "source_excerpt": "Retrieves and analyzes Cancer Dependency Map (DepMap) release data, including CRISPR Chronos gene effects, cancer model annotations, omics biomarkers, and PRISM"
     },
     {
       "dir": "dnanexus-integration",
       "name": "dnanexus-integration",
       "verdict": "deprecated",
       "why": "云基因组平台需账号且要把 FASTQ／BAM 上传云端，与只本地处理的闸门直接冲突",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Builds and operates reproducible genomics workloads on DNAnexus with the dx CLI, dxpy, apps/applets, native workflows, dxCompiler, and Nextflow. Supports DNAnex"
     },
     {
       "dir": "drugbank-database",
       "name": "drugbank-database",
       "verdict": "deprecated",
       "why": "下载器需在官方站点注册并接受许可协议，含商用限制，账号流程无法自动化",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Access and analyze comprehensive drug information from the DrugBank database including drug properties, interactions, targets, pathways, chemical structures, an"
     },
     {
       "dir": "ena-database",
@@ -150,7 +168,8 @@
       "why": "原始读段与运行记录检索齐全，直链便于批量与续传下载，补 GEO 原始数据缺口",
       "cards": [
         "data.omics-download"
-      ]
+      ],
+      "source_excerpt": "Access European Nucleotide Archive via API/FTP. Retrieve DNA/RNA sequences, raw reads (FASTQ), genome assemblies by accession, for genomics and bioinformatics p"
     },
     {
       "dir": "ensembl-database",
@@ -159,14 +178,16 @@
       "why": "坐标、转录本与 VEP 预测可取，GRCh37 与 GRCh38 双端点，旧项目可锁版本",
       "cards": [
         "data.gene-idmap"
-      ]
+      ],
+      "source_excerpt": "Query Ensembl genome database REST API for 250+ species. Gene lookups, sequence retrieval, variant analysis, comparative genomics, orthologs, VEP predictions, f"
     },
     {
       "dir": "folklore-variant-evidence",
       "name": "folklore-variant-evidence",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 folklore-variant-evidence：Retrieves ClinGen gene-disease validity",
+      "cards": [],
+      "source_excerpt": "Retrieves ClinGen gene-disease validity assertions for a public gene or disease, and reviews source-linked public evidence and literature for one supported GRCh"
     },
     {
       "dir": "gene-database",
@@ -175,21 +196,24 @@
       "why": "符号、ID、GO 与定位检索齐全，Datasets API 一次给全，限速与错误处理写明",
       "cards": [
         "data.gene-idmap"
-      ]
+      ],
+      "source_excerpt": "Query NCBI Gene via E-utilities/Datasets API. Search by symbol/ID, retrieve gene info (RefSeqs, GO, locations, phenotypes), batch lookups, for gene annotation a"
     },
     {
       "dir": "genomic-coordinates",
       "name": "genomic-coordinates",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 genomic-coordinates：Converts genomic intervals between coord",
+      "cards": [],
+      "source_excerpt": "Converts genomic intervals between coordinate conventions, normalises and compares variant representations, and detects assembly or contig-naming mismatches bef"
     },
     {
       "dir": "genomic-intelligence",
       "name": "genomic-intelligence",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 genomic-intelligence：Predicts regulatory features, gene struc",
+      "cards": [],
+      "source_excerpt": "Predicts regulatory features, gene structure, and expression directly from DNA sequence using Genomic Intelligence's hosted transformer DNA language models — no"
     },
     {
       "dir": "geo-database",
@@ -199,21 +223,24 @@
       "cards": [
         "data.omics-download",
         "data.provenance"
-      ]
+      ],
+      "source_excerpt": "Access NCBI GEO for gene expression/genomics data. Search/download microarray and RNA-seq datasets (GSE, GSM, GPL), retrieve SOFT/Matrix files, for transcriptom"
     },
     {
       "dir": "ginkgo-cloud-lab",
       "name": "ginkgo-cloud-lab",
       "verdict": "deprecated",
       "why": "云实验室需账号或机构准入，要上传 FASTA 或图像，付费与第三方上传两条都触线",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Guides protocol selection, input preparation, pricing checks, and browser ordering on Ginkgo Bioworks Cloud Lab (cloud.ginkgo.bio). Applies to cell-free, E. col"
     },
     {
       "dir": "glycoengineering",
       "name": "glycoengineering",
       "verdict": "index-only",
       "why": "本地正则扫糖基化位点可用，但只服务蛋白工程，不构成独立取数能力，仅作索引",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Analyzes and engineers protein glycosylation by scanning canonical N-glycosylation sequons, describing S/T-rich regions, checking curated glycan evidence, and p"
     },
     {
       "dir": "gnomad-database",
@@ -223,7 +250,8 @@
       "cards": [
         "data.variant-annot",
         "data.gwas-eqtl"
-      ]
+      ],
+      "source_excerpt": "Query gnomAD (Genome Aggregation Database) for population allele frequencies, variant constraint scores (pLI, LOEUF), and loss-of-function intolerance. Essentia"
     },
     {
       "dir": "gtex-database",
@@ -232,7 +260,8 @@
       "why": "组织层中位表达与样本数可批量取，须用带版本 GENCODE ID，口径讲得清",
       "cards": [
         "data.expression-reuse"
-      ]
+      ],
+      "source_excerpt": "Query GTEx (Genotype-Tissue Expression) portal for tissue-specific gene expression, eQTLs (expression quantitative trait loci), and sQTLs. Essential for linking"
     },
     {
       "dir": "gwas-database",
@@ -242,7 +271,8 @@
       "cards": [
         "data.gwas-eqtl",
         "data.provenance"
-      ]
+      ],
+      "source_excerpt": "Query NHGRI-EBI GWAS Catalog for SNP-trait associations. Search variants by rs ID, disease/trait, gene, retrieve p-values and summary statistics, for genetic ep"
     },
     {
       "dir": "hmdb-database",
@@ -251,7 +281,8 @@
       "why": "代谢物理化性质、谱图与通路关联齐全，数据集可下载，学术非商业条款写明",
       "cards": [
         "data.metab-omics"
-      ]
+      ],
+      "source_excerpt": "Access Human Metabolome Database (220K+ metabolites). Search by name/ID/structure, retrieve chemical properties, biomarker data, NMR/MS spectra, pathways, for m"
     },
     {
       "dir": "interpro-database",
@@ -260,7 +291,8 @@
       "why": "结构域、家族与位点条目可取并映射 GO，批量与按分类学检索都支持",
       "cards": [
         "data.protein-structure"
-      ]
+      ],
+      "source_excerpt": "Query InterPro for protein family, domain, and functional site annotations. Integrates Pfam, PANTHER, PRINTS, SMART, SUPERFAMILY, and 11 other member databases."
     },
     {
       "dir": "jaspar-database",
@@ -269,7 +301,8 @@
       "why": "转录因子矩阵可取可扫双链，能评估变异对结合的影响，作调控区注释补强",
       "cards": [
         "data.variant-annot"
-      ]
+      ],
+      "source_excerpt": "Query JASPAR for transcription factor binding site (TFBS) profiles (PWMs/PFMs). Search by TF name, species, or class; scan DNA sequences for TF binding sites; c"
     },
     {
       "dir": "kegg-database",
@@ -278,14 +311,16 @@
       "why": "通路图与成员表直观，conv 可换多种标识符，仅限学术用途须在取数阶段声明",
       "cards": [
         "data.pathway-ppi"
-      ]
+      ],
+      "source_excerpt": "Direct REST API access to KEGG (academic use only). Pathway analysis, gene-pathway mapping, metabolic pathways, drug interactions, ID conversion. For Python wor"
     },
     {
       "dir": "latchbio-integration",
       "name": "latchbio-integration",
       "verdict": "deprecated",
       "why": "需 latch login 账号凭据并把工作流部署到平台，数据经第三方，与本地处理闸门冲突",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Builds, registers, debugs, and operates bioinformatics workflows on Latch using the Python SDK, CLI, Latch Data and Registry, Nextflow, Snakemake, programmatic"
     },
     {
       "dir": "metabolomics-workbench-database",
@@ -294,28 +329,32 @@
       "why": "研究级数据按编号直取，RefMet 提供命名标准化，跨研究合并全靠这一层",
       "cards": [
         "data.metab-omics"
-      ]
+      ],
+      "source_excerpt": "Access NIH Metabolomics Workbench via REST API (4,200+ studies). Query metabolites, RefMet nomenclature, MS/NMR data, m/z searches, study metadata, for metabolo"
     },
     {
       "dir": "ncats-arax",
       "name": "ncats-arax",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 ncats-arax：Queries the NCATS Translator ARAX produc",
+      "cards": [],
+      "source_excerpt": "Queries the NCATS Translator ARAX production API for bounded, typed, provenance-rich one-hop and endpoint-pinned two-hop biomedical knowledge-graph relationship"
     },
     {
       "dir": "onekgpd",
       "name": "onekgpd",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 onekgpd：Query the 1000 Genomes Project dataset f",
+      "cards": [],
+      "source_excerpt": "Query the 1000 Genomes Project dataset for population allele frequencies, variant genotypes and sample ancestry, and relate them to gnomAD-style population comp"
     },
     {
       "dir": "ontology-term-resolution",
       "name": "ontology-term-resolution",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 ontology-term-resolution：Resolves free-text scientific labels to",
+      "cards": [],
+      "source_excerpt": "Resolves free-text scientific labels to ontology term IDs and validates existing CURIEs against the EBI Ontology Lookup Service (OLS4). Also looks up prefixes i"
     },
     {
       "dir": "opentargets-database",
@@ -324,14 +363,16 @@
       "why": "靶点与疾病实体检索一次拿 ENSG 与 EFO，证据分层汇总，可判靶点证据强度",
       "cards": [
         "data.expression-reuse"
-      ]
+      ],
+      "source_excerpt": "Query Open Targets Platform for target-disease associations, drug target discovery, tractability/safety data, genetics/omics evidence, known drugs, for therapeu"
     },
     {
       "dir": "pathogen-variant-surveillance",
       "name": "pathogen-variant-surveillance",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 pathogen-variant-surveillance：Queries public GenSpectrum LAPIS data fo",
+      "cards": [],
+      "source_excerpt": "Queries public GenSpectrum LAPIS data for pathogen genomic surveillance, current lineage nomenclature, weekly sequence proportions, reporting delays, and descri"
     },
     {
       "dir": "pdb-database",
@@ -340,14 +381,16 @@
       "why": "文本与属性查询接口可用，可按物种与方法筛结构，旧接口弃用需换新包",
       "cards": [
         "data.protein-structure"
-      ]
+      ],
+      "source_excerpt": "Access RCSB PDB for 3D protein/nucleic acid structures. Search by text/sequence/structure, download coordinates (PDB/mmCIF), retrieve metadata, for structural b"
     },
     {
       "dir": "primekg",
       "name": "primekg",
       "verdict": "index-only",
-      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数",
-      "cards": []
+      "why": "数据库取数与字段说明，未列为能力卡成员；按需直读取数端点与参数；本条 primekg：Queries a pinned Precision Medicine Know",
+      "cards": [],
+      "source_excerpt": "Queries a pinned Precision Medicine Knowledge Graph (PrimeKG) CSV for typed gene, drug, disease, and phenotype nodes, direct associations, disease context, and"
     },
     {
       "dir": "pubchem-database",
@@ -356,7 +399,8 @@
       "why": "名称、CID、SMILES 三向检索，性质、结构与活性注释齐全，是小分子取数主入口",
       "cards": [
         "data.chem-target"
-      ]
+      ],
+      "source_excerpt": "Query PubChem via PUG-REST API/PubChemPy (110M+ compounds). Search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for c"
     },
     {
       "dir": "r-pharmacology-singlecell-mr",
@@ -366,7 +410,8 @@
       "cards": [
         "data.gene-idmap",
         "data.gwas-eqtl"
-      ]
+      ],
+      "source_excerpt": "网络药理学与单细胞测序 R 语言实战技能。覆盖中药/药物成分-靶点网络构建与通路富集（KEGG/GO，clusterProfiler + org.Hs.eg.db + bitr 映射 + 气泡图/Facet 条形图 + 基因-通路表构建）、STRING 蛋白互作与交集、药靶孟德尔随机化（IL6 等炎症靶点 → 疾病结局"
     },
     {
       "dir": "reactome-database",
@@ -375,14 +420,19 @@
       "why": "通路层级与反应级细节完整，版本端点可查，旧 Python 封装停更需直调 REST",
       "cards": [
         "data.pathway-ppi"
-      ]
+      ],
+      "source_excerpt": "Query Reactome REST API for pathway analysis, enrichment, gene-pathway mapping, disease pathways, molecular interactions, expression analysis, for systems biolo"
     },
     {
-      "dir": "scientific-thinking-biology__skillhub",
+      "dir": "scientific-thinking-biology",
       "name": "scientific-thinking-biology",
       "verdict": "index-only",
       "why": "被 figures 域能力卡引用（见该域账本），本域不重复列卡",
-      "cards": []
+      "cards": [],
+      "source_excerpt": "Use when interpreting biological research findings, evaluating life science evidence, analyzing molecular or cellular mechanisms, comparing competing biological",
+      "borrowedBy": [
+        "figures.mechanism"
+      ]
     },
     {
       "dir": "string-database",
@@ -392,7 +442,8 @@
       "cards": [
         "data.pathway-ppi",
         "data.provenance"
-      ]
+      ],
+      "source_excerpt": "Query STRING API for protein-protein interactions (59M proteins, 20B interactions). Network analysis, GO/KEGG enrichment, interaction discovery, 5000+ species,"
     },
     {
       "dir": "uniprot-database",
@@ -401,7 +452,8 @@
       "why": "蛋白主记录、ID mapping 与 FASTA 可取，查询语法丰富，是跨库映射的枢纽",
       "cards": [
         "data.gene-idmap"
-      ]
+      ],
+      "source_excerpt": "Direct REST API access to UniProt. Protein searches, FASTA retrieval, ID mapping, Swiss-Prot/TrEMBL. For Python workflows with multiple databases, prefer bioser"
     },
     {
       "dir": "zinc-database",
@@ -410,7 +462,8 @@
       "why": "按编号或 SMILES 取可购化合物与三维结构，tranche 标明可购层级，适合对接库准备",
       "cards": [
         "data.chem-target"
-      ]
+      ],
+      "source_excerpt": "Access ZINC (230M+ purchasable compounds). Search by ZINC ID/SMILES, similarity searches, 3D-ready structures for docking, analog discovery, for virtual screeni"
     }
   ]
 }

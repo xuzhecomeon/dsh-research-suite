@@ -2,7 +2,7 @@
   "domain": "format",
   "label": "投稿格式、参考文献排版与交付",
   "skill": "research-format",
-  "version": "4.0.0",
+  "version": "4.2.0",
   "summary": "把「要引什么」变成「能投出去的样子」：题录按国标或目标期刊样式排成参考文献表，正文编号与文末表双向对齐且中文语境一律上标，文献管理软件能桥接就桥接不能桥接就给可直接粘贴的文本，图表题注按刊约核查，正文排成 docx 或 pdf 终稿，投稿包材料齐备并逐项对表。本域只做排版权式与交付形态，不判断文献真假、不补检索、不决定研究内容；不给影响因子、审稿周期与录用率数字，也不假定用户装了什么软件。",
   "capabilities": [
     {
@@ -196,7 +196,12 @@
         "paper-reference-formatter",
         "qinyan-citation",
         "citation-manager"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.intext-cite",
@@ -356,7 +361,12 @@
         "scholar-citation",
         "chinese-medical-paper-writer",
         "find-paper-references"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.ref-bridge",
@@ -515,7 +525,12 @@
         "format-references-zotero",
         "format-references-endnote",
         "pyzotero"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.cite-bind",
@@ -668,7 +683,12 @@
         "citation-management",
         "pubmed-database",
         "aris-citation-crosscheck"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.figtable",
@@ -828,7 +848,12 @@
         "venue-templates",
         "chinese-medical-paper-writer",
         "scientific-visualization"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.typeset",
@@ -1007,7 +1032,12 @@
       "kb": [
         "nature-paper2word",
         "liteparse"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.pdf-pipeline",
@@ -1168,7 +1198,12 @@
         "pdf",
         "pdfkit-py",
         "liteparse"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.doc-audit",
@@ -1360,7 +1395,12 @@
         "liteparse",
         "paper-ct-scan",
         "review-paper-checks"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.submission-package",
@@ -1520,7 +1560,12 @@
         "scholar-journal",
         "cover-letter",
         "chinese-medical-paper-writer"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.journal-fit",
@@ -1680,7 +1725,12 @@
         "scholar-journal",
         "venue-templates",
         "cover-letter"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     },
     {
       "id": "format.final-delivery",
@@ -1765,6 +1815,24 @@
             "导出前后各跑一次质量闸，不靠肉眼验收",
             "版式参数写成声明式清单再编译"
           ]
+        },
+        {
+          "skill": "iso-standards-readiness",
+          "verdict": "补强",
+          "best_at": [
+            "ISO 13485/14971/17025 就绪证据",
+            "管理体系文件的结构化审查",
+            "实验室能力认可材料清单"
+          ],
+          "limits": [
+            "不代替认证机构审核",
+            "只覆盖这三项标准",
+            "不涉及临床数据合规"
+          ],
+          "take": [
+            "就绪证据清单模板",
+            "审查结论要落到条款号"
+          ]
         }
       ],
       "protocol": [
@@ -1841,7 +1909,12 @@
         "docx",
         "latex-output",
         "aris-paper-compile"
-      ]
+      ],
+      "runbook": {
+        "code": null,
+        "template": null,
+        "check": "research_output_check"
+      }
     }
   ]
 }
