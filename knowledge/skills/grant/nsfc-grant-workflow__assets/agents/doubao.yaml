@@ -1,0 +1,7 @@
+interface:
+  display_name: "国自然标书全流程"
+  short_description: "国自然标书撰写、技术路线图、文献与本子把脉审阅全流程"
+  default_prompt: "使用 $nsfc-grant-workflow 帮我完成国自然标书：先做政策核对，再按选题论证、章节写作、图表、诊断审阅推进"
+
+policy:
+  allow_implicit_invocation: true

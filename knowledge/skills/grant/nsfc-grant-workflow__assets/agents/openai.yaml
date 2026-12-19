@@ -1,0 +1,4 @@
+interface:
+  display_name: "国自然标书全流程"
+  short_description: "End-to-end NSFC grant proposal workflow: policy gate, argument, writing, figures, literature and audit"
+  default_prompt: "Use $nsfc-grant-workflow to work on my NSFC grant proposal end to end: policy check, topic and argument, section briefs, figures, literature, and a benzi audit."

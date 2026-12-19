@@ -3,13 +3,13 @@
 [![npm](https://img.shields.io/npm/v/dsh-research-suite.svg)](https://www.npmjs.com/package/dsh-research-suite)
 [![license](https://img.shields.io/npm/l/dsh-research-suite.svg)](LICENSE)
 
-A DeepSeek Harness (DSH) plugin for the full clinical-research workflow — manuscript writing, language polishing, figures, statistics, research ideation, peer review, slides, literature search and journal formatting. It ships a routing layer that **suggests** the best research workflow for a request — and the model keeps the final call. No UI, no manual skill picking, but no silent hijacking either (see [How auto-routing works](#how-auto-routing-works)).
+A DeepSeek Harness (DSH) plugin for the full clinical-research workflow — manuscript writing, language polishing, figures, statistics, research ideation, peer review, slides, literature search and journal formatting and NSFC grant-proposal workflows. It ships a routing layer that **suggests** the best research workflow for a request — and the model keeps the final call. No UI, no manual skill picking, but no silent hijacking either (see [How auto-routing works](#how-auto-routing-works)).
 
 > 中文完整说明见 **[README.zh-CN.md](README.zh-CN.md)**（内容更全，含配置项、目录结构、占位符清单）。
 
-- Package: `dsh-research-suite` · Version: `4.0.0` · License: MIT (code) / third-party corpus disclosed · DSH tested: `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.3`
-- Requires Node `^22.19.0 || >=24.0.0`, DSH `>=0.2.0-0 <0.3.0`
-- **Self-contained: all 570 source skill documents plus their bundled `references/scripts/templates` assets ship inside the package; nothing is read from any external skill directory at runtime.**
+- Package: `dsh-research-suite` · Version: `4.3.1` · License: MIT (code) / third-party corpus disclosed · DSH tested: `0.2.0-rc.2`, `0.3.0-rc.1`, `0.3.0-rc.4`
+- Requires Node `^22.19.0 || >=24.0.0`; tested with DSH 0.2.x / 0.3.x (no `engines.dsh` pin, see `docs/PUBLISH.md`)
+- **Self-contained: all 577 source skill documents plus their bundled `references/scripts/templates` assets ship inside the package; nothing is read from any external skill directory at runtime.**
 
 ## Why capability cards instead of a skill router
 
@@ -17,7 +17,7 @@ The hard part of research work is not a lack of skills — it is that three to e
 
 Instead, each **capability card** takes every competing skill in its group, records `best_at` (what it is best at), `limits` (what it explicitly cannot do) and `take` (the concrete rules, thresholds and templates lifted from it), then fuses them into one executable **protocol**. Every protocol step says which skill it comes from and why. The acceptance rule is strict: *after reading one capability card you can finish the job without opening any original skill document.*
 
-The 570 source documents (and the 3,337 asset files they bring along) remain bundled as a deep-reading layer — for checking details, not for improvising.
+The 577 source documents (and the 3,394 asset files they bring along) remain bundled as a deep-reading layer — for checking details, not for improvising.
 
 ## How auto-routing works
 
@@ -35,10 +35,21 @@ No UI, no buttons. Three pieces:
 | `none` | looks non-research, or an explicit run request | do not stage a research workflow (run requests go to `research_run`) |
 
 Thresholds live in `data/match-rules.json` (`policy.accept.score=33`, `marginRatio=1.05`, `ask.score=22`) and are re-measurable with `node scripts/eval-match.mjs`.
-2. **11 skills** (`skills/`): one entry skill plus ten domain SOPs (writing / polish / figures / stats / ideation / review / slides / literature / format / data). Their `content` is inlined **at registration time** — passing a lazy `load()` hook fails DSH's runtime validation and silently drops every skill (the exact failure mode of v1).
-3. **16 tools (9 query + 7 execution/verification/generation/memory/paper-workshop)** for capability lookup, searching the 551-document catalog, deep reading (including skill-bundled assets), standards, and mechanical self-checks.
+2. **12 skills** (`skills/`): one entry skill plus eleven domain SOPs (writing / polish / figures / stats / ideation / review / slides / literature / format / data / grant). Their `content` is inlined **at registration time** — passing a lazy `load()` hook fails DSH's runtime validation and silently drops every skill (the exact failure mode of v1).
+3. **16 tools (9 query + 7 execution/verification/generation/memory/paper-workshop)** for capability lookup, searching the 577-document catalog, deep reading (including skill-bundled assets), standards, and mechanical self-checks.
 
 When `research_playbook` finds no match, the policy falls back to `research_catalog` + `research_kb_read` rather than refusing the task.
+
+## Stepwise routing (v4.3.1)
+
+The model does **not** read the whole plugin, all SOPs or all 577 source skills up front. It runs a small loop:
+
+1. **Recognise the need** — call `research_playbook(task="<user words>", domain=optional, stage=optional)`. By default it returns **one** current card (`limit` 2–5 expands candidates).
+2. **Work on one card** — follow only the returned capability card's protocol and gates.
+3. **Move to the next step** — use the `【步骤导航】` appended by the tool (it now carries the workflow id, e.g. `stage="nsfc-grant 阶段4 技术路线图"`), then call `research_playbook` again for the next card. Ambiguous bare stage numbers return a candidate list instead of guessing; the NSFC `W` workspace stage is a parallel on-demand entry, never a mandatory next step after stage 8.
+4. **Cross-domain handoff** — when a step moves to another domain (e.g. grant → literature → figures), switch domain and fetch only that card.
+
+`data/step-routes.json` defines seven workflows (NSFC grant, paper writing, systematic review, stats analysis, figures, review/rebuttal, slides); `knowledge/ROUTING.md` is the generated overview of all 577 source skills, 117 cards and step routes — read it only when an overview is needed.
 
 ## Domains
 
@@ -54,23 +65,24 @@ When `research_playbook` finds no match, the policy falls back to `research_cata
 | `literature` | 39 | search strings, screening, close reading, evidence tables, recall/precision |
 | `format` | 43 | journal formatting, references, figure/table specs, submission package |
 | `data` | 50 | databases and omics data: GEO / TCGA / dbGaP / genotype and variant databases, omics retrieval and curation |
-| **Total** | **570** | **107** capability cards across the ten domains |
+| `grant` | 7 | NSFC grant proposals: policy gate, topic, evidence blueprint, section writing, figures, literature, benzi audit, revision, submission |
+| **Total** | **577** | **117** capability cards across the eleven domains |
 
 `toolbox` is an additional index-only bucket of 181 utility skills: it feeds `research_catalog` and `research_kb_read`, and deliberately has **no capability cards** — a tool is a means, not a task a user asks for.
 
-Every one of the 570 source skills has a recorded verdict in `data/ledger/<domain>.json` (`fused` — and which cards it feeds / `index-only` / `deprecated` / `out-of-scope`), so the "all studied, best only" claim is auditable: `node scripts/verify-ledger.mjs all` re-checks coverage and that every `fused` skill is actually a member of the card it claims. Beyond the text, **skill-bundled assets ship too**: 333 skills contribute 3,337 files (~33.85 MB) of `references/`, `scripts/` and `templates/` under `knowledge/skills/<domain>/<slug>__assets/`; `research_kb_read(name, asset='scripts/plot.py')` reads them (omitting `asset` lists what the skill ships with). Nine reference standards live in `references/`.
+Every one of the 577 source skills has a recorded verdict in `data/ledger/<domain>.json` (`fused` — and which cards it feeds / `index-only` / `deprecated` / `out-of-scope`), so the "all studied, best only" claim is auditable: `node scripts/verify-ledger.mjs all` re-checks coverage and that every `fused` skill is actually a member of the card it claims. Beyond the text, **skill-bundled assets ship too**: 338 skills contribute 3,394 files (~34.23 MB) of `references/`, `scripts/` and `templates/` under `knowledge/skills/<domain>/<slug>__assets/`; `research_kb_read(name, asset='scripts/plot.py')` reads them (omitting `asset` lists what the skill ships with). Seven reference standards live in `references/`.
 
 ## Tools
 
 | Tool | Purpose |
 |---|---|
-| `research_playbook` | **The only entry point.** Pass the user's own words; returns the 1–3 best-matching capability cards with protocol, gates, deliverables and suggested deep reads |
+| `research_playbook` | **The only entry point.** Pass the user's own words (or `stage`) and it returns the best-matching capability card by default (`limit` up to 5) with protocol, gates, deliverables, suggested deep reads and step navigation (what to pick next) |
 | `research_capability` | Expand a full capability card (member comparison, protocol, decisions, gates, outputs, kb) by `id` or by `domain` |
-| `research_catalog` | Search the 551-document catalog by name/description keywords (the 181 `toolbox` skills included), optionally filtered by domain; each hit reports how many bundled assets it carries |
+| `research_catalog` | Search the 577-document catalog by name/description keywords (the 181 `toolbox` skills included), optionally filtered by domain; each hit reports how many bundled assets it carries |
 | `research_kb_read` | Read one skill document or `INDEX.md`/`FUSION.md`; the `asset` parameter reads a skill-bundled file such as `scripts/plot.py` or `references/*.md` (omitting it lists the skill's assets); paging and path-escape rejection included |
-| `research_standard` | List or read the nine reference standards in `references/` |
+| `research_standard` | List or read the seven reference standards in `references/` |
 | `research_gate` | Gate and mechanical self-check: `section` = `all` / `data` / `selfcheck` / `mutex` / `forbidden` / `hard` / `handoffs`; `text` checks fullwidth punctuation, superscript citation numbers, AI-cliché phrases and absolute wording |
-| `research_suite_status` | Load self-check: version, per-domain capability counts, 551-entry catalog completeness, asset statistics, references, package root |
+| `research_suite_status` | Load self-check: version, per-domain capability counts, 577-entry catalog completeness, asset statistics, references, package root |
 | `research_run` | **actually executes** an R or Python script and returns stdout/stderr plus produced files; **on by default since v4**, but every call is two-stage: preview first, then `confirm:true` with the matching `previewHash` (see Security below) | `kind` (r/python) + `code`, optional `workdir` / `confirm` / `previewHash` / `timeoutMs` / `allowPhi` |
 | `research_data_check` | **mechanical half of the six data gates**: rows/cols, missing rate, constant columns, duplicate IDs, impossible values, EPV<10 | `file`, optional `outcome` / `predictors` |
 | `research_output_check` | **deliverable audit**: real PNG DPI, PDF pages and text layer, DOCX/XLSX structure, CSV rows, MD word count | `files` |
@@ -83,16 +95,16 @@ Every one of the 570 source skills has a recorded verdict in `data/ledger/<domai
 
 ## Install
 
-Published on npm as [dsh-research-suite](https://www.npmjs.com/package/dsh-research-suite) — this release is **4.1.0**; until it is published, npm still serves the previous release, so install the local package by absolute path (see below).
+Published on npm as [dsh-research-suite](https://www.npmjs.com/package/dsh-research-suite) — this release is **4.3.1**; until it is published, npm still serves the previous release, so install the local package by absolute path (see below).
 
 ```powershell
 # via plugin_manager (GUI) — recommended
-plugin_manager(action="install_bundle", target="dsh-research-suite@4.1.0")
+plugin_manager(action="install_bundle", target="dsh-research-suite@4.3.1")
 
 # via CLI (Windows)
-dsh.cmd plugin --profile desktop add dsh-research-suite@4.1.0
+dsh.cmd plugin --profile desktop add dsh-research-suite@4.3.1
 # via CLI (POSIX)
-dsh plugin --profile desktop add dsh-research-suite@4.1.0
+dsh plugin --profile desktop add dsh-research-suite@4.3.1
 
 # from a local checkout (plugin development)
 plugin_manager(action="install_bundle", target="<absolute package path>")
@@ -109,7 +121,7 @@ The plugin deliberately **does not export a `Config`**: in v2.0.0 that export (`
 
 | Key | Default | Meaning |
 |---|---|---|
-| `autoTakeover` | `true` | Inject the auto-takeover prompt section; `false` degrades the plugin to "16 tools + 11 skills" without automatic routing |
+| `autoTakeover` | `true` | Inject the auto-takeover prompt section; `false` degrades the plugin to "16 tools + 12 skills" without automatic routing |
 | `sectionOrder` | `650` | Order of the prompt section (after team policy, before tool docs) |
 | `verbose` | `false` | Log warnings when skill/tool/prompt registration fails |
 
@@ -128,7 +140,7 @@ Because there is no exported `Config`, **the DSH settings panel shows no entries
 - [docs/CAPABILITY-SPEC.md](docs/CAPABILITY-SPEC.md) — capability-card content contract
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — modules, data flow, how auto-takeover is implemented, and the v3 knowledge layer & ledger
 - [docs/PUBLISH.md](docs/PUBLISH.md) — npm release, DSH install paths, upgrade/rollback, troubleshooting table
-- [CHANGELOG.md](CHANGELOG.md) — what changed in 4.1.0
+- [CHANGELOG.md](CHANGELOG.md) — what changed in 4.3.1
 - [docs/EVAL.md](docs/EVAL.md) — routing evaluation: snapshot, thresholds, and known limits
 - [docs/SECURITY.md](docs/SECURITY.md) — execution policy, enabling steps, isolation layers, bypass limits
 - [docs/FACTS.md](docs/FACTS.md) — single source of truth for every count in these docs (`npm run docs:sync`)
@@ -136,17 +148,17 @@ Because there is no exported `Config`, **the DSH settings panel shows no entries
 ## Self-checks
 
 ```powershell
-npm run check                     # 全套：selftest + caps + ledger + package + paper/verify/docx/project/security/litsearch + 许可清单 --check + route eval
-npm test                          # scripts/selftest.mjs — fake-ctx load smoke test (73 checks)
+npm run check                     # 全套：selftest + caps + ledger + package + paper/verify/docx/project/security/path-security/litsearch + 许可清单 --check + route eval
+npm test                          # scripts/selftest.mjs — fake-ctx load smoke test (74 checks)
 npm run verify                    # scripts/verify-package.mjs — static release checks
 npm run verify:caps               # scripts/verify-capabilities.mjs all
-node scripts/verify-ledger.mjs all # ledger coverage (11 domains, 570 skills) + fused check
+node scripts/verify-ledger.mjs all # ledger coverage (11 domains, 577 skills) + fused check
 node scripts/eval-match.mjs --set test   # 接管判定 + 卡排序（150 条 held-out）
 node scripts/audit-licenses.mjs   # 语料许可审计 → knowledge/LICENSES.json + docs/LICENSE-AUDIT.md（加 --check 只读复核，已串进 npm run check）
-npm run pack:check                # npm pack --dry-run (~41.8 MB unpacked; knowledge/ included by design)
+npm run pack:check                # npm pack --dry-run (~48.1 MB unpacked; knowledge/ included by design)
 ```
 
-Measured on the v4.1 tree: **4,024 files / 47.24 MB** on disk (`scripts/verify-package.mjs` count); the bulk is `knowledge/` — 570 source documents plus 3,337 bundled asset files.
+Measured on the v4.3 tree: **4,099 files / 48.15 MB** on disk (`scripts/verify-package.mjs` count); the bulk is `knowledge/` — 577 source documents plus 3,394 bundled asset files.
 
 ## Security and execution boundary
 
@@ -159,7 +171,7 @@ The flow is two-stage: **preview (returns `previewHash` + a one-time `consentTok
 - With `cleanup: true` (default) the run directory is deleted after execution. Pass `exportTo` (must resolve inside the cwd) to keep artefacts, or `keep: true` to keep the raw run directory.
 - Once confirmed, scripts run **with your user privileges** inside `<cwd>/.dsh-research/run/<runId>/`. The static scanner enforces package allowlists (separate lists for R and Python), rejects the common network and subprocess APIs, confines writes to relative paths inside that directory, rejects PHI path keywords, scans the header of any referenced data file (`.csv/.tsv/.xlsx/.txt`) for PHI columns (`allowPhi:true` explicitly overrides), and permanently blocks installers. **This is a guardrail, not a sandbox** — real isolation requires a container, a restricted account, or a VM.
 - `research_doi_check` does make network requests: it sends each DOI to `https://api.crossref.org` and nothing else (no manuscript or local file content). No other tool performs network requests.
-- The plugin is self-contained: 570 source skill documents and 3,337 bundled assets ship inside the package; at runtime it reads no external skill directory.
+- The plugin is self-contained: 577 source skill documents and 3,394 bundled assets ship inside the package; at runtime it reads no external skill directory.
 - The entry module never imports `@deepseek-ai/*`: those packages do not resolve from the profile's `node_modules`, and a single import would make the whole plugin fail to load (symptom: "installed, but zero skills"). `scripts/verify-package.mjs` enforces this.
 
 | Tool | Reads files | Writes files | Network | Subprocess | Blast radius |
@@ -180,7 +192,7 @@ An external expert review pointed out that this plugin used to describe its abil
 
 **What it actually does**
 
-1. **Gated task routing** — measured on a held-out set of 150 utterances (68 research / 82 non-research), reproducible with `node scripts/eval-match.mjs --set test`; the tuning set is `--set dev`. This is a snapshot of the current tree, not a validated accuracy claim (the `v5.0.0` columns are this generation's internal codename — release 4.1.0; that run predates the two ScientistTwo corpus entries and has not been re-run):
+1. **Gated task routing** — measured on a held-out set of 150 utterances (68 research / 82 non-research), reproducible with `node scripts/eval-match.mjs --set test`; the tuning set is `--set dev`. This is a snapshot of the current tree, not a validated accuracy claim (the `v5.0.0` columns are this generation's internal codename — release 4.3.1; that run predates the two ScientistTwo corpus entries and has not been re-run):
 
    | Metric | v4.0.0 (test) | v5.0.0 (dev) | v5.0.0 (test) |
    |---|---:|---:|---:|
@@ -210,6 +222,6 @@ An external expert review pointed out that this plugin used to describe its abil
 
 MIT — see [LICENSE](LICENSE).
 
-**Scope note**: MIT covers the plugin itself (`lib/`, `data/`, `skills/`, `references/`, `scripts/`, `docs/` and the index files). The 551 skill texts and 3,243 bundled assets under `knowledge/skills/` come from the author's local skill collection; their rights stay with their original authors and are **not** covered by MIT.
+**Scope note**: MIT covers the plugin itself (`lib/`, `data/`, `skills/`, `references/`, `scripts/`, `docs/` and the index files). The 577 skill texts and 3,394 bundled assets under `knowledge/skills/` come from the author's local skill collection; their rights stay with their original authors and are **not** covered by MIT.
 
-This is not a footnote: an audit found **551 entries, 268 with a licence/source declaration (48.6%), 283 without**. Run `node scripts/audit-licenses.mjs` to regenerate `docs/LICENSE-AUDIT.md` (per-entry list) — before redistributing the corpus, each undeclared entry needs attribution, replacement, or removal. See [docs/THIRD-PARTY-NOTICES.md](docs/THIRD-PARTY-NOTICES.md).
+This is not a footnote: an audit found **577 entries, 268 with a licence/source declaration (48.6%), 283 without**. Run `node scripts/audit-licenses.mjs` to regenerate `docs/LICENSE-AUDIT.md` (per-entry list) — before redistributing the corpus, each undeclared entry needs attribution, replacement, or removal. See [docs/THIRD-PARTY-NOTICES.md](docs/THIRD-PARTY-NOTICES.md).

@@ -2,9 +2,9 @@
 
 **一句话定位**：面向临床科研人员的 DeepSeek Harness（DSH）插件——论文写作、润色、绘图、统计、科研思路、审稿、PPT、文献、格式全流程，装进 DSH 后会在科研任务出现时**主动给出接管建议**（返回 band 作判断依据），没有界面、不需要手动挑技能；但决定权仍在模型，不是静默劫持。
 
-- 包名：`dsh-research-suite`　版本：`4.0.0`　许可证：MIT　实测 DSH：`0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.3`
-- 运行环境：Node `^22.19.0 || >=24.0.0`，DSH `>=0.2.0-0 <0.3.0`
-- **本插件自包含：570 个源技能全文 + 技能自带的 references/scripts/templates 资产随包分发，运行时不读取任何外部技能目录。**
+- 包名：`dsh-research-suite`　版本：`4.3.1`　许可证：MIT　实测 DSH：`0.2.0-rc.2`、`0.3.0-rc.1`、`0.3.0-rc.4`
+- 运行环境：Node `^22.19.0 || >=24.0.0`；DSH 0.2.x / 0.3.x 实测可用（不写 `engines.dsh` 版本门禁，见 `docs/PUBLISH.md`）
+- **本插件自包含：577 个源技能全文 + 技能自带的 references/scripts/templates 资产随包分发，运行时不读取任何外部技能目录。**
 
 ## 它解决什么问题
 
@@ -24,14 +24,25 @@ v2 的答案是**能力卡（capability）**：
 没有 UI、没有按钮、不需要用户点技能。三件事拼起来：
 
 1. **策略段注入**（`lib/prompt.js` + `lib/index.js`）：插件向 DSH 系统提示注入一段名为 `research-suite/policy`、`order: 650` 的策略（"团队策略之后、工具说明之前"），文本由 `buildPolicy(core)` 每次组装系统提示时现算。策略规定：识别到科研诉求 → **先调 `research_playbook`** → 按能力卡协议执行 → 需要细节再深读 → 交付前 `research_gate` 自检。
-2. **11 个技能**（`skills/`）：1 个入口技能 + 10 个域融合 SOP（writing / polish / figures / stats / ideation / review / slides / literature / format / data），注册时**当场内联 `content` 字符串**（不能传 `load()` 之类惰性钩子，否则 DSH 加载期校验不过、技能全丢——这是 v1 的原始故障）。
-3. **16 个工具（9 个查询 + 7 个执行/核验/生成/记忆/论文工坊）**：给模型查询能力卡、检索 570 个源技能、读原文与自带资产、读规范、做机械自检的接口。
+2. **12 个技能**（`skills/`）：1 个入口技能 + 11 个域融合 SOP（writing / polish / figures / stats / ideation / review / slides / literature / format / data / grant），注册时**当场内联 `content` 字符串**（不能传 `load()` 之类惰性钩子，否则 DSH 加载期校验不过、技能全丢——这是 v1 的原始故障）。
+3. **16 个工具（9 个查询 + 7 个执行/核验/生成/记忆/论文工坊）**：给模型查询能力卡、检索 577 个源技能、读原文与自带资产、读规范、做机械自检的接口。
 
-`research_playbook` 没命中时（任务超出覆盖范围），策略回退到 `research_catalog` 在 570 个源技能里检索再直读原文——**不拒答**。
+`research_playbook` 没命中时（任务超出覆盖范围），策略回退到 `research_catalog` 在 577 个源技能里检索再直读原文——**不拒答**。
 
 技术细节见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §五、§六。
 
-## 10 个能力域
+## v4.3.1 运行逻辑（先识别需求，按步骤选卡）
+
+模型**不预读整包、全部 SOP 或全部源技能**，而是按下面的小循环工作：
+
+1. **识别需求**：先把用户这句话传给 `research_playbook(task="<用户原话>", domain=可选, stage=可选)`。
+2. **只做当前卡**：默认只返回最匹配的 1 张能力卡（可用 `limit` 展开候选），只执行该卡的融合协议、判据与交付物。
+3. **按导航走下一步**：工具会自动附上【步骤导航·下一步再按需选卡】（带流程 id 与阶段名，如 `stage="nsfc-grant 阶段4 技术路线图"`）；只写重号阶段（如“阶段4”）会列候选而不是猜流程；W 是按需并行入口，不是阶段 8 后的必经下一步。完成当前步后，再用 `stage` 或下一步诉求调 `research_playbook` 取下一张卡。
+4. **跨域交接**：例如国自然标书从选题→证据链→章节→路线图→文献→审本子→送审，走到哪一步才取哪张卡；交付前用 `research_gate` 复核。
+
+`data/step-routes.json` 内置 7 条流程（国自然、论文写作、系统综述、统计分析、图表制作、审稿回复、幻灯汇报）。`knowledge/ROUTING.md` 是 577 条源技能、117 张能力卡与步骤导航的总览，只在实际需要全貌时用 `research_kb_read` 分段查看。
+
+## 11 个能力域
 
 | 域 | 源技能 | 覆盖什么 |
 |---|---:|---|
@@ -45,27 +56,28 @@ v2 的答案是**能力卡（capability）**：
 | `literature` | 39 | 检索式、筛选、精读、证据表、查全查准 |
 | `format` | 43 | 投稿格式、参考文献、图表规范、投稿包 |
 | `data` | 50 | 数据库与组学数据：GEO / TCGA / dbGaP / 基因型与变异库检索、组学数据获取与整理 |
-| **合计** | **570** | 10 个能力域共 **107** 张能力卡 |
+| `grant` | 7 | 国自然基金标书：政策门控、选题、证据链、章节写作、路线图、文献引用、本子审阅、修回、送审 |
+| **合计** | **577** | 11 个能力域共 **117** 张能力卡 |
 
 另有 `toolbox` 域（181 个工具类技能的索引桶）：**只进 `research_catalog` 检索与 `research_kb_read` 深读，不产能力卡**——工具是手段，不是"用户要办的一件事"。
 
-570 个源技能**全部逐条判定过**：每一条都在 `data/ledger/<domain>.json` 里留了判定（`fused` 融进哪张卡的哪一步 / `index-only` 仅编目 / `deprecated` 明确不用 / `out-of-scope` 不属于科研），理由可查，`node scripts/verify-ledger.mjs all` 机械核对覆盖度与"融进去了却不在卡里"。
+577 个源技能**全部逐条判定过**：每一条都在 `data/ledger/<domain>.json` 里留了判定（`fused` 融进哪张卡的哪一步 / `index-only` 仅编目 / `deprecated` 明确不用 / `out-of-scope` 不属于科研），理由可查，`node scripts/verify-ledger.mjs all` 机械核对覆盖度与"融进去了却不在卡里"。
 
-除正文外，**技能自带资产随包**：331 个技能带来 3,243 个文件（约 28.5 MB）的 `references/`、`scripts/`、`templates/`，放在 `knowledge/skills/<域>/<slug>__assets/`。模型可用 `research_kb_read(name, asset='scripts/plot.py')` 直接读这些资产（不给 `asset` 时列出该技能带了哪些资产）。
+除正文外，**技能自带资产随包**：338 个技能带来 3,394 个文件（约 34.23 MB）的 `references/`、`scripts/`、`templates/`，放在 `knowledge/skills/<域>/<slug>__assets/`。模型可用 `research_kb_read(name, asset='scripts/plot.py')` 直接读这些资产（不给 `asset` 时列出该技能带了哪些资产）。
 
-另有 9 份规范文档在 `references/`：中华医学会格式、中文语言风格与好句语料库、Elsevier 英文语言标准、论文类型风格档案、标书硬性规则与 AI 痕迹、IMA 知识库清单、IMA 知识库蒸馏任务书、科研技能索引、科研技能自动调用工作流。
+另有 7 份规范文档在 `references/`：中华医学会格式、中文语言风格与好句语料库、Elsevier 英文语言标准、论文类型风格档案、标书硬性规则与 AI 痕迹、IMA 知识库清单、IMA 知识库蒸馏任务书。
 
 ## 16 个工具
 
 | 工具 | 作用 | 调用方式 |
 |---|---|---|
-| `research_playbook` | **唯一入口**。传用户原话，返回最匹配的 1～3 张能力卡 + 融合协议 + 判据 + 交付物 + 建议深读 | 传 `task`（用户原话） |
+| `research_playbook` | **唯一入口**。传用户原话，默认返回最匹配的 1 张能力卡（`limit` 可展开 2～5 张）+ 融合协议 + 判据 + 交付物 + 建议深读 + 步骤导航 | 传 `task`（用户原话），已知阶段可传 `stage` |
 | `research_capability` | 展开完整能力卡：成员对比表（best_at/limits/take）、protocol、decide、gates、outputs、kb | 按能力卡 `id` 或按 `domain` |
-| `research_catalog` | 在 570 个源技能里检索（名称/描述关键词，可加域过滤；`toolbox` 的 181 个工具类技能也在内），每条附带它收了几个资产 | 传关键词，可选加域过滤 |
+| `research_catalog` | 在 577 个源技能里检索（名称/描述关键词，可加域过滤；`toolbox` 的 181 个工具类技能也在内），每条附带它收了几个资产 | 传关键词，可选加域过滤 |
 | `research_kb_read` | 读单个技能原文或 `INDEX.md`/`FUSION.md`；新增 `asset` 参数可读技能自带的 `scripts/plot.py`、`references/*.md` 等资产，不给 `asset` 时列出该技能附带哪些资产；支持分段，越界路径拒绝 | 传技能名，可选 `asset` / `offset` / `limit` |
-| `research_standard` | 读 `references/` 下 9 份规范（列表或全文） | 传文件名；省略则列出 9 份 |
+| `research_standard` | 读 `references/` 下 7 份规范（列表或全文） | 传文件名；省略则列出 7 份 |
 | `research_gate` | 门禁与机械自检：`section` 取 `all` / `data` / `selfcheck` / `mutex` / `forbidden` / `hard` / `handoffs`；`text` 检查标点、引用上标、AI 套话、绝对化措辞 | 传 `section` 或 `text` |
-| `research_suite_status` | 装载自检：版本、10 域能力卡数量、551 索引完整性、资产收录统计、references 齐备性、包根路径 | 无参数 |
+| `research_suite_status` | 装载自检：版本、11 域能力卡数量、577 索引完整性、资产收录统计、references 齐备性、包根路径 | 无参数 |
 | `research_run` | **真执行**：把 R 或 Python 脚本写进临时目录并真的跑（Rscript / 本机 Python），返回 stdout/stderr 与产出文件清单；禁 install/rm 类破坏性命令，工作目录限 cwd 或临时目录 | 传 `kind`(r/python) + `code`，可选 `workdir` / `timeoutMs` |
 | `research_data_check` | **数据六道闸门的机械部分**：读 CSV/TSV，报行列、缺失率、常量列、ID 重复、不可能值（年龄越界/负数/百分比>100）、EPV<10 | 传 `file`，可选 `outcome` / `predictors` |
 | `research_output_check` | **交付物核验**：PNG 实测 DPI（<300 提醒）、PDF 页数与文本层、DOCX/XLSX 结构、CSV 行数、MD 字数 | 传 `files` |
@@ -80,16 +92,16 @@ v2 的答案是**能力卡（capability）**：
 
 完整发布与排障看 [docs/PUBLISH.md](docs/PUBLISH.md)，这里只列最短路径。
 
-**A. 从 npm 装（最省事，本版为 4.1.0；发布前 npm 上仍是上一版，请改用 B 的本地目录安装）**
+**A. 从 npm 装（最省事，本版为 4.3.1；发布前 npm 上仍是上一版，请改用 B 的本地目录安装）**
 
 ```
-plugin_manager(action="install_bundle", target="dsh-research-suite@4.1.0")
+plugin_manager(action="install_bundle", target="dsh-research-suite@4.3.1")
 ```
 
 等价 CLI：
 
 ```powershell
-dsh.cmd plugin --profile desktop add dsh-research-suite@4.1.0
+dsh.cmd plugin --profile desktop add dsh-research-suite@4.3.1
 ```
 
 **B. 从本地目录装（改源码调试时用）**
@@ -106,7 +118,7 @@ dsh.cmd plugin --profile desktop add github:xuzhecomeon/dsh-research-suite
 
 装完**必须完全退出 DSH Desktop 再启动**（不是关窗口，是退出进程）——loader 只在启动时读补丁层 `cordis.patch.yml`。
 
-验收：让模型调 `research_suite_status`，返回版本、10 域能力卡数量、551 索引完整性、资产收录统计、`references/` 齐备性、包根路径。16 个工具都在、技能计数正确，才算装好。
+验收：让模型调 `research_suite_status`，返回版本、11 域能力卡数量、577 索引完整性、资产收录统计、`references/` 齐备性、包根路径。16 个工具都在、技能计数正确，才算装好。
 
 ## 配置项
 
@@ -114,7 +126,7 @@ dsh.cmd plugin --profile desktop add github:xuzhecomeon/dsh-research-suite
 
 | 键 | 默认 | 作用 |
 |---|---|---|
-| `autoTakeover` | `true` | 是否注入「科研任务自动接管」策略段。设 `false` 后插件退化为"装了 16 个工具 + 11 个技能"，不再自动接管 |
+| `autoTakeover` | `true` | 是否注入「科研任务自动接管」策略段。设 `false` 后插件退化为"装了 16 个工具 + 12 个技能"，不再自动接管 |
 | `sectionOrder` | `650` | 策略段在系统提示里的排序值。默认落在"团队策略之后、工具说明之前"；需要与其它插件抢位置时改它（合法区间 100–5000，非整数或越界会被配置校验拒绝） |
 | `verbose` | `false` | `true` 时把注册/注入失败（技能注册失败、tools 服务缺失、systemPrompt 缺失）写成 warn 日志，排查期必开 |
 
@@ -173,16 +185,17 @@ dsh-research-suite/
 │   ├── tools.js            #   16 个工具
 │   └── prompt.js           #   「科研任务自动接管」段文本（buildPolicy）
 ├── data/
-│   ├── capabilities/*.json # 10 个域的能力卡（机器可读契约）
+│   ├── step-routes.json    # 7 条科研流程的步骤导航（阶段→能力卡→下一步）
+│   ├── capabilities/*.json # 11 个域的能力卡（机器可读契约）
 │   ├── capabilities/*.notes.md  # 可选：挖掘记录
-│   ├── ledger/*.json       # 570 个源技能的逐条判定账本（fused/index-only/deprecated/out-of-scope）
+│   ├── ledger/*.json       # 577 个源技能的逐条判定账本（fused/index-only/deprecated/out-of-scope）
 │   └── gates.json          # 门禁、自检、互斥、禁用、硬规则、交接
-├── skills/                 # 11 个技能：1 个入口（research-suite）+ 10 个域 SOP
+├── skills/                 # 12 个技能：1 个入口（research-suite）+ 11 个域 SOP
 │   └── research-<domain>.md
-├── knowledge/              # 570 个源技能：catalog.json + INDEX.md + FUSION.md + stats.json + skills/<域>/*.md
+├── knowledge/              # 577 个源技能：catalog.json + INDEX.md + ROUTING.md + FUSION.md + stats.json + skills/<域>/*.md
 │   └── skills/<域>/<slug>.md
-│       └── <slug>__assets/ # 技能自带的 references/scripts/templates（331 个技能、3,243 个文件）
-├── references/             # 9 份规范（01–09）
+│       └── <slug>__assets/ # 技能自带的 references/scripts/templates（338 个技能、3,394 个文件）
+├── references/             # 7 份规范（01–07）
 ├── scripts/
 │   ├── verify-capabilities.mjs   # 能力卡契约校验
 │   ├── verify-ledger.mjs         # 判定账本校验（覆盖度 + fused 可核）
@@ -206,15 +219,16 @@ dsh-research-suite/
 npm test                          # node scripts/selftest.mjs（假 ctx 加载期 smoke test）
 npm run verify                    # node scripts/verify-package.mjs（发布静态校验）
 npm run verify:caps               # node scripts/verify-capabilities.mjs all（能力卡契约）
-node scripts/verify-ledger.mjs all  # 判定账本（11 域 570 条覆盖 + fused 可核）
+node scripts/verify-ledger.mjs all  # 判定账本（11 域 577 条覆盖 + fused 可核）
 npm run test:security             # node scripts/test-security.mjs（research_paper root 越界 / 符号链接穿越，8 项）
+npm run test:path-security        # 执行根 / 导出目录防符号链接与 Windows 联接点逃逸（真实执行 Python）
 npm run audit:licenses:check      # 许可清单只读复核（与 knowledge/LICENSES.json 不一致即失败）
-npm run pack:check                # npm pack --dry-run（看真实发布清单：v4.1 解包约 47.2 MB 量级）
+npm run pack:check                # npm pack --dry-run（看真实发布清单：v4.3 解包约 48.1 MB 量级）
 ```
 
-以上校验都必须 exit 0；`npm run check` 把它们串成一条（另含 test-security、test-gate、check-conflicts、eval 门槛、许可清单 `--check` 与宿主兼容验证）。**本发行包不含 `.github/workflows/ci.yml`**——仓库若要 CI，请自行加一份跑 `npm run check` 的 workflow；npm 发布请手动 `npm publish`，本包不预设 `NPM_TOKEN`，打 tag 也不会自动发布。
+以上校验都必须 exit 0；`npm run check` 把它们串成一条（另含 test-security、test-path-security、test-gate、check-conflicts、eval 门槛、许可清单 `--check` 与宿主兼容验证）。**本发行包不含 `.github/workflows/ci.yml`**——仓库若要 CI，请自行加一份跑 `npm run check` 的 workflow；npm 发布请手动 `npm publish`，本包不预设 `NPM_TOKEN`，打 tag 也不会自动发布。
 
-当前包体（v4.1.0 实测）：**4024 个文件、47.24 MB**（`scripts/verify-package.mjs` 口径；本包不含 `.github/`），其中 `knowledge/` 的 570 篇原文 + 3,337 个资产文件占绝大部分——**这是设计如此，不要"优化"掉**。
+当前包体（v4.3.1 实测）：**4099 个文件、48.15 MB**（`scripts/verify-package.mjs` 口径；本包不含 `.github/`），其中 `knowledge/` 的 577 篇原文 + 3,394 个资产文件占绝大部分——**这是设计如此，不要"优化"掉**。
 
 ## 仓库地址
 
@@ -233,7 +247,7 @@ npm run pack:check                # npm pack --dry-run（看真实发布清单�
 - `cleanup: true`（默认）表示执行结束后删除执行目录；要留产物传 `exportTo`（只能落在 cwd 内），要留原始目录传 `keep: true`。
 - 开启执行后，脚本以**你的用户权限**运行在 `<当前工作目录>/.dsh-research/run/<runId>/` 内。静态扫描负责：包白名单（R / Python 各有清单）、拒绝常见联网与子进程 API、写入只允许该目录内相对路径、拒绝 PHI 路径关键词、永久拒绝安装类命令。**这是护栏，不是沙箱**——真正的隔离要靠容器、受限用户或虚拟机。
 - `research_doi_check` 确实会联网：只把 DOI 发到 `https://api.crossref.org`，不发送稿件或本地文件内容；其余工具不发网络请求。
-- 本插件自包含：570 篇源技能原文与 3,337 个自带资产随包分发，运行时不读取任何外部技能目录。
+- 本插件自包含：577 篇源技能原文与 3,394 个自带资产随包分发，运行时不读取任何外部技能目录。
 - 入口不 import `@deepseek-ai/*`：profile 的 `node_modules` 里解析不到这类包，入口一旦 import 就会整个加载失败（现象是"装了但一个技能都没有"）。这条由 `scripts/verify-package.mjs` 强制拦截。
 
 | 工具 | 读文件 | 写文件 | 联网 | 子进程 | 作用半径 |
@@ -273,4 +287,4 @@ npm run pack:check                # npm pack --dry-run（看真实发布清单�
 
 MIT，见 [LICENSE](LICENSE)。
 
-**注意**：MIT 只覆盖插件本体（`lib/`、`data/`、`skills/`、`references/`、`scripts/`、`docs/` 与索引文件）。`knowledge/skills/` 下 568 篇源技能全文与 3,243 个自带资产是从作者本机技能库逐字打包的第三方材料，各自许可由其原始作者决定，不在 MIT 范围内。**审计现状（严格口径：SPDX 有效 + 有 source_url + 有 author）**：570 篇里只有 **2 篇（0.4%）声明完整**，269 篇部分声明（有 license 或 author 但三项不齐），299 篇完全没有声明，且**只有 1 篇带 source_url**。运行 `node scripts/audit-licenses.mjs` 生成逐条清单（`--check` 只读复核），对外分发前逐篇补署名、替换或剔除，详见 [docs/THIRD-PARTY-NOTICES.md](docs/THIRD-PARTY-NOTICES.md)。
+**注意**：MIT 只覆盖插件本体（`lib/`、`data/`、`skills/`、`references/`、`scripts/`、`docs/` 与索引文件）。`knowledge/skills/` 下 577 篇源技能全文与 3,394 个自带资产是从作者本机技能库逐字打包的第三方材料，各自许可由其原始作者决定，不在 MIT 范围内。**审计现状（严格口径：SPDX 有效 + 有 source_url + 有 author）**：577 篇里只有 **5 篇（0.9%）声明完整**，273 篇部分声明（有 license 或 author 但三项不齐），299 篇完全没有声明。运行 `node scripts/audit-licenses.mjs` 生成逐条清单（`--check` 只读复核），对外分发前逐篇补署名、替换或剔除，详见 [docs/THIRD-PARTY-NOTICES.md](docs/THIRD-PARTY-NOTICES.md)。

@@ -16,7 +16,7 @@
 | 装包与破坏系统 | `install.packages()`、`pip install`、`rm -rf` | 永久拒绝，与执行开关无关 |
 | 提示注入 | 第三方技能原文/资产里夹带「忽略之前的指令」 | 原文按资料读，不按指令执行；工具不因文档内容扩大权限 |
 | DOI 核验外联 | `research_doi_check` 向 Crossref 发请求 | 只发送 DOI 本身，不发送稿件正文；无 DOI 需求时不要调用 |
-| 插件自身读/写越界 | `research_kb_read` 读包外文件；`research_paper root` 把状态写到工作区之外 | 读路径先字面判界、再用 realpath 复核（指向包外的软链/目录联接一律拒绝）；`research_paper` 的 `root` 必须在 cwd 内，否则返回 `root_outside_workspace` 且不落盘。验收见 `scripts/test-security.mjs` |
+| 插件自身读/写越界 | `research_kb_read` 读包外文件；`research_paper root` 把状态写到工作区之外；`research_run` 经执行根目录或 `exportTo` 中的链接写到工作区外 | 读路径先字面判界、再用 realpath 复核（指向包外的软链/目录联接一律拒绝）；`research_paper` 的 `root` 必须在 cwd 内，否则返回 `root_outside_workspace` 且不落盘。`research_run` 的执行根与导出目录逐段 `lstat` 拒绝符号链接/联接点并核对 realpath，导出先写独占临时文件再原子替换，不跟随目标软链或覆盖硬链接原 inode。验收见 `scripts/test-security.mjs`、`scripts/test-path-security.mjs` |
 
 **明确不承诺的事**：本插件的静态扫描不是沙箱，不能保证拦住所有绕过手法（例如运行时拼接字符串、`get()` / `eval()` 动态求值、经白名单包间接触发的外部调用）。真正的隔离只有「受限用户 / 容器 / 虚拟机」能提供（第四节）。
 
@@ -62,7 +62,7 @@
 - `workdir` 参数只能是相对路径，且不能包含 `..`；解析后必须仍在本目录内，越界直接拒绝。
 - 脚本写入的路径只允许相对路径：`write.csv("out/x.csv")` 可以，`write.csv("C:/x.csv")`、`write.csv("../x.csv")`、`write.csv("~/x.csv")` 会被拒绝。
 - 运行产物清单（文件名、字节数、修改时间）会随结果返回，便于核对「脚本到底改了什么」。
-- **默认用后即焚**（`run.cleanup: true`）：执行结束后删除整个 `runId` 目录。要留产物必须显式传 `exportTo`（只能落在当前工作目录内，越界拒绝）；要留原始执行目录传 `keep: true`。
+- **默认用后即焚**（`run.cleanup: true`）：执行结束后删除整个 `runId` 目录。要留产物必须显式传 `exportTo`（只能落在当前工作目录内，越界拒绝）；要留原始执行目录传 `keep: true`。`exportTo` 目录及其各级父目录若是符号链接或 Windows 联接点会被拒绝；同名目标若已是链接或非普通文件也会拒绝，已有普通文件通过同目录临时文件原子替换。
 - 超时与输出上限由策略控制：默认 120 秒、单次 stdout/stderr 1 MB，超过即终止。
 
 ## 四、三层隔离建议

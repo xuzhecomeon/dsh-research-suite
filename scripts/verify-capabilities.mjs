@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * verify-capabilities.mjs —— 能力卡静态校验（契约来源：docs/CAPABILITY-SPEC.md §3.1；能力数区间见本文件 DOMAIN_RANGE，v3 起为 10 个能力域）
+ * verify-capabilities.mjs —— 能力卡静态校验（契约来源：docs/CAPABILITY-SPEC.md §3.1；能力数区间见本文件 DOMAIN_RANGE，v4.3.0 起为 11 个能力域）
  *
  * 用法：
  *   node scripts/verify-capabilities.mjs            # 等价于 all
@@ -32,6 +32,7 @@ const DOMAIN_RANGE = {
   literature: [9, 13],
   format: [8, 12],
   data: [6, 10],
+  grant: [8, 12],
 };
 
 const ID_RE = /^[a-z][a-z0-9]*\.[a-z0-9-]+$/;
@@ -271,7 +272,7 @@ function validateFile(domain, report, catalog, globalIds) {
   // —— 域级数量区间（SPEC §3.2）——
   const range = DOMAIN_RANGE[domain];
   if (!range) {
-    report.warn(rel, 'domain', `"${domain}" 不在本脚本已知的 10 个能力域内，无法核对能力数区间`);
+    report.warn(rel, 'domain', `"${domain}" 不在本脚本已知的能力域（${Object.keys(DOMAIN_RANGE).join('/')}）内，无法核对能力数区间`);
   } else {
     const [lo, hi] = range;
     if (caps.length < lo) report.error(rel, 'capabilities', `能力数 ${caps.length} 少于下限 ${lo}（聚类没做完）`);

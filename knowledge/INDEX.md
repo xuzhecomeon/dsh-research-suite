@@ -7,8 +7,8 @@
 - 想知道某个技能原文：`research_kb_read(name="<技能名>")`，按 `file` 列的相对路径读取。
 - 本索引只在“同名近似技能到底哪个更全”这类**证据等级**问题上使用。
 
-合计 570 条源记录，科研相关 561 条，分布在 10 个能力域 + 1 个工具箱索引桶；
-被能力卡引用 251 个，其余仅编目留档。
+合计 577 条源记录，科研相关 568 条，分布在 11 个能力域 + 1 个工具箱索引桶；
+被能力卡引用 258 个，其余仅编目留档。
 
 ## 域目录
 
@@ -24,6 +24,7 @@
 | 文献与引文 | 39 | 39 | 21 | `skills/research-literature.md` |
 | 格式与交付 | 43 | 43 | 34 | `skills/research-format.md` |
 | 数据获取与组学 | 50 | 50 | 28 | `skills/research-data.md` |
+| 国自然基金标书全流程 | 7 | 7 | 7 | `skills/research-grant.md` |
 | 工具箱（索引桶，不建能力卡） | 181 | 172 | 8 | — |
 
 ## 论文撰写（65）
@@ -853,6 +854,25 @@
 | ↳ | | | | Direct REST API access to UniProt. Protein searches, FASTA retrieval, ID mapping, Swiss-Prot/TrEMBL. For Python workflows with multiple data… |
 | `zinc-database` | 13.6K | ✓ | data.chem-target(member) | `skills/data/zinc-database.md` |
 | ↳ | | | | Access ZINC (230M+ purchasable compounds). Search by ZINC ID/SMILES, similarity searches, 3D-ready structures for docking, analog discovery,… |
+
+## 国自然基金标书全流程（7）
+
+| 技能名 | 体积 | 科研 | 被能力卡引用 | 文件 |
+|---|---:|:--:|---|---|
+| `nsfc-benzi-audit` | 10.4K | ✓ | grant.topic-question(member)、grant.evidence-blueprint(member)、grant.section-writing(member)、grant.literature-refs(member)、grant.benzi-audit(member)、grant.revision-recheck(member)、grant.final-submission(member)、grant.workspace-full(member) | `skills/grant/nsfc-benzi-audit.md` |
+| ↳ | | | | 国自然本子把脉/体检/复审：按问题—内容—目标—验证映射诊断逻辑断点、证据缺口与跨章节不一致，输出分级修改报告。 |
+| `nsfc-figure` | 4.6K | ✓ | grant.roadmap-figures(member) | `skills/grant/nsfc-figure.md` |
+| ↳ | | | | NSFC 申请书图示：技术路线图、研究内容关系图、概念图的可编辑 Draw.io XML 生成、校验与导出检查。 |
+| `nsfc-grant-workflow` | 27.5K | ✓ | grant.policy-gate(member)、grant.topic-question(member)、grant.evidence-blueprint(member)、grant.section-writing(member)、grant.roadmap-figures(member)、grant.literature-refs(member)、grant.benzi-audit(member)、grant.revision-recheck(member)、grant.final-submission(member)、grant.workspace-full(member) | `skills/grant/nsfc-grant-workflow.md` |
+| ↳ | | | | 国自然基金标书全流程：政策门控、选题与科学问题、证据台账与论证图、章节写作、技术路线图、文献引用、本子把脉诊断、修改复检、提交前检查。 |
+| `nsfc-literature` | 3.8K | ✓ | grant.literature-refs(member) | `skills/grant/nsfc-literature.md` |
+| ↳ | | | | NSFC 申请书文献检索与引用：OpenAlex 检索、筛选约 30 条文献、生成标准引用并核对书目信息。 |
+| `nsfc-policy` | 5.1K | ✓ | grant.policy-gate(member)、grant.benzi-audit(member)、grant.final-submission(member)、grant.workspace-full(member) | `skills/grant/nsfc-policy.md` |
+| ↳ | | | | NSFC 2026 年度申报政策速查：申请书结构改革、限项、AI 使用规范、申请代码、项目类型与资金管理方式。 |
+| `nsfc-write` | 18.5K | ✓ | grant.section-writing(member) | `skills/grant/nsfc-write.md` |
+| ↳ | | | | NSFC 申请书写作指南：摘要、立项依据、研究内容、研究方案、创新点、可行性、研究基础等章节写法与常见扣分点。 |
+| `writing-funding-proposals` | 13.0K | ✓ | grant.policy-gate(member)、grant.topic-question(member)、grant.evidence-blueprint(member)、grant.section-writing(member)、grant.roadmap-figures(member)、grant.revision-recheck(member)、grant.final-submission(member)、grant.workspace-full(member) | `skills/grant/writing-funding-proposals.md` |
+| ↳ | | | | 基金申请书证据—论证—承诺系统：政策与权限核对、证据台账、Q/C/V/O/CL/F 论证图、章节任务书、承诺校准、严格工作区与验证。 |
 
 ## 工具箱（索引桶，不建能力卡）（181）
 

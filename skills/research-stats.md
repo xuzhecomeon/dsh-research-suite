@@ -4,7 +4,7 @@ description: 科研统计融合技能，全程用 R 执行：六道数据闸门�
 whenToUse: 用户提出统计与数据分析需求时使用，包括做基线表、选检验、拟合回归、画生存曲线、建预测模型、跑 PSM 或 IPTW、做诊断试验、合并 Meta、做孟德尔随机化、处理 NHANES 加权数据、做多重插补、算样本量、算 ICC 与 Kappa、清洗数据或审查统计报告。
 ---
 
-# 科研统计融合技能（v4.2.0）
+# 科研统计融合技能（v4.3.1）
 
 > 薄入口（v5）：只含路由规则；执行细节按 `research_capability(id)` 展开。完整协议：`research_kb_read(file="sop/research-stats.md")`。
 

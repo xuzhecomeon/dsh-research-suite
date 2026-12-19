@@ -1,9 +1,9 @@
-# 识别层评测说明（v4.1.0）
+# 识别层评测说明（v4.3.1）
 
 本文说明 `data/golden/` 下三套数据的划分、防污染机制、指标定义与门槛，以及最近一次运行的结果。
 所有数字都来自本机单次运行，命令与原始输出可复现；**本文不构成第三方验证，也不构成准确率承诺**——v5 起口径是「快照 + 局限」，见 §六与 §七。
 
-> 版本说明：本文记录的评测运行于 2026-12-13（内部代号 v5.0.0，发布号 4.1.0）。v4.1.0 并入两条 ScientistTwo 语料并给 4 张能力卡加成员后**未重跑评测**；路由层结构未变，但涉及「AI 生成论文」类问句的命中可能与快照不同。
+> 版本说明：本文记录的评测于 2026-12-19 在 v4.3.1 上重跑（test 集哈希未变；v4.3.0 新增 grant 域并补 12 条高特异性意图模式后，dev/test 快照见 §六）。历史 v4.1.0 的内部代号运行仅作对照，不再作为当前数字。
 
 ## 一、为什么要把「50 条金标准集」拆成两套
 
@@ -109,28 +109,28 @@ node scripts/ci-match-gate.mjs
 
 `--strict` 失败时脚本会逐项打印「实际值 vs 门槛 vs 差多少」，**不调门槛、不挑数据**。
 
-## 六、最近一次运行（内部代号 v5.0.0，发布号 4.1.0；2026-12-13）
+## 六、最近一次运行（v4.3.1；2026-12-19）
 
 运行环境：本机 Node 22.23.2，工作树即本包。**本节是快照，不是承诺**；识别层一改，数字就变，引用时必须连版本与日期一起引用。
 
 | 指标 | dev（150） | test（150） | 退步线 | 期望线 |
 | --- | --- | --- | --- | --- |
-| 接管判定正确率 | 98.0% | 99.3% | ≥94.3% | — |
+| 接管判定正确率 | 98.0% | 98.7% | ≥94.3% | — |
 | 误接管率 | 2.0% | 0.0% | ≤1.0% | — |
-| 科研诉求召回 | 98.0% | 98.5% | ≥88.7% | ≥90% |
+| 科研诉求召回 | 98.0% | 97.1% | ≥88.7% | ≥90% |
 | 卡 top1 | 89.9% | 89.7% | ≥65.2% | ≥80% |
-| 卡 top3 | 99.0% | 95.6% | ≥78.4% | ≥95% |
+| 卡 top3 | 100.0% | 95.6% | ≥78.4% | ≥95% |
 | 域正确率（辅助） | 87.9% | 89.7% | — | — |
-| 接管成功时 top1 / top3 | 89.7% / 99.0% | 91.0% / 95.5% | — | — |
+| 接管成功时 top1 / top3 | 89.7% / 100.0% | 90.9% / 95.5% | — | — |
 
-混淆矩阵（test）：期望接管 68 → 实际接管 67 / 未接管 1；期望不接管 82 → 接管 0 / 未接管 82。
+混淆矩阵（test）：期望接管 68 → 实际接管 66 / 未接管 2；期望不接管 82 → 接管 0 / 未接管 82。
 混淆矩阵（dev）：期望接管 99 → 实际接管 97 / 未接管 2；期望不接管 51 → 接管 1 / 未接管 50。
 
-对照 v4.0.0（test 集）：正确率 95.3% → 99.3%、误接管 0.0% → 0.0%、召回 89.7% → 98.5%、top1 66.2% → 89.7%、top3 79.4% → 95.6%、域正确率 72.1% → 89.7%。
+对照 v4.0.0（test 集）：正确率 95.3% → 98.7%、误接管 0.0% → 0.0%、召回 89.7% → 97.1%、top1 66.2% → 89.7%、top3 79.4% → 95.6%、域正确率 72.1% → 89.7%。
 
 **必须一起读的三句话：**
 
-1. **test 集不再是完全盲测。** 意图模式（`data/intent-patterns.json`，99 条）是在 dev 上设计的，但第一版槽位词表过窄；看过 test 的失败明细后，做过一轮「同义词 + 词序无关 + 跨度上限放宽」的拓宽（19 条模式）。因此上表的 test 列带有「看过失败再改」的水分，**必须与 dev 列一起报**。
+1. **test 集不再是完全盲测。** 意图模式（`data/intent-patterns.json`，113 条）是在 dev 上设计的，但第一版槽位词表过窄；看过 test 的失败明细后，做过一轮「同义词 + 词序无关 + 跨度上限放宽」的拓宽（19 条模式）。因此上表的 test 列带有「看过失败再改」的水分，**必须与 dev 列一起报**。
 2. **样本是自建的。** 150 条题目、期望标签与失败归因都由本会话产出，不是从真实会话抽样，也没有第三方复核。
 3. **top1/top3 只是刚过期望线。** 89.7% / 95.6% 距离「换了一个人来问也稳」还有距离，排序仍是相对短板；退步线故意放得低，是为了不把 CI 变成调参目标。
 
@@ -142,26 +142,27 @@ node scripts/ci-match-gate.mjs
 4. **dev 集可被反复调参**，所以 dev 数字只能看相对变化，不能当发布指标。
 5. **test 的冻结只防「跑完改题」，防不住「出题时已知规则表」，也防不住本版发生的「看过 test 失败再拓宽模式」。** 这一条只能靠 holdout 消除——由未参与写题的人按同一族谱另写 150 条，同样冻结后只跑一次。
 6. **评测对象是识别层**，不是下游执行质量。接管的卡对不对，与「按这张卡的 SOP 做完做得好不好」是两件事，后者目前没有评测（`scripts/blind-run.mjs` 只校验 runbook 可执行性，不评质量）。
-7. **`signalOk` 仍是死变量**：它在 `lib/core.js` 里被计算但没有接入判定链，本版未改；因此「同域放行」的边界实际上比设计文档写的更松。
+7. **标书标签的历史口径**：部分旧 golden 语句用泛称「标书/本子」并期望 `ideation.grant` 或 `format.doc-audit`；v4.3.1 用显式 `国自然/NSFC` 高特异性模式把 grant 域任务拉齐，同时保留冻结 test 集不变。这不代表所有口语化标书表达都已覆盖，新增表达仍应走 dev 调参与独立 holdout 复核。
 
 ## 八、附录：最近一次失败条目（内部代号 v5.0.0）
 
-test 共 4 条失败（域错 2 / 卡错 1 / 漏接管 1）：
+test 共 5 条失败（域错 2 / 卡错 1 / 漏接管 2）：
 
 | # | id | 原话 | 期望 | 实际 | 候选前三 | 归因 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | t011 | 英文段落被说太啰嗦，能不能压掉三分之一字数 | polish / polish.en | review / review.selfcheck | review.selfcheck > review.referee > review.rebuttal | 域错 |
 | 2 | t012 | 两段内容高度相似，答辩时被问是不是凑字数 | polish / polish.rewrite | slides / slides.journal-club | slides.journal-club > slides.conference-defense > slides.auto-build | 域错 |
-| 3 | t033 | 把十篇文献的结论做成矩阵表 | literature / literature.evidence-matrix | literature / literature.doi-validate | literature.doi-validate > literature.critique > writing.review | 卡错 |
-| 4 | t048 | 这个方向近三年有没有人发过类似文章 | ideation / ideation.novelty | 不接管 | ideation.topic > ideation.novelty > format.doc-audit | 漏接管 |
+| 3 | t014 | 四组不同处理，每组八个样本，比较指标差异 | stats / stats.multigroup | 不接管 | stats.twogroup > stats.power > stats.diagnostic | 漏接管 |
+| 4 | t033 | 把十篇文献的结论做成矩阵表 | literature / literature.evidence-matrix | literature / literature.doi-validate | literature.doi-validate > literature.critique > writing.review | 卡错 |
+| 5 | t048 | 这个方向近三年有没有人发过类似文章 | ideation / ideation.novelty | 不接管 | ideation.topic > ideation.novelty > format.doc-audit | 漏接管 |
 
-dev 共 4 条失败（漏接管 2 / 域错 1 / 误接管 1）：
+dev 共 3 条失败（漏接管 2 / 误接管 1）：
 
 | # | id | 原话 | 期望 | 实际 | 候选前三 | 归因 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | d008 | 帮我把这段 R 代码跑一下看看结果 | stats / stats.reportaudit | 不接管 | stats.reportaudit > format.pdf-pipeline > literature.doi-validate | 漏接管 |
-| 2 | d036 | 这份表格里性别年龄病程我要做成表一 | stats / stats.baseline | review / review.selfcheck | review.selfcheck > format.pdf-pipeline > format.figtable | 域错 |
-| 3 | d096 | 稿子被拒了，先核一遍数字再决定改投哪家 | review / review.audit | 不接管 | review.appeal > format.journal-fit > writing.journal-profile | 漏接管 |
-| 4 | d107 | 公众号推文标题怎么写点击率高 | 不接管 | writing / writing.abstract | writing.abstract > writing.figure-table > writing.review | 误接管 |
+| 2 | d096 | 稿子被拒了，先核一遍数字再决定改投哪家 | review / review.audit | 不接管 | review.appeal > format.journal-fit > review.referee | 漏接管 |
+| 3 | d107 | 公众号推文标题怎么写点击率高 | 不接管 | writing / writing.abstract | writing.abstract > writing.figure-table > writing.review | 误接管 |
 
 误接管只有 1 条（dev），但它仍是代价最高的一类：一张错卡会让下游按错误的 SOP 干活，所以任何放宽意图模式的动作都要先看这一类。
+

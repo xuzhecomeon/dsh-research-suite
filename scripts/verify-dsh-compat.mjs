@@ -34,6 +34,33 @@ const fail = (msg) => { failures += 1; say('  ✗ ' + msg); };
 const ok = (msg) => say('  ✓ ' + msg);
 
 // ---------------------------------------------------------------------------
+// -1) 本机桌面安装自发现：普通 node 无法读 app.asar，自动用 Electron 作为 Node 重启自身
+// ---------------------------------------------------------------------------
+{
+  const marker = 'DSH_COMPAT_RESPAWNED';
+  if (!process.env[marker] && !process.env.DSH_COMPAT_ROOTS) {
+    const exeCandidates = [];
+    const installDirs = [process.env.DSH_INSTALL_DIR, 'D:\\dsh', path.join(process.env.LOCALAPPDATA ?? '', 'Programs', 'DeepSeek Harness'), path.join(process.env.ProgramFiles ?? '', 'DeepSeek Harness')].filter(Boolean);
+    for (const dir of installDirs) {
+      const exe = path.join(dir, 'DeepSeek Harness.exe');
+      if (!fs.existsSync(exe)) continue;
+      const asar = path.join(dir, 'resources', 'app.asar');
+      if (!fs.existsSync(asar)) continue;
+      const inner = path.join(asar, 'dsh', 'node_modules', '@deepseek-ai');
+      exeCandidates.push({ exe, inner });
+    }
+    if (exeCandidates.length) {
+      const { exe, inner } = exeCandidates[0];
+      const res = execFileSync(exe, ['--expose-internals', fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
+        stdio: 'inherit',
+        env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', DSH_COMPAT_ROOTS: inner, [marker]: '1' },
+      });
+      process.exit(res && typeof res === 'object' && 'status' in res ? (res.status ?? 0) : 0);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 0) 静态自检：不依赖任何 DSH 安装也能跑
 // ---------------------------------------------------------------------------
 
@@ -171,7 +198,7 @@ say('== 静态契约自检（不依赖 DSH 安装）==');
 
 {
   // 系统提示：0.3 的 systemPrompt 默认对 text 做 {{变量}} 插值，未知引用直接 throw。
-  const text = buildPolicy(core, { skills: 11, tools: tools.length, expected: tools.length });
+  const text = buildPolicy(core, { skills: 12, tools: tools.length, expected: tools.length });
   const bad = [];
   for (let i = text.indexOf('{{'); i >= 0; i = text.indexOf('{{', i + 2)) {
     const group = /^\{\{([^{}]*)\}\}/.exec(text.slice(i));

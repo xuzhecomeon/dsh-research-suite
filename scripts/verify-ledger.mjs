@@ -23,7 +23,7 @@ const srcArg = args.find((a) => a.startsWith('--src='));
 const ROOT = rootArg ? path.resolve(rootArg.slice(7)) : HERE;
 const SRC = srcArg ? path.resolve(srcArg.slice(6)) : null;
 
-const DOMAINS = ['writing', 'polish', 'figures', 'stats', 'ideation', 'review', 'slides', 'literature', 'format', 'data', 'toolbox'];
+const DOMAINS = ['writing', 'polish', 'figures', 'stats', 'ideation', 'review', 'slides', 'literature', 'format', 'data', 'grant', 'toolbox'];
 const VERDICTS = new Set(['fused', 'index-only', 'deprecated', 'out-of-scope']);
 
 const errors = [];

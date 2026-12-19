@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:02:17.514Z",
+  "generatedAt": "2026-12-18T15:10:48.158Z",
   "byDomain": {
     "data": 50,
     "figures": 37,
@@ -11,17 +11,18 @@
     "slides": 34,
     "stats": 34,
     "toolbox": 181,
-    "writing": 65
+    "writing": 65,
+    "grant": 7
   },
   "byTier": {
-    "core": 235,
+    "core": 242,
     "support": 127,
     "peripheral": 208,
     "excluded": 0
   },
   "byLanguage": {
     "en": 438,
-    "zh": 90,
+    "zh": 97,
     "mixed": 42
   },
   "removed": [
@@ -232,16 +233,16 @@
   ],
   "removedTotal": 34,
   "skipped": [],
-  "skills": 570,
+  "skills": 577,
   "excludedTotal": 0,
-  "researchSkills": 561,
-  "domains": 11,
+  "researchSkills": 568,
+  "domains": 12,
   "assets": {
-    "files": 3337,
-    "bytes": 35491598,
+    "files": 3394,
+    "bytes": 35889100,
     "skillsOmitted": 0,
-    "skillsWithAssets": 333,
-    "skillsWithoutAssets": 237
+    "skillsWithAssets": 338,
+    "skillsWithoutAssets": 239
   },
   "nameDuplicates": [],
   "nameDuplicatesResolved": [
@@ -256,5 +257,5 @@
       "why": "v5 融合进来的同名技能，slug 加 -v2 消歧，dir 保持原始目录名"
     }
   ],
-  "note": "v4.1：570 条源技能（v4.0.0 的 551 条 + 外部技能包融合 17 条 + ScientistTwo 官方资料包 2 条），全部入库、账本逐条判定；9 条 research=false 的工具类技能只留档检索。"
+  "note": "v4.3.1（沿用 v4.3.0 grant 融合并完成审计）：在 570 条基础上并入国自然 grant 域 7 条源技能（nsfc-grant-workflow 及 6 个源技能），全部随包资产文本化；能力卡 107 → 117，运行时 SOP 11 → 12。"
 }

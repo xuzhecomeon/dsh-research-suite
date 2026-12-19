@@ -33,6 +33,7 @@ const DOMAIN_LABEL = {
 	literature: '文献与引文',
 	format: '格式与交付',
 	data: '数据获取与组学',
+	grant: '国自然基金标书全流程',
 	toolbox: '工具箱（索引桶，不建能力卡）',
 	general: '通用（不进融合，仅编目）',
 };
@@ -76,6 +77,7 @@ const SKILL_FILE = {
 	literature: 'research-literature',
 	format: 'research-format',
 	data: 'research-data',
+	grant: 'research-grant',
 };
 for (const d of ORDER) {
 	const items = byDomain.get(d) ?? [];

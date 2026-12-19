@@ -453,10 +453,10 @@ async function main() {
     }
   }
   console.log(`  能力卡合计 ${capTotal} 张，覆盖域 ${domainsFound.size} 个：${[...domainsFound].join('、') || '无'}`);
-  const expectDomains = ['writing', 'polish', 'figures', 'stats', 'literature', 'format', 'ideation', 'review', 'slides'];
+  const expectDomains = ['writing', 'polish', 'figures', 'stats', 'literature', 'format', 'ideation', 'review', 'slides', 'data', 'grant'];
   const missingDomains = expectDomains.filter((d) => !domainsFound.has(d));
   if (missingDomains.length) warn('部分域尚无能力卡', missingDomains.join('、'));
-  else ok('9 个域能力卡齐备');
+  else ok(`${expectDomains.length} 个域能力卡齐备`);
 
   try {
     const { readFileSync } = await import('node:fs');

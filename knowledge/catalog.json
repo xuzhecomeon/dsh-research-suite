@@ -1716,7 +1716,7 @@
     "description": "Create editable scientific diagrams in desktop Adobe Illustrator through Python and Windows COM. Includes a default 5-phase hybrid replication pipeline (科研机制图/graphical abstract/机制示意图：绘图方案→AI生图主图+素材集合图→成图质检→FigureSpec矢量标签层→对位预览与复刻方案) for \"矢量重绘+原图素材\" figure replication. Also supports sequential element construction and optional multi-cursor swarm presentations when requested.",
     "whenToUse": "",
     "assets": {
-      "included": true,
+      "included": false,
       "files": 0,
       "bytes": 0
     }
@@ -5734,8 +5734,8 @@
     "whenToUse": "",
     "assets": {
       "included": true,
-      "files": 6,
-      "bytes": 96576
+      "files": 5,
+      "bytes": 68010
     }
   },
   {
@@ -6154,8 +6154,8 @@
     "whenToUse": "",
     "assets": {
       "included": true,
-      "files": 3,
-      "bytes": 57281
+      "files": 2,
+      "bytes": 10503
     }
   },
   {
@@ -11299,8 +11299,8 @@
     "whenToUse": "",
     "assets": {
       "included": true,
-      "files": 63,
-      "bytes": 378278
+      "files": 62,
+      "bytes": 291848
     }
   },
   {
@@ -12099,6 +12099,153 @@
       "license": "Apache-2.0",
       "sha256": "3e7dd79c2f19b258d68925120c9f5c228456c776da4ba09c9c6b3e5d11e53836",
       "note": "项目网站随仓库发布的 86 篇 AI 生成论文的提取文本（8 个方向），仅作样例与核验练习材料。"
+    }
+  },
+  {
+    "name": "nsfc-grant-workflow",
+    "dir": "nsfc-grant-workflow",
+    "slug": "nsfc-grant-workflow",
+    "domain": "grant",
+    "source": "builtin",
+    "category": "国自然基金·标书全流程",
+    "layer": "A 核心融合（v4.3.1）",
+    "research": true,
+    "tier": "core",
+    "language": "zh",
+    "bytes": 28160,
+    "file": "skills/grant/nsfc-grant-workflow.md",
+    "description": "国自然基金标书全流程：政策门控、选题与科学问题、证据台账与论证图、章节写作、技术路线图、文献引用、本子把脉诊断、修改复检、提交前检查。",
+    "whenToUse": "用户要做国自然/NSFC 标书全流程，或跨多个阶段完成选题、写作、图表、文献、诊断、复审、定稿时。",
+    "assets": {
+      "included": true,
+      "files": 64,
+      "bytes": 448115
+    }
+  },
+  {
+    "name": "nsfc-write",
+    "dir": "nsfc-write",
+    "slug": "nsfc-write",
+    "domain": "grant",
+    "source": "builtin",
+    "category": "国自然基金·标书全流程",
+    "layer": "A 核心融合（v4.3.1）",
+    "research": true,
+    "tier": "core",
+    "language": "zh",
+    "bytes": 18906,
+    "file": "skills/grant/nsfc-write.md",
+    "description": "NSFC 申请书写作指南：摘要、立项依据、研究内容、研究方案、创新点、可行性、研究基础等章节写法与常见扣分点。",
+    "whenToUse": "用户要写或修改 NSFC 标书的具体章节、查章节结构/写法/模板时。",
+    "assets": {
+      "included": true,
+      "files": 2,
+      "bytes": 8998
+    }
+  },
+  {
+    "name": "nsfc-figure",
+    "dir": "nsfc-figure",
+    "slug": "nsfc-figure",
+    "domain": "grant",
+    "source": "builtin",
+    "category": "国自然基金·标书全流程",
+    "layer": "A 核心融合（v4.3.1）",
+    "research": true,
+    "tier": "core",
+    "language": "zh",
+    "bytes": 4692,
+    "file": "skills/grant/nsfc-figure.md",
+    "description": "NSFC 申请书图示：技术路线图、研究内容关系图、概念图的可编辑 Draw.io XML 生成、校验与导出检查。",
+    "whenToUse": "用户要为标书画技术路线图、概念图或研究内容关系图，需要可编辑源图与校验时。",
+    "assets": {
+      "included": true,
+      "files": 6,
+      "bytes": 43778
+    }
+  },
+  {
+    "name": "nsfc-literature",
+    "dir": "nsfc-literature",
+    "slug": "nsfc-literature",
+    "domain": "grant",
+    "source": "builtin",
+    "category": "国自然基金·标书全流程",
+    "layer": "A 核心融合（v4.3.1）",
+    "research": true,
+    "tier": "core",
+    "language": "zh",
+    "bytes": 3903,
+    "file": "skills/grant/nsfc-literature.md",
+    "description": "NSFC 申请书文献检索与引用：OpenAlex 检索、筛选约 30 条文献、生成标准引用并核对书目信息。",
+    "whenToUse": "用户要为标书检索文献、补参考文献、核对引用格式或代表作支撑时。",
+    "assets": {
+      "included": true,
+      "files": 2,
+      "bytes": 8529
+    }
+  },
+  {
+    "name": "nsfc-policy",
+    "dir": "nsfc-policy",
+    "slug": "nsfc-policy",
+    "domain": "grant",
+    "source": "builtin",
+    "category": "国自然基金·标书全流程",
+    "layer": "A 核心融合（v4.3.1）",
+    "research": true,
+    "tier": "core",
+    "language": "zh",
+    "bytes": 5186,
+    "file": "skills/grant/nsfc-policy.md",
+    "description": "NSFC 2026 年度申报政策速查：申请书结构改革、限项、AI 使用规范、申请代码、项目类型与资金管理方式。",
+    "whenToUse": "用户要核对国自然年度政策、申报资格、结构、AI 使用边界、申请代码或项目类别时。",
+    "assets": {
+      "included": false,
+      "files": 0,
+      "bytes": 0
+    }
+  },
+  {
+    "name": "nsfc-benzi-audit",
+    "dir": "nsfc-benzi-audit",
+    "slug": "nsfc-benzi-audit",
+    "domain": "grant",
+    "source": "builtin",
+    "category": "国自然基金·标书全流程",
+    "layer": "A 核心融合（v4.3.1）",
+    "research": true,
+    "tier": "core",
+    "language": "zh",
+    "bytes": 10641,
+    "file": "skills/grant/nsfc-benzi-audit.md",
+    "description": "国自然本子把脉/体检/复审：按问题—内容—目标—验证映射诊断逻辑断点、证据缺口与跨章节不一致，输出分级修改报告。",
+    "whenToUse": "用户要审阅/诊断/模拟评审已写好的国自然本子，或要修改建议、撞题核查、代表作评估时。",
+    "assets": {
+      "included": true,
+      "files": 12,
+      "bytes": 167447
+    }
+  },
+  {
+    "name": "writing-funding-proposals",
+    "dir": "writing-funding-proposals",
+    "slug": "writing-funding-proposals",
+    "domain": "grant",
+    "source": "builtin",
+    "category": "国自然基金·标书全流程",
+    "layer": "A 核心融合（v4.3.1）",
+    "research": true,
+    "tier": "core",
+    "language": "zh",
+    "bytes": 13344,
+    "file": "skills/grant/writing-funding-proposals.md",
+    "description": "基金申请书证据—论证—承诺系统：政策与权限核对、证据台账、Q/C/V/O/CL/F 论证图、章节任务书、承诺校准、严格工作区与验证。",
+    "whenToUse": "用户要系统搭建标书论证、建证据台账/章节任务书，或按严格工作区流程推进 NSFC/省基金项目时。",
+    "assets": {
+      "included": true,
+      "files": 29,
+      "bytes": 148659
     }
   }
 ]

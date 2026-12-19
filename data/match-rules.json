@@ -1,5 +1,5 @@
 {
-  "version": "4.2.0",
+  "version": "4.3.1",
   "note": "v4.2：accept 判定 = 有科研信号（researchSignal≥3 或强科研词 或 交付物词）且 score≥policy.accept.score 且（次优不存在 或 同域时领先≥sameDomainRatio 或 跨域时领先倍率≥marginRatio）。删掉了 4.1.0 里无人读取的死字段（floor/strongFloor/margin/stopSegments/stopTokens/cues/windowStopChars），cue 检查改由 verify-eval 扫 intent-patterns.json。",
   "researchCues": [
     "论文",
@@ -298,6 +298,16 @@
       "re": "保险退保|退保|保单",
       "category": "理财",
       "why": "保险退保不是科研任务"
+    },
+    {
+      "category": "行政事务",
+      "re": "办护照|护照办理|签证办理|身份证办理|户口迁移|驾照换证|社保卡办理",
+      "why": "这是证件办理类行政事务，与科研无关"
+    },
+    {
+      "category": "教育辅导",
+      "re": "(孩子|学生).{0,16}(物理|数学|电路图|作业|试卷|功课|怎么讲|看不懂)|初三.{0,8}(物理|数学|电路图)",
+      "why": "这是中小学课程辅导，不是科研写作"
     }
   ],
   "ambiguous": [

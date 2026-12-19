@@ -1,4 +1,4 @@
-# 能力融合规范（CAPABILITY SPEC）v4.1.0
+# 能力融合规范（CAPABILITY SPEC）v4.3.1
 
 本文件是 dsh-research-suite v2 的**唯一内容契约**。任何写入 `data/capabilities/*.json` 与 `skills/research-*.md` 的产出都必须符合本规范。
 
@@ -42,7 +42,7 @@ v2 的答案是引入中间层——**能力卡（capability）**：
   "domain": "polish",
   "label": "润色与去 AI 味",
   "skill": "research-polish",
-  "version": "4.1.0",
+  "version": "4.3.1",
   "summary": "该域解决什么问题、边界在哪（2～4 句）",
   "capabilities": [
     {
@@ -112,7 +112,7 @@ v2 的答案是引入中间层——**能力卡（capability）**：
 
 ### 3.2 每个域能力数基线（v3 实测，由 `scripts/verify-capabilities.mjs` 的 `DOMAIN_RANGE` 强制）
 
-| 域 | 源技能数（v4.1） | 能力数区间 | v4.1 实际 | 说明 |
+| 域 | 源技能数（v4.3） | 能力数区间 | v4.3 实际 | 说明 |
 |---|---:|---:|---:|---|
 | writing | 65 | 10～18 | 16 | 按论文类型与章节切分 |
 | polish | 18 | 4～7 | 5 | 语体／去 AI 味／降重／审校 |
@@ -124,10 +124,11 @@ v2 的答案是引入中间层——**能力卡（capability）**：
 | literature | 39 | 9～13 | 12 | 检索式／筛选／精读／证据表／查全查准 |
 | format | 43 | 8～12 | 11 | 投稿格式／参考文献／图表规范／投稿包 |
 | data | 50 | 6～10 | 10 | 取数／注释／组学解析／取数留痕 |
+| grant | 7 | 8～12 | 10 | 国自然基金标书：政策门控／选题／证据链／章节／路线图／文献／本子审阅／送审 |
 
-另有 toolbox 域 181 条源技能：它们是工具类技能，只进 `research_catalog` 检索与 `research_kb_read` 深读，**没有能力卡**（工具不是「一件用户要办的事」）。源技能合计 570 条，与 `knowledge/catalog.json` 一致。
+另有 toolbox 域 181 条源技能：它们是工具类技能，只进 `research_catalog` 检索与 `research_kb_read` 深读，**没有能力卡**（工具不是「一件用户要办的事」）。源技能合计 577 条，与 `knowledge/catalog.json` 一致。
 
-合计 **107 张卡**。能力数少于下限 = 聚类没做完；多于上限 = 该拆到另一个域或合并。
+合计 **117 张卡**。能力数少于下限 = 聚类没做完；多于上限 = 该拆到另一个域或合并。
 
 ---
 

@@ -660,7 +660,7 @@ function checkCatalogAssets(report) {
 
 // ---------- E3. v3 账本层：存在性与覆盖度（细化判定交给 verify-ledger.mjs） ----------
 
-const LEDGER_DOMAINS = ['writing', 'polish', 'figures', 'stats', 'ideation', 'review', 'slides', 'literature', 'format', 'data', 'toolbox'];
+const LEDGER_DOMAINS = ['writing', 'polish', 'figures', 'stats', 'ideation', 'review', 'slides', 'literature', 'format', 'data', 'grant', 'toolbox'];
 
 function checkLedger(report) {
   const dir = path.join(ROOT, 'data', 'ledger');

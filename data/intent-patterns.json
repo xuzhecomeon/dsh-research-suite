@@ -1006,6 +1006,148 @@
       ],
       "boost": 55,
       "why": "改后审校"
+    },
+    {
+      "id": "grant-innovation-general",
+      "re": "(申请书|标书|本子).{0,12}创新点.{0,8}(怎么写|不空|写不空|写得很空)",
+      "cap": "ideation.grant",
+      "slots": [
+        "grantType"
+      ],
+      "boost": 55,
+      "why": "泛称申请书里的创新点写法，归通用标书卡而不是具体国自然域"
+    },
+    {
+      "id": "grant-route-to-flow",
+      "re": "(路线|方案|研究思路).{0,12}(画成|做成|转成).{0,8}流程图|(本子|标书|申请书).{0,16}(路线|方案).{0,10}(画成|做成).{0,6}流程图",
+      "cap": "ideation.design",
+      "slots": [
+        "routeStyle"
+      ],
+      "boost": 55,
+      "why": "把路线/方案改画成流程图属于研究设计表达，不是标书全流程卡"
+    },
+    {
+      "id": "nsfc-policy-gate",
+      "re": "(国自然|NSFC|nsfc|基金委).{0,24}(政策|指南|规定|办法|限项|资格|申报时间|截止|项目类别|项目类型|青年\\s*[ABC]|面上项目|地区基金|包干制|经费管理|AI\\s*(使用|规范|声明)|申请代码|学科代码|模板|提纲)",
+      "cap": "grant.policy-gate",
+      "slots": [
+        "grantType",
+        "year"
+      ],
+      "boost": 66,
+      "why": "国自然政策/指南/项目类别/限项/模板类问题先过年度与项目类别门控"
+    },
+    {
+      "id": "nsfc-topic-question",
+      "re": "(国自然|NSFC|nsfc).{0,24}(选题|题目|标题|科学问题|关键科学问题|凝练|候选方向|起个?题|起题|定题)|(标书|本子|申请书).{0,12}(选题|题目|科学问题|凝练)",
+      "cap": "grant.topic-question",
+      "slots": [
+        "topic"
+      ],
+      "boost": 66,
+      "why": "国自然选题、题目与科学问题凝练属于立项前定位卡"
+    },
+    {
+      "id": "nsfc-evidence-blueprint",
+      "re": "(国自然|NSFC|nsfc|标书|申请书|本子).{0,20}(证据台账|论证图|逻辑图|论证蓝图|章节任务书|承诺校准|QCVOCLF|Q/C/V|论证链|证据映射)",
+      "cap": "grant.evidence-blueprint",
+      "slots": [
+        "grantType"
+      ],
+      "boost": 66,
+      "why": "证据台账/论证图/章节任务书是国自然长文写作的骨架步骤"
+    },
+    {
+      "id": "nsfc-section-writing",
+      "re": "(国自然|NSFC|nsfc).{0,24}(立项依据|研究内容|研究目标|研究方案|技术路线|创新点|可行性|研究基础|年度计划|摘要|各章节|章节写作|正文写作|申请书正文)|(标书|申请书|本子).{0,20}(立项依据|研究目标|研究内容|研究方案|研究基础|年度计划|摘要|可行性分析)",
+      "cap": "grant.section-writing",
+      "slots": [
+        "grantType",
+        "section"
+      ],
+      "boost": 66,
+      "why": "明确国自然语境或标书具体章节的正文写作落到章节写作卡；裸「申请书里的创新点」仍走通用卡"
+    },
+    {
+      "id": "nsfc-roadmap-figures",
+      "re": "(国自然|NSFC|nsfc).{0,24}(技术路线图|路线图|研究内容关系图|关系图|概念图|draw\\.?io|图表清单|标书插图|插图排版|流程图)|(国自然|NSFC|nsfc).{0,18}(标书|本子|申请书).{0,12}(画|绘制|做图|图表)",
+      "cap": "grant.roadmap-figures",
+      "slots": [
+        "figureType"
+      ],
+      "boost": 68,
+      "why": "显式国自然/NSFC 的技术路线图与标书插图走 grant 域；无国自然语境的「标书路线图」保留旧设计卡"
+    },
+    {
+      "id": "nsfc-literature-refs",
+      "re": "(国自然|NSFC|nsfc|标书|申请书).{0,24}(参考文献|文献检索|查文献|引文|引用|代表作|撞题|查重|近五年文献|核心文献)",
+      "cap": "grant.literature-refs",
+      "slots": [
+        "citationStyle"
+      ],
+      "boost": 66,
+      "why": "国自然/标书的参考文献、代表作与撞题核查属于标书文献卡"
+    },
+    {
+      "id": "nsfc-benzi-audit",
+      "re": "(国自然|NSFC|nsfc).{0,24}(本子|标书|申请书).{0,16}(诊断|把脉|体检|模拟评审|审阅|评审|问题|硬伤|逻辑)|(国自然|NSFC|nsfc).{0,24}(本子|标书|申请书).{0,12}(看看|挑挑|审一下|查一下)|(本子把脉|本子体检|标书诊断|模拟评审).{0,16}(国自然|NSFC|nsfc)",
+      "cap": "grant.benzi-audit",
+      "slots": [
+        "grantType"
+      ],
+      "boost": 66,
+      "why": "显式国自然本子的诊断/模拟评审/挑硬伤走本子审计卡；不带国自然的「本子挑硬伤」保留旧通用卡"
+    },
+    {
+      "id": "nsfc-revision-recheck",
+      "re": "(国自然|NSFC|nsfc|标书|本子|申请书).{0,24}(复检|回检|修改后|改完|改后|二轮|复审|旧报告|落实情况)",
+      "cap": "grant.revision-recheck",
+      "slots": [
+        "grantType"
+      ],
+      "boost": 68,
+      "why": "修改后复检/落实情况核对走修订复检卡；不与提交前终检混淆"
+    },
+    {
+      "id": "nsfc-final-submission",
+      "re": "(国自然|NSFC|nsfc).{0,24}(提交|送审|终检|定稿|终稿|形式审查|附件|预算|AI\\s*(使用)?声明|检查清单)|(标书|本子|申请书).{0,20}(提交前|提交材料|终检|定稿|送审|AI\\s*声明|附件清单)",
+      "cap": "grant.final-submission",
+      "slots": [
+        "grantType"
+      ],
+      "boost": 70,
+      "why": "国自然提交前终检/附件/预算/声明走终检卡；裸「形式审查」仍归 format.doc-audit"
+    },
+    {
+      "id": "nsfc-workspace-full",
+      "re": "(国自然|NSFC|nsfc).{0,24}(workspace|工作区|建档|初始化.{0,8}项目|全流程.{0,8}模板)|(proposal\\s*workspace|标书.{0,8}工作区|国自然.{0,8}项目建档)",
+      "cap": "grant.workspace-full",
+      "slots": [
+        "grantType"
+      ],
+      "boost": 70,
+      "why": "proposal workspace/全流程建档是按需工作区入口，不串入线性八阶段"
+    },
+    {
+      "id": "systematic-search-plan",
+      "re": "(系统综述|Meta\\s*分析|荟萃分析).{0,16}(检索式|检索方案|检索策略|检索|纳入标准|纳排|筛查方案)",
+      "cap": "literature.search-plan",
+      "slots": [
+        "database"
+      ],
+      "boost": 64,
+      "why": "系统综述/Meta 分析的检索方案与纳排策略落到检索计划卡"
+    },
+    {
+      "id": "stats-baseline-table",
+      "re": "(基线表|基线特征表|基线表一|表一|表1).{0,10}(怎么画|怎么做|怎么生成|如何画|如何做|生成|做一下|出一下|先出)|(先做|做).{0,6}(基线表|表一)",
+      "cap": "stats.baseline",
+      "slots": [
+        "tableOne"
+      ],
+      "boost": 58,
+      "why": "基线表（Table 1）生成/画法属于基线特征表卡；「三线表」等格式问题仍走写作/格式卡"
     }
   ]
 }

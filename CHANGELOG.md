@@ -1,3 +1,49 @@
+## [4.3.1] - 2026-12-19
+
+全量审计与修复版：逐文件排查 v4.3.0 的矛盾点、能力缺失与真实 DSH 装载问题，并在本机 DSH 0.3.0-rc.4 上复验。
+
+### 发布前复核补充（版本号仍为 4.3.1）
+- **规范清单恒为空**：`lib/core.js` 原用技能文件正则（要求 `NN_` 下划线）筛选 `references/`（实际为 `01-format-zh-cn.md` 一类 `NN-` 连字符命名），导致 `research_standard {}` 永远报告“references/ 为空”。新增 `REFERENCE_FILE_RE` 后 7 份规范全部可列、可按名称读取。
+- **阶段与流程路由的域边界**：`routeForCapability()` 在只给 `domain` 时优先该域专用流程；新增独立 `W` 识别（如“本子 W”）；`routeStage()` 在给定 `domain` 时只保留该域的阶段，并优先单域专用流程；仅命中流程名而没命中阶段不再把所有步骤误报为歧义。`scripts/test-routing.mjs` 扩至 36 项断言。
+- **`research_docx` 审计假阳性**：非 DOCX 输入返回 `ok:false` 但带空 `checks` 时不再落入“全部通过”分支，改为返回 `ok:false` 的审计失败原因。
+- **执行目录与导出路径防链接逃逸**：`runRoot`/`exportTo` 逐段 `lstat` 拒绝符号链接与 Windows 联接点，并对 realpath 复核；导出先写同目录独占临时文件再原子替换目标，拒绝已存在的链接或非普通文件，避免跟随目标软链写到工作区外或覆盖硬链接原 inode。新增 `scripts/test-path-security.mjs`（本机 4 项通过、1 项因无文件软链权限跳过）并纳入 `npm run check`。
+
+### 修复
+- **国自然意图路由**：新增 12 条高特异性意图模式（10 条 NSFC 域卡 + 系统综述检索方案 + 基线表）；修复政策/选题/证据台账/章节写作/路线图/文献/本子诊断/复检/终检/工作区、系统综述检索与基线表等自然表述落入 `ask` 或旧卡的问题。
+- **阶段定位**：`routeStage()` 改为评估全部流程并结合流程名/阶段名/关键词/任务语境，修复“阶段4 正文写作”误判为“技术路线图”；重号阶段（如只写“阶段4”）返回歧义候选而非猜测；阶段导航统一输出 workflow id。
+- **按需 W 阶段**：`nsfc-grant` 的 W（严格工作区全流程建档）标记为 `parallel`，不再出现在阶段 8 的“下一步”，单列为按需模式入口；线性流程为阶段 0–8（9 步）。
+- **共享能力卡归属**：`paper-writing.domains` 补全为实际阶段域集合，`routeForCapability()` 加入任务/阶段词评分并返回其他流程位置；修复 `stats.baseline`、`literature.search-plan`、`figures.statplot`、`format.final-delivery` 等共享卡挂错流程。
+- **默认单卡与参数冲突**：`research_playbook` 默认返回 1 张完整卡（`limit` 可展开 2–5 张）；修复 `limit` 作为“卡片数量”时被工具信封误当字符上限导致输出被二次截断的问题，`research_catalog` 同类冲突一并修复。
+- **资产分页**：`readAsset(name, inner, {offset, limit})` 透传分页参数；`research_kb_read` 的资产/文件/技能分页不再被信封层二次截断。
+- **路径与死代码**：`createCore()` 开头 `path.resolve(pluginRoot)` 归一化正反斜杠；删除从未使用的 `DOMAIN_HINTS` 死代码。
+- **政策门控口径**：统一 SKILL/SOP/系统提示口径为“首次/跨年度/跨类别先过 `grant.policy-gate`；已核对确认后可直接按当前阶段卡执行”，并在非政策 grant 卡输出前置提醒。
+- **真实宿主兼容**：`scripts/verify-dsh-compat.mjs` 自动发现 Windows 桌面安装的 `resources/app.asar` 并用 Electron-as-Node 重启自身执行宿主校验；`dsh.testedWith` 增加 `0.3.0-rc.4`；修正策略自检中的技能数 11→12。
+- **专项回归**：新增 `scripts/test-routing.mjs`（当前 36 项断言，覆盖国自然路由、阶段定位/歧义、W 导航、共享卡归属、默认单卡与资产分页）并纳入 `npm run check`。
+- **文档/版本**：全量升级至 `4.3.1`，重建 `knowledge/ROUTING.md`、`docs/FACTS.md`、`knowledge/INDEX.md` 与许可审计文件；修正 README 中 DSH 版本范围与工具/技能计数残留。
+
+## [4.3.0] - 2026-12-18
+
+### 新增：国自然基金标书全流程（`grant` 域）
+
+- 并入 7 条国自然基金标书源技能：`nsfc-grant-workflow`（融合八阶段 SOP 与政策门控）、`nsfc-write`、`nsfc-figure`、`nsfc-literature`、`nsfc-policy`、`nsfc-benzi-audit`、`writing-funding-proposals`，并收录其文本型资产（指南、模板、脚本、JSON/CSV/YAML），新增 6 组 `__assets`。
+- 新增 `data/capabilities/grant.json`（10 张能力卡）：政策门控、选题与科学问题、证据链与论证蓝图、章节写作、技术路线图/示意图、文献与引用、本子审阅（外审视角）、修回复核、最终提交、全流程工作区；含 2026 政策提示（EVIDENCE_AND_AUDIT_ONLY）与硬约束。
+- 新增 `data/ledger/grant.json`（7 条判定账本，全部 fused 且能核到能力卡成员）；同步扩展 `verify-capabilities`、`verify-ledger` 的域范围。
+- 新增运行时技能 `skills/research-grant.md`（薄入口）与完整协议 `knowledge/sop/research-grant.md`（八阶段执行要点、脚本资产路径、常见错误与门禁）；运行时技能由 11 份增至 12 份。
+
+### 运行逻辑：先识别需求，再按步骤选卡
+
+- 新增 `data/step-routes.json`（7 条流程的步骤导航：国自然 0～8/W、论文写作、系统综述、统计分析、图表制作、审稿回复、幻灯汇报），每步给出 capability / when / keywords / alternatives / handoff。
+- `lib/core.js` 新增 `routeForCapability`、`routeStage`，`lib/tools.js` 的 `research_playbook` 支持 `stage` 参数（可仅传 stage 定位），命中能力卡后自动追加【步骤导航·下一步再按需选卡】；`research_capability` 带 id 时也追加步骤导航。
+- 策略段（`lib/prompt.js`）改为：先识别需求 → 用 playbook 取当前步骤能力卡 → 只按当前卡协议工作 → 完成后按导航取下一张；明确禁止预读整包、全部 SOP 或全部源技能，最多深读 2 个源技能/资产。
+- 新增 `scripts/build-routing.mjs` 生成 `knowledge/ROUTING.md`：汇总运行逻辑、12 个运行时技能、7 条流程步骤、117 张能力卡场景与 577 条源技能按域归纳。
+- 路由规则补充两条通用意图（申请书创新点写法 → `ideation.grant`；路线/方案画成流程图 → `ideation.design`）与两条非科研负例（证件办理、中小学课程辅导）；路由门禁通过（accuracy 0.9867 / falseTakeover 0.0000 / recall 0.9706 / top1 0.8971 / top3 0.9559）。
+
+### 规模、文档与校验
+
+- 规模更新：577 条源技能、338 个带资产技能（3,394 个文件，34.23 MB）、117 张能力卡、577 条账本、12 份运行时技能、16 个工具。
+- 重建 `knowledge/INDEX.md`、`knowledge/ROUTING.md`、`knowledge/LICENSES.json`、`docs/FACTS.md`、`docs/LICENSE-AUDIT.*`；同步更新 README、ARCHITECTURE、CAPABILITY-SPEC、ASSETS、ATTRIBUTION、PUBLISH、THIRD-PARTY-NOTICES 与 FUSION 的 v4.3.0 口径。
+- 版本号统一升至 `4.3.0`（package.json、data/capabilities/*.json、data/match-rules.json、lib 常量与文档标题）。
+
 ## [4.2.0] - 2026-12-14
 
 对照《dsh-research-suite v4.1.0 全面评估报告》的 7 个 A 级、15 个 B 级、5 个 C 级问题逐条落地。**破坏性**：门禁证据必须由检查器现签、`research_review` 的 `kind` 改枚举、四个核验工具加工作区边界、`research_run` 的 `previewHash` 不再当令牌用。代码与文档里的「v4.2（评估报告 X-n）」注释即本条目的对应位置。

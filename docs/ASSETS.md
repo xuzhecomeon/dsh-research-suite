@@ -1,34 +1,35 @@
 # 语料与资产体积（为什么这么大、许可到哪一步、怎么精简）
 
-本文件回答三个问题：包里的 570 篇技能全文与 33.59 MB 资产是什么、能不能合法分发、觉得太大怎么装小的。
+本文件回答三个问题：包里的 577 篇技能全文与 34.23 MB 资产是什么、能不能合法分发、觉得太大怎么装小的。
 数字由 `node scripts/verify-package.mjs` 与 `node scripts/audit-licenses.mjs` 从磁盘实测生成，任何一处与本文不符以脚本输出为准。
 
-## 一、体积构成（v4.2.0 实测）
+## 一、体积构成（v4.3.1 实测，资产口径与 v4.3.0 一致）
 
 | 部分 | 内容 | 体积 |
 | --- | --- | --- |
-| 技能全文 | `knowledge/skills/<域>/<slug>.md`，570 篇 | 8.81 MB |
-| 技能自带资产 | `knowledge/skills/<域>/<slug>__assets/`，333 个技能、3,282 个文件 | 33.59 MB |
+| 技能全文 | `knowledge/skills/<域>/<slug>.md`，577 篇 | 约 8.8 MB |
+| 技能自带资产 | `knowledge/skills/<域>/<slug>__assets/`，338 个技能、3,394 个文件 | 34.23 MB |
 | 内置规范 | `references/` 7 份 | 约 0.3 MB |
 | 代码与能力层 | `lib/` `data/` `skills/` `scripts/` `docs/` | 约 4 MB |
-| **npm 包（未压缩）** | 3,987 个文件 | **47.01 MB** |
+| **包体（磁盘实测）** | 4,099 个文件 | **48.15 MB** |
 
 资产按域（只算 `__assets`）：
 
 | 域 | 带资产技能 | 资产文件 | 体积 |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | toolbox | 130 | 1,068 | 10.35 MB |
 | literature | 21 | 331 | 7.14 MB |
-| writing | 33 | 478 | 2.83 MB |
+| writing | 33 | 477 | 2.75 MB |
 | data | 18 | 187 | 2.38 MB |
-| slides | 24 | 242 | 2.24 MB |
-| figures | 25 | 233 | 2.03 MB |
+| slides | 24 | 241 | 2.22 MB |
+| figures | 24 | 233 | 2.03 MB |
 | ideation | 17 | 186 | 1.96 MB |
 | format | 26 | 199 | 1.70 MB |
-| stats | 16 | 158 | 1.60 MB |
+| stats | 16 | 157 | 1.55 MB |
 | review | 10 | 130 | 1.13 MB |
+| grant | 6 | 115 | 0.79 MB |
 | polish | 13 | 70 | 0.23 MB |
-| 合计 | 333 | 3,282 | 33.59 MB |
+| 合计 | 338 | 3,394 | 34.23 MB |
 
 单文件超过 256 KB 的只有 2 个：`data/onekgpd__assets/assets/kgpe.json`（0.99 MB，单细胞扰动知识图谱查表）、`toolbox/bids__assets/references/bids_schema.json`（0.79 MB，BIDS 校验 schema）——都是程序要读的表，拆不开。
 
@@ -38,8 +39,8 @@
 
 `node scripts/audit-licenses.mjs` 的判定规则是 `declared = 有 SPDX 许可 && 有来源 URL && 有作者名`，三者齐备才算「有许可」。当前实测：
 
-- 技能全文 570 篇：**完整声明 2 篇**、部分声明 269 篇、完全无声明 299 篇。
-- 资产 3,282 个文件（33.59 MB）：88 个挂在完整声明的技能名下，其余随原技能，许可状态与该技能一致。
+- 技能全文 577 篇：**完整声明 5 篇**、部分声明 273 篇、完全无声明 299 篇。
+- 资产 3,394 个文件（34.23 MB）：193 个挂在完整声明的技能名下，其余随原技能，许可状态与该技能一致。
 - 插件自有代码（`lib/` `data/` `skills/` `references/` `scripts/` `docs/`）按根目录 MIT 分发。
 - 逐条五元组（SPDX 许可 / 来源 URL / 作者 / 快照 SHA-256 / 再分发判断）在 `knowledge/LICENSES.json`，人读版在 `docs/LICENSE-AUDIT.md`。
 

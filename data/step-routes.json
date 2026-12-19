@@ -1,0 +1,823 @@
+{
+  "version": "4.3.1",
+  "note": "国自然流程为线性阶段 0–8（9 步），W（严格工作区全流程建档）是按需并行入口，不串入线性 next。",
+  "workflows": [
+    {
+      "id": "nsfc-grant",
+      "label": "国自然基金标书全流程",
+      "aliases": [
+        "国自然",
+        "NSFC",
+        "标书",
+        "基金申请书",
+        "本子",
+        "青年C",
+        "面上",
+        "地区基金"
+      ],
+      "domains": [
+        "grant"
+      ],
+      "when": "用户要做国自然/NSFC 申请书的选题、写作、图表、文献、诊断、复检或提交前检查。",
+      "stages": [
+        {
+          "no": "0",
+          "name": "政策门控与范围核对",
+          "capability": "grant.policy-gate",
+          "when": "先确认年度、项目类别、模板、资金管理方式、申请代码与 AI 使用边界，再决定作者模式。",
+          "keywords": [
+            "政策",
+            "年度",
+            "项目类别",
+            "模板",
+            "资格",
+            "限项",
+            "AI规范",
+            "申请代码",
+            "范围",
+            "policy"
+          ],
+          "handoff": "政策未核实或跨年度时，不进入后续写作阶段。"
+        },
+        {
+          "no": "1",
+          "name": "选题、题目与科学问题凝练",
+          "capability": "grant.topic-question",
+          "when": "需要从多个候选主线收敛选题、起题目、凝练关键科学问题或选申请代码。",
+          "keywords": [
+            "选题",
+            "题目",
+            "科学问题",
+            "创新点方向",
+            "申请代码",
+            "撞题",
+            "候选"
+          ],
+          "handoff": "需要系统查新与文献清单时转 literature.search-plan / literature.federated-search。"
+        },
+        {
+          "no": "2",
+          "name": "证据台账、论证图与章节任务书",
+          "capability": "grant.evidence-blueprint",
+          "when": "已确认主线但还没建 CL 台账、Q/C/V/O/CL/F 论证图或章节任务书时。",
+          "keywords": [
+            "证据台账",
+            "论证图",
+            "章节任务书",
+            "承诺校准",
+            "页数预算",
+            "QCVOCLF",
+            "论证"
+          ],
+          "handoff": "台账里的数值分析需要统计支持时转 stats.*；图表槽位需要图件时下一步进阶段4。"
+        },
+        {
+          "no": "3",
+          "name": "章节写作与修改",
+          "capability": "grant.section-writing",
+          "when": "要写或改摘要、立项依据、研究内容、目标、科学问题、方案、创新点、可行性、研究基础、年度计划。",
+          "keywords": [
+            "摘要",
+            "立项依据",
+            "研究内容",
+            "研究目标",
+            "研究方案",
+            "创新点",
+            "可行性",
+            "研究基础",
+            "年度计划",
+            "申请书"
+          ],
+          "handoff": "作者模式不允许辅助起草时只交诊断、任务书与条件化骨架；语言润色需求可追加 polish.audit。"
+        },
+        {
+          "no": "4",
+          "name": "技术路线图与图表",
+          "capability": "grant.roadmap-figures",
+          "when": "要画技术路线图、研究内容关系图、概念图，或规划标书图表清单与导出检查。",
+          "keywords": [
+            "技术路线图",
+            "路线图",
+            "关系图",
+            "概念图",
+            "drawio",
+            "图表清单",
+            "插图",
+            "流程图"
+          ],
+          "handoff": "定量数据图需要真实数据时转 figures.statplot 或 stats.*；纯 PPT 汇报图转 slides.figure-refit。"
+        },
+        {
+          "no": "5",
+          "name": "文献检索、引用与代表作",
+          "capability": "grant.literature-refs",
+          "when": "要围绕科学问题检索核心文献、核对 DOI、生成引用、评估代表作或做撞题查漏。",
+          "keywords": [
+            "文献",
+            "参考文献",
+            "引用",
+            "代表作",
+            "DOI",
+            "OpenAlex",
+            "撞题",
+            "近五年"
+          ],
+          "handoff": "需要系统综述/文献矩阵时转 literature.screen-prisma / literature.evidence-matrix。"
+        },
+        {
+          "no": "6",
+          "name": "本子把脉与模拟评审诊断",
+          "capability": "grant.benzi-audit",
+          "when": "已有申请书稿，要诊断逻辑断点、证据缺口、跨章节矛盾并输出 F 编号报告。",
+          "keywords": [
+            "诊断",
+            "把脉",
+            "体检",
+            "模拟评审",
+            "审阅",
+            "问题清单",
+            "修改建议",
+            "复审"
+          ],
+          "handoff": "只看形式字体页数时用 format.doc-audit；诊断完成后进入阶段7。"
+        },
+        {
+          "no": "7",
+          "name": "修改—复检闭环",
+          "capability": "grant.revision-recheck",
+          "when": "申请人已按诊断报告改稿，需要逐条复检旧编号并检查是否引入新的跨章节矛盾。",
+          "keywords": [
+            "复检",
+            "修改后",
+            "改完",
+            "复审",
+            "旧报告",
+            "落实情况",
+            "二轮"
+          ],
+          "handoff": "仍有必改/材料不足时不得进入阶段8；需补数据/图时回到对应阶段。"
+        },
+        {
+          "no": "8",
+          "name": "定稿整合与提交前检查",
+          "capability": "grant.final-submission",
+          "when": "必改项已闭环，需要核对官方模板、页数、摘要一致、附件、伦理、预算与 AI 声明。",
+          "keywords": [
+            "定稿",
+            "提交前",
+            "形式审查",
+            "终检",
+            "附件",
+            "预算",
+            "AI声明",
+            "终稿"
+          ],
+          "handoff": "最终排版/导出/提交包可追加 format.submission-package；上传提交由申请人本人完成。"
+        },
+        {
+          "no": "W",
+          "name": "严格工作区全流程建档",
+          "capability": "grant.workspace-full",
+          "when": "按需全流程入口：要初始化 proposal workspace、维护证据/任务书/图表/审阅记录并跑 working/final 校验时使用；不是阶段8之后的必经步骤。",
+          "keywords": [
+            "工作区",
+            "建档",
+            "workspace",
+            "初始化",
+            "全流程",
+            "模板",
+            "validate"
+          ],
+          "handoff": "单章节或单次诊断可裁剪，不必强行走完整工作区。",
+          "parallel": true,
+          "mode": "parallel"
+        }
+      ]
+    },
+    {
+      "id": "paper-writing",
+      "label": "论文从构思到投稿",
+      "aliases": [
+        "论文",
+        "投稿",
+        "写文章",
+        "manuscript",
+        "SCI"
+      ],
+      "domains": [
+        "writing",
+        "literature",
+        "stats",
+        "figures",
+        "polish",
+        "review",
+        "format"
+      ],
+      "when": "用户要从蓝图、文献定位、统计图件到写作润色、投稿前审阅与格式交付完成一篇论文。",
+      "stages": [
+        {
+          "no": "0",
+          "name": "论文蓝图与主张",
+          "capability": "writing.blueprint",
+          "when": "先定核心主张、证据链、章节结构与目标期刊/读者。",
+          "keywords": [
+            "蓝图",
+            "大纲",
+            "提纲",
+            "主张",
+            "论文结构",
+            "框架"
+          ],
+          "alternatives": [
+            "writing.claim-ledger"
+          ],
+          "handoff": "证据是否够支撑主张，需接文献与统计步骤。"
+        },
+        {
+          "no": "1",
+          "name": "文献定位与检索",
+          "capability": "literature.search-plan",
+          "when": "围绕论文问题定检索词、数据库与筛选标准，避免漏掉最近邻工作。",
+          "keywords": [
+            "文献",
+            "检索",
+            "查新",
+            "综述",
+            "search"
+          ],
+          "alternatives": [
+            "literature.federated-search"
+          ],
+          "handoff": "需要全文或引用核验时用 literature.fulltext-acquire / literature.doi-validate。"
+        },
+        {
+          "no": "2",
+          "name": "数据与统计",
+          "capability": "stats.baseline",
+          "when": "按研究设计做基线表、组间比较、回归或生存分析并形成可复现结果。",
+          "keywords": [
+            "统计",
+            "基线",
+            "回归",
+            "生存分析",
+            "P值",
+            "样本量",
+            "数据分析"
+          ],
+          "alternatives": [
+            "stats.twogroup",
+            "stats.regression",
+            "stats.survival"
+          ],
+          "handoff": "复杂设计/缺失/预测模型分别切 stats.multigroup / stats.missing / stats.prediction。"
+        },
+        {
+          "no": "3",
+          "name": "图件制作",
+          "capability": "figures.statplot",
+          "when": "把统计结果做成可复核的数据图与多面板主图。",
+          "keywords": [
+            "图",
+            "统计图",
+            "主图",
+            "panel",
+            "作图",
+            "可视化"
+          ],
+          "alternatives": [
+            "figures.panel",
+            "figures.flow"
+          ],
+          "handoff": "机制图/流程图用 figures.mechanism / figures.flow；最后用 figures.audit 验收。"
+        },
+        {
+          "no": "4",
+          "name": "正文写作",
+          "capability": "writing.zh-imrad",
+          "when": "按 IMRaD 或目标期刊结构写摘要、引言、方法、结果、讨论与结论。",
+          "keywords": [
+            "写论文",
+            "摘要",
+            "引言",
+            "方法",
+            "结果",
+            "讨论",
+            "正文",
+            "IMRaD"
+          ],
+          "alternatives": [
+            "writing.en-sci",
+            "writing.abstract",
+            "writing.discussion"
+          ],
+          "handoff": "需要病例报告/综述/学位论文/投稿信时切 writing.case-report / writing.review / writing.thesis / writing.submission。"
+        },
+        {
+          "no": "5",
+          "name": "语言润色与去 AI 味",
+          "capability": "polish.rewrite",
+          "when": "结构重写、降重、语体回正或英文润色，同时锁住事实与数值。",
+          "keywords": [
+            "润色",
+            "降重",
+            "AI味",
+            "英文",
+            "翻译",
+            "语体",
+            "改稿"
+          ],
+          "alternatives": [
+            "polish.deai",
+            "polish.en",
+            "polish.voice"
+          ],
+          "handoff": "改后必过 polish.audit 做越界检查。"
+        },
+        {
+          "no": "6",
+          "name": "投稿前审阅",
+          "capability": "review.presubmit",
+          "when": "投稿前按审稿人视角检查创新、证据、逻辑、图表与格式并给修改优先级。",
+          "keywords": [
+            "投稿前",
+            "预审",
+            "自审",
+            "审稿人",
+            "查漏",
+            "返修前"
+          ],
+          "alternatives": [
+            "review.selfcheck",
+            "review.audit"
+          ],
+          "handoff": "收到审稿意见后转 review.referee → review.revise → review.rebuttal。"
+        },
+        {
+          "no": "7",
+          "name": "排版与投稿包",
+          "capability": "format.final-delivery",
+          "when": "按目标期刊排版、整理图表与附件、生成投稿检查表与最终文件。",
+          "keywords": [
+            "排版",
+            "投稿",
+            "格式",
+            "终稿",
+            "submission",
+            "图表编号"
+          ],
+          "alternatives": [
+            "format.typeset",
+            "format.submission-package"
+          ],
+          "handoff": "引用格式用 format.ref-style；形式体检用 format.doc-audit。"
+        }
+      ]
+    },
+    {
+      "id": "systematic-review",
+      "label": "系统综述 / Meta 分析",
+      "aliases": [
+        "系统综述",
+        "Meta分析",
+        "荟萃分析",
+        "PRISMA"
+      ],
+      "domains": [
+        "literature",
+        "stats",
+        "writing",
+        "format"
+      ],
+      "when": "用户要做系统综述、范围综述或 Meta 分析，从检索到筛选、提取、合并与成文。",
+      "stages": [
+        {
+          "no": "0",
+          "name": "检索方案与纳入标准",
+          "capability": "literature.search-plan",
+          "when": "先定 PICO、数据库、检索式、时间窗与纳排标准并注册。",
+          "keywords": [
+            "检索式",
+            "PICO",
+            "纳入标准",
+            "检索方案",
+            "方案"
+          ],
+          "handoff": "检索方案定稿后再执行检索。"
+        },
+        {
+          "no": "1",
+          "name": "多库检索与去重",
+          "capability": "literature.federated-search",
+          "when": "执行多数据库检索、导出记录、去重并记录每库命中数。",
+          "keywords": [
+            "多库",
+            "检索",
+            "去重",
+            "PubMed",
+            "Web of Science"
+          ],
+          "handoff": "检索记录进入 PRISMA 筛选。"
+        },
+        {
+          "no": "2",
+          "name": "筛选与 PRISMA",
+          "capability": "literature.screen-prisma",
+          "when": "双人标题摘要/全文筛选、解决分歧并生成 PRISMA 流程图数字。",
+          "keywords": [
+            "筛选",
+            "PRISMA",
+            "排除",
+            "纳排",
+            "流程图"
+          ],
+          "handoff": "纳入文献进入证据矩阵与偏倚评估。"
+        },
+        {
+          "no": "3",
+          "name": "证据矩阵与提取",
+          "capability": "literature.evidence-matrix",
+          "when": "提取研究特征、效应量、偏倚风险并形成可核对矩阵。",
+          "keywords": [
+            "证据矩阵",
+            "提取",
+            "偏倚",
+            "数据提取",
+            "质量评价"
+          ],
+          "handoff": "可合并时进入 Meta 分析。"
+        },
+        {
+          "no": "4",
+          "name": "效应量合并",
+          "capability": "stats.meta",
+          "when": "选择固定/随机效应模型，做异质性、亚组、敏感性与发表偏倚分析。",
+          "keywords": [
+            "Meta",
+            "合并",
+            "森林图",
+            "异质性",
+            "效应量",
+            "漏斗图"
+          ],
+          "handoff": "不能合并时做叙述性综合，转 literature.synthesis。"
+        },
+        {
+          "no": "5",
+          "name": "综述成文",
+          "capability": "writing.review",
+          "when": "按 PRISMA 2020 与目标期刊结构写摘要、方法、结果、讨论与局限。",
+          "keywords": [
+            "综述写作",
+            "PRISMA 2020",
+            "综述",
+            "讨论",
+            "结论"
+          ],
+          "handoff": "语言润色转 polish.*；投稿格式化转 format.final-delivery。"
+        },
+        {
+          "no": "6",
+          "name": "交付与核查",
+          "capability": "format.final-delivery",
+          "when": "检查 PRISMA 流程图、检索日期、注册号、引用与附件一致性。",
+          "keywords": [
+            "交付",
+            "终稿",
+            "核查",
+            "附件",
+            "格式"
+          ],
+          "handoff": "引用核验用 literature.doi-validate。"
+        }
+      ]
+    },
+    {
+      "id": "stats-analysis",
+      "label": "数据统计分析",
+      "aliases": [
+        "统计分析",
+        "数据clean",
+        "基线表",
+        "数据分析"
+      ],
+      "domains": [
+        "stats"
+      ],
+      "when": "用户拿到临床/实验数据要做清洗、基线、组间比较、建模、诊断或统计报告。",
+      "stages": [
+        {
+          "no": "0",
+          "name": "数据清洗与变量映射",
+          "capability": "stats.clean",
+          "when": "先检查缺失、异常、重复、编码与变量类型，建立分析数据集。",
+          "keywords": [
+            "清洗",
+            "缺失",
+            "异常",
+            "编码",
+            "变量",
+            "数据整理"
+          ],
+          "handoff": "清洗规则与排除标准要记录。"
+        },
+        {
+          "no": "1",
+          "name": "基线表与描述",
+          "capability": "stats.baseline",
+          "when": "生成 Table 1，按设计选连续/分类变量描述与组间检验。",
+          "keywords": [
+            "基线表",
+            "Table 1",
+            "描述",
+            "组间比较",
+            "正态"
+          ],
+          "handoff": "根据设计进入具体推断统计。"
+        },
+        {
+          "no": "2",
+          "name": "主分析检验/建模",
+          "capability": "stats.twogroup",
+          "when": "两组比较、多组、相关性、回归、生存或预测模型按设计选择。",
+          "keywords": [
+            "两组",
+            "多组",
+            "回归",
+            "生存",
+            "相关性",
+            "预测",
+            "检验"
+          ],
+          "alternatives": [
+            "stats.multigroup",
+            "stats.regression",
+            "stats.survival",
+            "stats.prediction",
+            "stats.corr"
+          ],
+          "handoff": "观察性因果需转 stats.psm / stats.mr；诊断试验转 stats.diagnostic。"
+        },
+        {
+          "no": "3",
+          "name": "缺失与稳健性",
+          "capability": "stats.missing",
+          "when": "处理缺失机制、插补与敏感性分析，判断结果是否稳健。",
+          "keywords": [
+            "缺失",
+            "插补",
+            "敏感性",
+            "稳健性"
+          ],
+          "handoff": "主分析结果需回写报告。"
+        },
+        {
+          "no": "4",
+          "name": "统计报告验收",
+          "capability": "stats.reportaudit",
+          "when": "核对效应量、置信区间、P 值、多重比较、模型假设与可复现报告。",
+          "keywords": [
+            "统计报告",
+            "核对",
+            "P值",
+            "置信区间",
+            "可复现"
+          ],
+          "handoff": "图件制作转 figures.statplot；方法写作转 writing.zh-imrad / writing.en-sci。"
+        }
+      ]
+    },
+    {
+      "id": "figures-production",
+      "label": "科研图件制作与验收",
+      "aliases": [
+        "科研绘图",
+        "画图",
+        "组图",
+        "示意图",
+        "图表"
+      ],
+      "domains": [
+        "figures"
+      ],
+      "when": "用户要制作、重绘、拼版或验收科研图件（数据图、机制图、流程图、矢量图）。",
+      "stages": [
+        {
+          "no": "0",
+          "name": "图件选型与制作",
+          "capability": "figures.statplot",
+          "when": "数据统计图、机制图、流程图、示意图或矢量图按用途选对类型。",
+          "keywords": [
+            "统计图",
+            "柱状图",
+            "箱线图",
+            "机制图",
+            "流程图",
+            "示意图",
+            "矢量"
+          ],
+          "alternatives": [
+            "figures.mechanism",
+            "figures.flow",
+            "figures.schematic",
+            "figures.vector",
+            "figures.imaging"
+          ],
+          "handoff": "单图完成后进入拼版与风格统一。"
+        },
+        {
+          "no": "1",
+          "name": "多面板组图",
+          "capability": "figures.panel",
+          "when": "将多张子图排成符合期刊规格的 Figure，统一标号、字号与留白。",
+          "keywords": [
+            "拼图",
+            "组图",
+            "panel",
+            "多面板",
+            "子图"
+          ],
+          "handoff": "组图后统一风格。"
+        },
+        {
+          "no": "2",
+          "name": "统一视觉风格",
+          "capability": "figures.style",
+          "when": "统一色板、字体、线宽、图例与导出规格，匹配目标期刊或品牌。",
+          "keywords": [
+            "风格",
+            "配色",
+            "字体",
+            "线宽",
+            "期刊图表规范"
+          ],
+          "handoff": "最后做图件验收。"
+        },
+        {
+          "no": "3",
+          "name": "图件验收与审计",
+          "capability": "figures.audit",
+          "when": "检查图号、术语、数据一致性、分辨率、可读性与可复现源文件。",
+          "keywords": [
+            "图件验收",
+            "图件审计",
+            "分辨率",
+            "清晰度",
+            "图号",
+            "一致性"
+          ],
+          "handoff": "正文写作里引用图件时保持编号同步。"
+        }
+      ]
+    },
+    {
+      "id": "review-rebuttal",
+      "label": "审稿意见回复与返修",
+      "aliases": [
+        "审稿意见",
+        "返修",
+        "rebuttal",
+        "回复审稿人",
+        "修回"
+      ],
+      "domains": [
+        "review"
+      ],
+      "when": "用户收到审稿意见，需要拆解意见、修改稿件、写回复信并复检。",
+      "stages": [
+        {
+          "no": "0",
+          "name": "拆解审稿意见",
+          "capability": "review.referee",
+          "when": "区分必须修改、可解释边界与不合理要求，给逐条应对策略。",
+          "keywords": [
+            "审稿意见",
+            "拆解",
+            "逐条",
+            "审稿人",
+            "意见分诊"
+          ],
+          "handoff": "修改涉及统计/图件时转对应域。"
+        },
+        {
+          "no": "1",
+          "name": "修改稿件",
+          "capability": "review.revise",
+          "when": "按意见做最小必要修改，保留修改痕迹与对应证据。",
+          "keywords": [
+            "修改稿",
+            "返修",
+            "改动",
+            "修订",
+            "track changes"
+          ],
+          "handoff": "语言润色用 polish.rewrite，改后做 review.selfcheck。"
+        },
+        {
+          "no": "2",
+          "name": "撰写回复信",
+          "capability": "review.rebuttal",
+          "when": "逐条回应审稿人，写明改了什么、在哪、为何不改或不能做。",
+          "keywords": [
+            "回复信",
+            "rebuttal",
+            "response letter",
+            "答复",
+            "逐条回复"
+          ],
+          "handoff": "回复中的承诺必须与修改稿一致。"
+        },
+        {
+          "no": "3",
+          "name": "返修后自检",
+          "capability": "review.selfcheck",
+          "when": "核对回复信、修改稿、补充材料与审稿意见逐条闭环。",
+          "keywords": [
+            "返修自检",
+            "闭环",
+            "终检",
+            "一致性"
+          ],
+          "handoff": "交付前用 format.final-delivery 排版并生成投稿包。"
+        }
+      ]
+    },
+    {
+      "id": "slides-talk",
+      "label": "学术汇报幻灯片",
+      "aliases": [
+        "组会",
+        "答辩",
+        "汇报幻灯",
+        "PPT",
+        "slides",
+        "学术报告"
+      ],
+      "domains": [
+        "slides"
+      ],
+      "when": "用户要做组会、文献汇报、开题/答辩或会议报告幻灯片。",
+      "stages": [
+        {
+          "no": "0",
+          "name": "汇报叙事与页面结构",
+          "capability": "slides.deck-system",
+          "when": "按听众与时长确定主线、每页只承担一个信息点与叙事顺序。",
+          "keywords": [
+            "幻灯片",
+            "PPT",
+            "叙事",
+            "结构",
+            "大纲",
+            "汇报"
+          ],
+          "handoff": "内容确定后进入生成与图件重排。"
+        },
+        {
+          "no": "1",
+          "name": "自动搭建初稿",
+          "capability": "slides.auto-build",
+          "when": "将提纲/讲稿生成可编辑幻灯片初稿与统一版式。",
+          "keywords": [
+            "自动生成",
+            "搭建",
+            "初稿",
+            "模板",
+            "排版"
+          ],
+          "handoff": "图件不适合投影时用 slides.figure-refit。"
+        },
+        {
+          "no": "2",
+          "name": "重排图件与讲稿",
+          "capability": "slides.figure-refit",
+          "when": "把论文图重排为可读的幻灯片版本，并补演讲者备注。",
+          "keywords": [
+            "图件重排",
+            "配图",
+            "讲稿",
+            "备注",
+            "speaker notes"
+          ],
+          "alternatives": [
+            "slides.speaker-notes"
+          ],
+          "handoff": "最后核对页数、术语、图表与讲稿一致。"
+        },
+        {
+          "no": "3",
+          "name": "一致性与演练检查",
+          "capability": "slides.consistency",
+          "when": "检查页面顺序、图号、术语、引用、时间分配与备份页。",
+          "keywords": [
+            "一致性",
+            "演练",
+            "时间",
+            "检查",
+            "终检"
+          ],
+          "handoff": "需要网页幻灯片转 slides.web-deck；答辩问答准备转 slides.conference-defense。"
+        }
+      ]
+    }
+  ]
+}

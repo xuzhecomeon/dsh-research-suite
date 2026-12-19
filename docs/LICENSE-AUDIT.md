@@ -1,6 +1,6 @@
 # 语料许可审计（自动生成）
 
-生成命令：`node scripts/audit-licenses.mjs`｜生成时间：2026-12-14T10:05:07.385Z
+生成命令：`node scripts/audit-licenses.mjs`｜生成时间：2026-12-19T12:45:46.271Z
 
 ## 判定规则
 
@@ -9,8 +9,8 @@
 
 ## 结论
 
-- 技能全文：**570** 篇；完整声明 **2** 篇；部分声明 **269** 篇；完全无声明 **299** 篇。
-- 技能自带资产：**3282** 个文件（33.59 MB），其中 88 个挂在完整声明的技能名下；其余随原技能，许可状态与该技能一致。
+- 技能全文：**577** 篇；完整声明 **5** 篇；部分声明 **273** 篇；完全无声明 **299** 篇。
+- 技能自带资产：**3394** 个文件（34.23 MB），其中 193 个挂在完整声明的技能名下；其余随原技能，许可状态与该技能一致。
 - 插件自有代码（`lib/` `data/` `skills/` `references/` `scripts/` `docs/`）按根目录 MIT 分发。
 - 逐条五元组见 `knowledge/LICENSES.json`（license SPDX / source_url / author / snapshot_sha256 / redistribution_permission）。
 

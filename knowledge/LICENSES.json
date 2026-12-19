@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-14T10:05:07.385Z",
+  "generatedAt": "2026-12-19T12:45:46.271Z",
   "rule": "declared = spdxValid(license) && hasSourceUrl && hasAuthor",
   "summary": {
-    "skills": 570,
-    "declared": 2,
-    "partial": 269,
+    "skills": 577,
+    "declared": 5,
+    "partial": 273,
     "undeclared": 299,
-    "assets": 3282,
-    "assetsUnderDeclaredSkill": 88,
-    "assetsBytes": 35225348
+    "assets": 3394,
+    "assetsUnderDeclaredSkill": 193,
+    "assetsBytes": 35889100
   },
   "skills": [
     {
@@ -1440,6 +1440,83 @@
       "snapshot_sha256": "ea594baae1e023aaa423cd85ec786ff317188793b55bbc80a6ff818564937bb1",
       "redistribution_permission": "unknown",
       "declared": false
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit.md",
+      "skill": "nsfc-benzi-audit",
+      "license": "MIT",
+      "license_raw": "MIT",
+      "source_url": "https://github.com/jiankang1991/nsfc-benzi-audit",
+      "author": "jiankang1991",
+      "snapshot_sha256": "04915cb809aa33d94712d89cd5b6945da68843b8f641d982078184609a9de7f7",
+      "redistribution_permission": "permitted",
+      "declared": true
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-figure.md",
+      "skill": "nsfc-figure",
+      "license": null,
+      "license_raw": null,
+      "source_url": "https://github.com/njzjz/nsfc-agent-skills",
+      "author": "njzjz",
+      "snapshot_sha256": "76e548a614ad08712427a95899c073ab64abc6c2672e631cb50608b91b4640eb",
+      "redistribution_permission": "unknown",
+      "declared": false
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow.md",
+      "skill": "nsfc-grant-workflow",
+      "license": "MIT",
+      "license_raw": "MIT",
+      "source_url": "https://github.com/xuzhecomeon/dsh-research-suite",
+      "author": "xuzhecomeon",
+      "snapshot_sha256": "5cf615d57ec0d3a640e53c3670d3a2fb5ba45135edab8831eef4f8cc953666ac",
+      "redistribution_permission": "permitted",
+      "declared": true
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-literature.md",
+      "skill": "nsfc-literature",
+      "license": null,
+      "license_raw": null,
+      "source_url": "https://github.com/njzjz/nsfc-agent-skills",
+      "author": "njzjz",
+      "snapshot_sha256": "5ee8ceab0a392e29457f11e173ba9f1ab757afc0e9645f9d4ba94886fb11e6d1",
+      "redistribution_permission": "unknown",
+      "declared": false
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-policy.md",
+      "skill": "nsfc-policy",
+      "license": null,
+      "license_raw": null,
+      "source_url": "https://github.com/njzjz/nsfc-agent-skills",
+      "author": "njzjz",
+      "snapshot_sha256": "8e2cccf1de101b04eefa33476beb516a098155b52359af7d0ba0a599fb3687e4",
+      "redistribution_permission": "unknown",
+      "declared": false
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-write.md",
+      "skill": "nsfc-write",
+      "license": null,
+      "license_raw": null,
+      "source_url": "https://github.com/njzjz/nsfc-agent-skills",
+      "author": "njzjz",
+      "snapshot_sha256": "9067cb680b318d60a68f31ad7d15660fdc0f739b4d41a5ee1fac47d131c2099c",
+      "redistribution_permission": "unknown",
+      "declared": false
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals.md",
+      "skill": "writing-funding-proposals",
+      "license": "Apache-2.0",
+      "license_raw": "Apache-2.0",
+      "source_url": "https://github.com/gxCaesar/open-research-skills",
+      "author": "gxCaesar",
+      "snapshot_sha256": "7a706bba05597b9b4bfb88b3cc6f84005b3cb81b3b964fc8e240b00a3c2f9da4",
+      "redistribution_permission": "permitted",
+      "declared": true
     },
     {
       "path": "knowledge/skills/ideation/arf-review-grant.md",
@@ -9998,6 +10075,696 @@
       "skill": "xlsx"
     },
     {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/assets/report-template.md",
+      "bytes": 5352,
+      "sha256": "9b6ef377e36ff755798c721de02d57e4212bbd0717a3aba306fcefd8f16e6631",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/audit-surfaces.md",
+      "bytes": 19975,
+      "sha256": "dff7798d7aab73cba42fca5971e77114a361e24f1b9b43dc7a5925e2752af95a",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/benzi-logic.md",
+      "bytes": 44017,
+      "sha256": "a315bb5f3208b91172be9a981dcbfe5c20e229fc2be862c98bcc5984a6f63934",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/current-rules.md",
+      "bytes": 8515,
+      "sha256": "d3459d5176b77989079eb198f5c6049987d35198efc21e63a631e79118f9ec2b",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/exemplar-learning.md",
+      "bytes": 8416,
+      "sha256": "549d497ed513ac6d40fa5d475d07dae490bd7b5b7b2b5b2d958e2dc41a95c92f",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/geospatial-remote-sensing.md",
+      "bytes": 13202,
+      "sha256": "c962d681d463da491deebee6fec29a5a2a29680cfcf74a1e85d73d09d7315fcd",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/information-communication.md",
+      "bytes": 9080,
+      "sha256": "7deddea43fc558bad1afeb3a07906993bb3c36ae90dadf3c652e5b7943d15eac",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/kd-lookup.md",
+      "bytes": 16847,
+      "sha256": "aeb76e0638719ccc6fce275c948465911bbe2625e26572cd82bcb79b6a5e611d",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/medical-biomedical.md",
+      "bytes": 14602,
+      "sha256": "52facbeb34c6694ec4cfbee982f064eecc45e281f6125594b0de3e4be4ed8f53",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/question-distillation.md",
+      "bytes": 16078,
+      "sha256": "3c6e89a79eddee33172e79b57d1ba7aff51857a6861e78e64691da90e8c5a718",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/references/representative-works.md",
+      "bytes": 6753,
+      "sha256": "ee0aa98344ba6e67b21e9081a7c65e9e53ce33ffa9e2c9b00d4f579b62f73784",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-benzi-audit__assets/scripts/nsfc_ack_grants.py",
+      "bytes": 4610,
+      "sha256": "adfafd51184f51c7cae2bd0be111a81df102f43631de95cf367a21388db7321b",
+      "skill": "nsfc-benzi-audit"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-figure__assets/assets/three-stage-roadmap.json",
+      "bytes": 1647,
+      "sha256": "65452e513f84c24f32657fdba6b6bab8286e6cb33ba2d70a2901a7e5c2958ed9",
+      "skill": "nsfc-figure"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-figure__assets/examples/fictional-technical-roadmap.json",
+      "bytes": 2103,
+      "sha256": "18d3624ebb4e6ef1ea05592a8bed90b99a4c46d66af35a7e31a4a603036f9b65",
+      "skill": "nsfc-figure"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-figure__assets/references/drawio-authoring.md",
+      "bytes": 5672,
+      "sha256": "3baadf8f5324c6b58ba746899a9d377787273704dbbc9f13c5adb2d2ff9041ec",
+      "skill": "nsfc-figure"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-figure__assets/scripts/check_export_metadata.py",
+      "bytes": 6822,
+      "sha256": "43c6843a3d36fcb1342b0dd016972a0b83180e1fdc6189c5038097add473574b",
+      "skill": "nsfc-figure"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-figure__assets/scripts/generate_roadmap.py",
+      "bytes": 17094,
+      "sha256": "013eb03ff4acd4048cb55ba6322fc595ab5bb2e127269e7707bd4d77c5abb902",
+      "skill": "nsfc-figure"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-figure__assets/scripts/validate_drawio.py",
+      "bytes": 10440,
+      "sha256": "7423faf6c005c213af55b0fbf53f2704208a06f2044f802f106bd6e84a01da23",
+      "skill": "nsfc-figure"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/agents/doubao.yaml",
+      "bytes": 361,
+      "sha256": "e0c1b9491e3d4b29e9533e67a02370fdf6b468e5e6f72a3d468a4edc1a8abf35",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/agents/openai.yaml",
+      "bytes": 360,
+      "sha256": "6533462afe8fb56138842d41ad9b7c7b581235fbb13e9711ec206f7cc450fc9f",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/ATTRIBUTIONS.md",
+      "bytes": 3233,
+      "sha256": "8a8c3ad81ac227ae3da44095ccf8460811db7772cceb7e6d224b46f29e7f6cfa",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/licenses/nsfc-benzi-audit-LICENSE.txt",
+      "bytes": 1086,
+      "sha256": "575233c0a1c393169225d385b7b709960f5397dfb37c5bd7ad7db378f1544d8d",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/licenses/open-research-skills-LICENSE.txt",
+      "bytes": 10776,
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/licenses/open-research-skills-NOTICE.txt",
+      "bytes": 201,
+      "sha256": "62c0fe028fb77365e21fbcb7c66b4591a871a8eb595a59fcd5470dd7567bd91c",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/assets/report-template.md",
+      "bytes": 5352,
+      "sha256": "9b6ef377e36ff755798c721de02d57e4212bbd0717a3aba306fcefd8f16e6631",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/GUIDE.md",
+      "bytes": 9894,
+      "sha256": "ca5d91a158dfd086b1bc934a1867a09c1e0dcf66c6be2e25c56290e0415c9fea",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/audit-surfaces.md",
+      "bytes": 19975,
+      "sha256": "dff7798d7aab73cba42fca5971e77114a361e24f1b9b43dc7a5925e2752af95a",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/benzi-logic.md",
+      "bytes": 44017,
+      "sha256": "a315bb5f3208b91172be9a981dcbfe5c20e229fc2be862c98bcc5984a6f63934",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/current-rules.md",
+      "bytes": 8515,
+      "sha256": "d3459d5176b77989079eb198f5c6049987d35198efc21e63a631e79118f9ec2b",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/exemplar-learning.md",
+      "bytes": 8416,
+      "sha256": "549d497ed513ac6d40fa5d475d07dae490bd7b5b7b2b5b2d958e2dc41a95c92f",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/geospatial-remote-sensing.md",
+      "bytes": 13202,
+      "sha256": "c962d681d463da491deebee6fec29a5a2a29680cfcf74a1e85d73d09d7315fcd",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/information-communication.md",
+      "bytes": 9080,
+      "sha256": "7deddea43fc558bad1afeb3a07906993bb3c36ae90dadf3c652e5b7943d15eac",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/kd-lookup.md",
+      "bytes": 16847,
+      "sha256": "aeb76e0638719ccc6fce275c948465911bbe2625e26572cd82bcb79b6a5e611d",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/medical-biomedical.md",
+      "bytes": 14602,
+      "sha256": "52facbeb34c6694ec4cfbee982f064eecc45e281f6125594b0de3e4be4ed8f53",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/question-distillation.md",
+      "bytes": 16078,
+      "sha256": "3c6e89a79eddee33172e79b57d1ba7aff51857a6861e78e64691da90e8c5a718",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/references/representative-works.md",
+      "bytes": 6753,
+      "sha256": "ee0aa98344ba6e67b21e9081a7c65e9e53ce33ffa9e2c9b00d4f579b62f73784",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/benzi-audit/scripts/nsfc_ack_grants.py",
+      "bytes": 4610,
+      "sha256": "adfafd51184f51c7cae2bd0be111a81df102f43631de95cf367a21388db7321b",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-figure/assets/three-stage-roadmap.json",
+      "bytes": 1647,
+      "sha256": "65452e513f84c24f32657fdba6b6bab8286e6cb33ba2d70a2901a7e5c2958ed9",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-figure/examples/fictional-technical-roadmap.json",
+      "bytes": 2103,
+      "sha256": "18d3624ebb4e6ef1ea05592a8bed90b99a4c46d66af35a7e31a4a603036f9b65",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-figure/GUIDE.md",
+      "bytes": 4301,
+      "sha256": "a940d65d967823a83052b8006cb38be5dd195643da847a7ca2b944f38811f345",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-figure/references/drawio-authoring.md",
+      "bytes": 5672,
+      "sha256": "3baadf8f5324c6b58ba746899a9d377787273704dbbc9f13c5adb2d2ff9041ec",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-figure/scripts/check_export_metadata.py",
+      "bytes": 6822,
+      "sha256": "43c6843a3d36fcb1342b0dd016972a0b83180e1fdc6189c5038097add473574b",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-figure/scripts/generate_roadmap.py",
+      "bytes": 17094,
+      "sha256": "013eb03ff4acd4048cb55ba6322fc595ab5bb2e127269e7707bd4d77c5abb902",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-figure/scripts/validate_drawio.py",
+      "bytes": 10440,
+      "sha256": "7423faf6c005c213af55b0fbf53f2704208a06f2044f802f106bd6e84a01da23",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-literature/GUIDE.md",
+      "bytes": 3702,
+      "sha256": "70e464a5bfdc1cbb32c65dd2ef49b428ae8af4c1595f43b4d319739d7ea20b7b",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-literature/scripts/generate_references.py",
+      "bytes": 3386,
+      "sha256": "56dae916e16ce902ad73861a617bf867747f2cc4dd00ce3229dc4c155e5c702a",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-literature/scripts/search_literature.py",
+      "bytes": 5143,
+      "sha256": "ba056a37a984f41d6a41e959a1c64e65bd202fa57319afac522cc7fcb9a00241",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-policy/GUIDE.md",
+      "bytes": 5094,
+      "sha256": "026a5c8533a1d5a65b15773c47f2cf309053337de1c9c758908393810dc55957",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-write/GUIDE.md",
+      "bytes": 18861,
+      "sha256": "5eb9af6f6007f0ffed05290571dee5a3aa63e782b63477aeac9edddf1b315885",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-write/references/review-criteria.md",
+      "bytes": 3006,
+      "sha256": "c02c92f2002ed5b5b87ce40de2910417384a6569ee49e4e107c0dc19e770e0a6",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/nsfc-write/references/writing-guide.md",
+      "bytes": 5992,
+      "sha256": "89484e33b9cdfb5d04ff036317e8219cb2e26feefcbe282a3e32abf0eceebbb0",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/argument-map.json",
+      "bytes": 172,
+      "sha256": "29a904027e1d3571e405b6cda14ab166950c8b056b04e7783d72633a5306b47b",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/candidate-portfolio.json",
+      "bytes": 254,
+      "sha256": "914c7fbf1e53ffa40e9d04064686de44d8ce793102330f4bdb7b030bad207ef7",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/claim-ledger.csv",
+      "bytes": 117,
+      "sha256": "eab266d830c93c44e16fb787525ea500fef3489f63932a0778ecbd5f5748251c",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/commitment-records.json",
+      "bytes": 43,
+      "sha256": "246f867f77cfbe61fd392297925d4f498946eff28bcf3d66f62a6e22ed3c8209",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/figure-plan.csv",
+      "bytes": 106,
+      "sha256": "a69b69a446759119ab90b8cbb5a6033047d16f987bacae135cb514d2f9788577",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/final-format.json",
+      "bytes": 204,
+      "sha256": "a267823497bb898a02300df2cfac8aaca9b5259231cfdd7d4698986a0280bfe0",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/financial-budget.json",
+      "bytes": 355,
+      "sha256": "276a28ffe62126d2ea1220c7930c769f7586f575c4f516d1c6321455c98b7188",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/review-findings.csv",
+      "bytes": 135,
+      "sha256": "eaaae8541c846d07f1a890deb4626661b19d5cf1e2ad5ef0aeb7a3e8da6b746c",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/section-brief.md",
+      "bytes": 482,
+      "sha256": "61c5c5f59a280d06bd9f8fa9a2678a2130ce33c957bf3dbf0ce877725e0c8c09",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/source-register.csv",
+      "bytes": 127,
+      "sha256": "8f8adabecf1b9b33be9d3e088c1194182d43e1d21c972dc2a7c16e0c63526f92",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/assets/templates/START_HERE.md",
+      "bytes": 2171,
+      "sha256": "5171afc24f23c045db580533f3afdc66dae67e171f85cc299d095a8cbbf91730",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/examples/README.md",
+      "bytes": 2954,
+      "sha256": "3ece070a1bcb06d9e24a471e287f3f92c2227b901edd698d9616ee9cc7a501c3",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/examples/run_demo.py",
+      "bytes": 2415,
+      "sha256": "a7ba5a1bc2cc0f016c2d2a6c57c11df96c8c47a1f139074c68db7fecc2cc3001",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/examples/section-brief-walkthrough.md",
+      "bytes": 10365,
+      "sha256": "15e72ba2cc6c5e032a7fd9a305afeb27b60f0f41b50bc972dc7de7bab9a5c4f8",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/examples/synthetic_workspace.py",
+      "bytes": 12845,
+      "sha256": "cbe6ee9d5232019a29c8bbebcc5840af1b80144d89c2acbc746672b25634f6f0",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/GUIDE.md",
+      "bytes": 12798,
+      "sha256": "5076f59b0192b839bda9365bcc02352b9cec790698076c12a18b04a692a0bf3c",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/argument-and-sections.md",
+      "bytes": 3605,
+      "sha256": "acc244a02e58df7c9a2f1d9763edced335b6486e69774a8504fb4b57f218b0a9",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/authority-and-policy.md",
+      "bytes": 7157,
+      "sha256": "aa458d9f5e1521418498807782f566fb364c13f7a8934e24674b970ee322c3bd",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/commitment-calibration.md",
+      "bytes": 4111,
+      "sha256": "25ab302027c2001569a02213f212aec68d9e367fc02973ca526e755c8baf68db",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/evidence-topic-and-route.md",
+      "bytes": 3458,
+      "sha256": "68cc7cdd64991dda494576d2d7abd7dfc411cbb191abe08f7e15b3a0740d584d",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/figures-review-and-delivery.md",
+      "bytes": 5081,
+      "sha256": "8ff79f04e5864e50b2cc5441b59342b68d87666fdab86fba64b91dc5f63ffab5",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/full-project-workflow.md",
+      "bytes": 7171,
+      "sha256": "f1dafd441d52a49ea9ab20d068b9d3890e60e521747487251eca4265709e9c25",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/plain-chinese-prose.md",
+      "bytes": 2552,
+      "sha256": "bb24d2aa98fa403aceb743c3172351a564f7fecfade089e7760300a2456fe28d",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/profiles/guangdong-2026.md",
+      "bytes": 1800,
+      "sha256": "ea0bb146585251e25250d601b2df67583b6d3bcc177ac8171ad98dca247f0301",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/profiles/nsfc-2026.md",
+      "bytes": 3216,
+      "sha256": "90e0895dbbf153744fc5d94cf855aaf7775e358004c805d4c6999df634c6a505",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/references/standalone-figures.md",
+      "bytes": 6633,
+      "sha256": "0d2de325382f68b1753b21661ed0cef9dac13427fed33ee6cf0bd9b91964c129",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/requirements.txt",
+      "bytes": 37,
+      "sha256": "e3c8ad1ac412e184c9958bc77dca788975a4ea3c3cf1858336e10b083536a595",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/scripts/audit_chinese_prose.py",
+      "bytes": 5846,
+      "sha256": "65402f68b07d26dd25ad6b1dc71d5690f3a6efd3a3fd3871fbc532ba53490e0b",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/scripts/init_proposal_workspace.py",
+      "bytes": 6214,
+      "sha256": "d43ce65cc9175ebe00e2fda586e155295ede38ef2d6dd6d7864352f43f4c477d",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/scripts/render_evidence_figure.py",
+      "bytes": 6370,
+      "sha256": "6527faee10d844fb9b8b0fb7f9345e1869122794a32be31758a89c093a3d8a8d",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-grant-workflow__assets/modules/proposal-system/scripts/validate_proposal_workspace.py",
+      "bytes": 52700,
+      "sha256": "f4034b973b3569cfb8b3ecd5cd2a8cc4ae9d01399499f93ced3ac28cd94cc738",
+      "skill": "nsfc-grant-workflow"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-literature__assets/scripts/generate_references.py",
+      "bytes": 3386,
+      "sha256": "56dae916e16ce902ad73861a617bf867747f2cc4dd00ce3229dc4c155e5c702a",
+      "skill": "nsfc-literature"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-literature__assets/scripts/search_literature.py",
+      "bytes": 5143,
+      "sha256": "ba056a37a984f41d6a41e959a1c64e65bd202fa57319afac522cc7fcb9a00241",
+      "skill": "nsfc-literature"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-write__assets/references/review-criteria.md",
+      "bytes": 3006,
+      "sha256": "c02c92f2002ed5b5b87ce40de2910417384a6569ee49e4e107c0dc19e770e0a6",
+      "skill": "nsfc-write"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-write__assets/references/writing-guide.md",
+      "bytes": 5992,
+      "sha256": "89484e33b9cdfb5d04ff036317e8219cb2e26feefcbe282a3e32abf0eceebbb0",
+      "skill": "nsfc-write"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/argument-map.json",
+      "bytes": 172,
+      "sha256": "29a904027e1d3571e405b6cda14ab166950c8b056b04e7783d72633a5306b47b",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/candidate-portfolio.json",
+      "bytes": 254,
+      "sha256": "914c7fbf1e53ffa40e9d04064686de44d8ce793102330f4bdb7b030bad207ef7",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/claim-ledger.csv",
+      "bytes": 117,
+      "sha256": "eab266d830c93c44e16fb787525ea500fef3489f63932a0778ecbd5f5748251c",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/commitment-records.json",
+      "bytes": 43,
+      "sha256": "246f867f77cfbe61fd392297925d4f498946eff28bcf3d66f62a6e22ed3c8209",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/figure-plan.csv",
+      "bytes": 106,
+      "sha256": "a69b69a446759119ab90b8cbb5a6033047d16f987bacae135cb514d2f9788577",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/final-format.json",
+      "bytes": 204,
+      "sha256": "a267823497bb898a02300df2cfac8aaca9b5259231cfdd7d4698986a0280bfe0",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/financial-budget.json",
+      "bytes": 355,
+      "sha256": "276a28ffe62126d2ea1220c7930c769f7586f575c4f516d1c6321455c98b7188",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/review-findings.csv",
+      "bytes": 135,
+      "sha256": "eaaae8541c846d07f1a890deb4626661b19d5cf1e2ad5ef0aeb7a3e8da6b746c",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/section-brief.md",
+      "bytes": 482,
+      "sha256": "61c5c5f59a280d06bd9f8fa9a2678a2130ce33c957bf3dbf0ce877725e0c8c09",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/source-register.csv",
+      "bytes": 127,
+      "sha256": "8f8adabecf1b9b33be9d3e088c1194182d43e1d21c972dc2a7c16e0c63526f92",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/assets/templates/START_HERE.md",
+      "bytes": 2171,
+      "sha256": "5171afc24f23c045db580533f3afdc66dae67e171f85cc299d095a8cbbf91730",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/examples/README.md",
+      "bytes": 2954,
+      "sha256": "3ece070a1bcb06d9e24a471e287f3f92c2227b901edd698d9616ee9cc7a501c3",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/examples/run_demo.py",
+      "bytes": 2415,
+      "sha256": "a7ba5a1bc2cc0f016c2d2a6c57c11df96c8c47a1f139074c68db7fecc2cc3001",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/examples/section-brief-walkthrough.md",
+      "bytes": 10365,
+      "sha256": "15e72ba2cc6c5e032a7fd9a305afeb27b60f0f41b50bc972dc7de7bab9a5c4f8",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/examples/synthetic_workspace.py",
+      "bytes": 12845,
+      "sha256": "cbe6ee9d5232019a29c8bbebcc5840af1b80144d89c2acbc746672b25634f6f0",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/argument-and-sections.md",
+      "bytes": 3605,
+      "sha256": "acc244a02e58df7c9a2f1d9763edced335b6486e69774a8504fb4b57f218b0a9",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/authority-and-policy.md",
+      "bytes": 7157,
+      "sha256": "aa458d9f5e1521418498807782f566fb364c13f7a8934e24674b970ee322c3bd",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/commitment-calibration.md",
+      "bytes": 4111,
+      "sha256": "25ab302027c2001569a02213f212aec68d9e367fc02973ca526e755c8baf68db",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/evidence-topic-and-route.md",
+      "bytes": 3458,
+      "sha256": "68cc7cdd64991dda494576d2d7abd7dfc411cbb191abe08f7e15b3a0740d584d",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/figures-review-and-delivery.md",
+      "bytes": 5081,
+      "sha256": "8ff79f04e5864e50b2cc5441b59342b68d87666fdab86fba64b91dc5f63ffab5",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/full-project-workflow.md",
+      "bytes": 7171,
+      "sha256": "f1dafd441d52a49ea9ab20d068b9d3890e60e521747487251eca4265709e9c25",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/plain-chinese-prose.md",
+      "bytes": 2552,
+      "sha256": "bb24d2aa98fa403aceb743c3172351a564f7fecfade089e7760300a2456fe28d",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/profiles/guangdong-2026.md",
+      "bytes": 1800,
+      "sha256": "ea0bb146585251e25250d601b2df67583b6d3bcc177ac8171ad98dca247f0301",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/profiles/nsfc-2026.md",
+      "bytes": 3216,
+      "sha256": "90e0895dbbf153744fc5d94cf855aaf7775e358004c805d4c6999df634c6a505",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/references/standalone-figures.md",
+      "bytes": 6633,
+      "sha256": "0d2de325382f68b1753b21661ed0cef9dac13427fed33ee6cf0bd9b91964c129",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/scripts/audit_chinese_prose.py",
+      "bytes": 5846,
+      "sha256": "65402f68b07d26dd25ad6b1dc71d5690f3a6efd3a3fd3871fbc532ba53490e0b",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/scripts/init_proposal_workspace.py",
+      "bytes": 6214,
+      "sha256": "d43ce65cc9175ebe00e2fda586e155295ede38ef2d6dd6d7864352f43f4c477d",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/scripts/render_evidence_figure.py",
+      "bytes": 6370,
+      "sha256": "6527faee10d844fb9b8b0fb7f9345e1869122794a32be31758a89c093a3d8a8d",
+      "skill": "writing-funding-proposals"
+    },
+    {
+      "path": "knowledge/skills/grant/writing-funding-proposals__assets/scripts/validate_proposal_workspace.py",
+      "bytes": 52700,
+      "sha256": "f4034b973b3569cfb8b3ecd5cd2a8cc4ae9d01399499f93ced3ac28cd94cc738",
+      "skill": "writing-funding-proposals"
+    },
+    {
       "path": "knowledge/skills/ideation/basic-research-design-extractor__assets/_user_meta.json",
       "bytes": 105,
       "sha256": "da8216dbcf28e6b06973ca8250c65a5d9f5c5def47aa8a735682cf6e01cea7f9",
@@ -14744,12 +15511,6 @@
       "skill": "html-ppt"
     },
     {
-      "path": "knowledge/skills/slides/huashu-design__assets/package-lock.json",
-      "bytes": 28566,
-      "sha256": "0c334005bfe0da4ad5fa1ea805a1d99d3290f636add29faa861c841ddaac6a69",
-      "skill": "huashu-design"
-    },
-    {
       "path": "knowledge/skills/slides/huashu-design__assets/package.json",
       "bytes": 133,
       "sha256": "144b28fbf3911f2969589bbddb3208bb02e98bfb33988723d33d3a724ad3b7d5",
@@ -15912,12 +16673,6 @@
       "bytes": 10345,
       "sha256": "8fe24732df03c5c764d6a75f1c997fdd15c24fad28a3b5fff9e558b99a202f13",
       "skill": "clinical-decision-support"
-    },
-    {
-      "path": "knowledge/skills/stats/data-analysis-pro__assets/package-lock.json",
-      "bytes": 46778,
-      "sha256": "3694e97bfa8b91b49199c5c0cdc5f52643b94f4519f6ac6fd1f8f124803560a8",
-      "skill": "data-analysis-pro"
     },
     {
       "path": "knowledge/skills/stats/data-analysis-pro__assets/package.json",
@@ -24269,12 +25024,6 @@
       "path": "knowledge/skills/writing/nature-paper-to-patent__assets/scripts/disclosure/mermaid_render.py",
       "bytes": 15595,
       "sha256": "7a32e65fe7f834184822462cc0b4b55b6496375cda71ab5720e6b37159337269",
-      "skill": "nature-paper-to-patent"
-    },
-    {
-      "path": "knowledge/skills/writing/nature-paper-to-patent__assets/scripts/disclosure/package-lock.json",
-      "bytes": 86430,
-      "sha256": "05e9d0c3f68a69e34a4ff0c8ddb99f41046c2cc72d013967da444b9cc24c1be1",
       "skill": "nature-paper-to-patent"
     },
     {

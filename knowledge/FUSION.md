@@ -1,8 +1,11 @@
-# 570 条源记录的判定与融合规则（v4.1.0）
+# 577 条源记录的判定与融合规则（v4.3.1）
 
-这份文件回答一个问题：**包里明明有 570 条技能记录，为什么模型不该在里面挑一个，而要走能力卡？**
+这份文件回答一个问题：**包里明明有 577 条技能记录，为什么模型不该在里面挑一个，而要走能力卡？**
 
-源全集的沿革：v3.0 的 719 条 → v3.1 分层瘦身后的 450 条入库 / 444 个目录 → v3.3.0 回到全量收录的 551 条 / 551 个目录 → 融合五个外部技能包后的 568 条 → **v4.1.0 并入 ScientistTwo 官方资料包后的 570 条 / 570 个目录**。相比 v4.0.0 的变化：新增 19 条源技能（scientific-agent-skills 11、DeepPaperNote 4、academic-humanizer 1、nature-skills 1、ScientistTwo 官方资料包 2），2 组同名技能用 `-v2` slug 消歧，**Research-Paper-Writing-Skills 不新增条目**——它按优劣对比并入既有能力卡与 SOP；账本每条补 `source_excerpt`（原文片段 ≥20 字）与跨域借用认领 `borrowedBy`；`data/quality.json` 更名 `data/corpus-triage.json` 并重算。
+
+> v4.3.0 新增 `grant` 域；v4.3.1 完成路由/阶段导航/共享卡归属/按需 W 与资产分页审计修复：并入 7 条国自然基金标书源技能（`nsfc-grant-workflow`、`nsfc-write`、`nsfc-figure`、`nsfc-literature`、`nsfc-policy`、`nsfc-benzi-audit`、`writing-funding-proposals`），对应 10 张国自然标书能力卡，并通过 `data/step-routes.json` 串成阶段 0～8 的步骤导航。
+
+源全集的沿革：v3.0 的 719 条 → v3.1 分层瘦身后的 450 条入库 / 444 个目录 → v3.3.0 回到全量收录的 551 条 / 551 个目录 → 融合五个外部技能包后的 568 条 → **v4.1.0 并入 ScientistTwo 官方资料包后的 577 条 / 577 个目录**。相比 v4.0.0 的变化：新增 19 条源技能（scientific-agent-skills 11、DeepPaperNote 4、academic-humanizer 1、nature-skills 1、ScientistTwo 官方资料包 2），2 组同名技能用 `-v2` slug 消歧，**Research-Paper-Writing-Skills 不新增条目**——它按优劣对比并入既有能力卡与 SOP；账本每条补 `source_excerpt`（原文片段 ≥20 字）与跨域借用认领 `borrowedBy`；`data/quality.json` 更名 `data/corpus-triage.json` 并重算。
 
 v3.1.0 做过一轮**分层瘦身**：源记录先过质量表打分（当时结论是核心 245、支撑 67、外围 138、排除 142），排除项不进知识层、外围项不带资产，入库因此从 592 降到 450。v3.3.0 起**全量收录**、一条不排除；当前分层以 `knowledge/stats.json` 的 `byTier` 为准：核心 235、支撑 127、外围 208、排除 0（另有 9 条工具类技能标 `research:false`，只留档检索）。
 
@@ -17,17 +20,17 @@ v2 起的做法是把融合单元从"技能"换成**能力卡（capability card�
 
 ## 二、整理规则（v4.1）
 
-1. **逐条判、不静默丢**：570 条源记录每一条都要在 `data/ledger/<域>.json` 里有一行判定——`fused`（融进某张卡）、`index-only`（留档检索）、`deprecated`（在册但不用，写明为什么）、`out-of-scope`（不属于本域，写明该归哪）。`scripts/verify-ledger.mjs` 用目录集合对账，**漏一条或多一条都算错**。
+1. **逐条判、不静默丢**：577 条源记录每一条都要在 `data/ledger/<域>.json` 里有一行判定——`fused`（融进某张卡）、`index-only`（留档检索）、`deprecated`（在册但不用，写明为什么）、`out-of-scope`（不属于本域，写明该归哪）。`scripts/verify-ledger.mjs` 用目录集合对账，**漏一条或多一条都算错**。
 2. **判定必须落到原文**：每条账本带 `source_excerpt`（源技能描述或正文片段，≥20 字），证明这条判定读过原文而不是套模板；同一域内完全相同的 `why` 不得超过 3 条（v5 把原先 201 条模板化理由逐条改写成可辨的判定）。
-3. **重名去重靠 slug**：v5 有 2 组同名记录（`scientific-visualization`、`docx`），第二个同名目录的 slug 加 `-v2` 后缀（`scientific-visualization-v2`、`docx-v2`），`dir` 始终是原始目录名。catalog 条数与唯一目录数一致（570），账本按目录计 570 条。
-4. **域标签只作参考，不作依据**：全集自带的分类是关键词打出来的，噪声不小。域归属是**人工逐条过**的，共 10 个能力域 + 1 个工具箱索引桶。
+3. **重名去重靠 slug**：v5 有 2 组同名记录（`scientific-visualization`、`docx`），第二个同名目录的 slug 加 `-v2` 后缀（`scientific-visualization-v2`、`docx-v2`），`dir` 始终是原始目录名。catalog 条数与唯一目录数一致（577），账本按目录计 577 条。
+4. **域标签只作参考，不作依据**：全集自带的分类是关键词打出来的，噪声不小。域归属是**人工逐条过**的，共 11 个能力域 + 1 个工具箱索引桶。
 5. **工具箱不进融合**：`toolbox` 在 v5 收 181 条科学计算库、生信工具、实验流水线与医学邻近技能，它们只在账本里留 `index-only`，`research_catalog` 可检索借用，但**不建卡**——建卡会让能力面虚胖。
-6. **随包资产按预算收**：技能自带的 `references/`、`scripts/`、`templates/` 用白名单扩展名收进 `<slug>__assets/`，单文件 ≤256KB、单个用户级技能整包 ≤260KB、内置技能 ≤5MB。超预算的**整包不收**（不搞残缺脚本集），`catalog.assets` 里写明 `included:false` 和"本来有多大"。实测 333 个技能带资产、3,337 个文件、约 33.85MB。
+6. **随包资产按预算收**：技能自带的 `references/`、`scripts/`、`templates/` 用白名单扩展名收进 `<slug>__assets/`，单文件 ≤256KB、单个用户级技能整包 ≤260KB、内置技能 ≤5MB。超预算的**整包不收**（不搞残缺脚本集），`catalog.assets` 里写明 `included:false` 和"本来有多大"。实测 338 个技能带资产、3,394 个文件、约 34.23MB。
 7. **语言可判**：`catalog.language` 按 description 的中文占比分 `zh`／`mixed`／`en`，供入口按用户语种挑参考对象；`en` 占多数（438 条）是因为上游技能多为英文原文，不构成质量问题。
 
 ## 三、融合单元：能力卡
 
-`data/capabilities/<域>.json` 共 **10 域 107 张卡**，每张卡是一个对象：
+`data/capabilities/<域>.json` 共 **11 域 117 张卡**，每张卡是一个对象：
 
 | 字段 | 含义 |
 |---|---|
@@ -65,15 +68,15 @@ v2 起的做法是把融合单元从"技能"换成**能力卡（capability card�
 
 | 项 | 数值 |
 |---|---:|
-| 源记录（catalog，v4.1 全量入库） | 570 |
-| 唯一技能目录（= 账本条数） | 570 |
+| 源记录（catalog，v4.1 全量入库） | 577 |
+| 唯一技能目录（= 账本条数） | 577 |
 | 能力域 | 10（+1 工具箱索引桶不进融合） |
 | 能力卡 | 107 |
 | 被能力卡引用的技能数（去重） | 251 |
 | 能力卡成员引用（合计） | 437 |
-| 账本判定 | fused 237 / index-only 257 / deprecated 27 / out-of-scope 49 |
-| 随包资产 | 333 个技能、3,337 个文件、约 33.85MB |
-| 分层（`knowledge/stats.json`） | 核心 234 / 支撑 126 / 外围 208 / 排除 0 |
+| 账本判定 | fused 244 / index-only 257 / deprecated 27 / out-of-scope 49 |
+| 随包资产 | 338 个技能、3,394 个文件、约 34.23MB |
+| 分层（`knowledge/stats.json`） | 核心 242 / 支撑 127 / 外围 208 / 排除 0 |
 
 域分布（入库记录 / 能力卡）：`writing` 65/16、`polish` 18/5、`figures` 37/10、`stats` 34/18、`ideation` 44/8、`review` 24/9、`slides` 34/8、`literature` 38/12、`format` 43/11、`data` 50/10，另 `toolbox` 181/0。
 

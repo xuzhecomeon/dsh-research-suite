@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-14T10:05:07.385Z",
+  "generatedAt": "2026-12-19T12:45:46.271Z",
   "rule": "declared = spdxValid(license) && hasSourceUrl && hasAuthor",
   "summary": {
-    "skills": 570,
-    "declared": 2,
-    "partial": 269,
+    "skills": 577,
+    "declared": 5,
+    "partial": 273,
     "undeclared": 299,
-    "assets": 3282,
-    "assetsUnderDeclaredSkill": 88,
-    "assetsBytes": 35225348
+    "assets": 3394,
+    "assetsUnderDeclaredSkill": 193,
+    "assetsBytes": 35889100
   },
   "partial": [
     {
@@ -454,6 +454,30 @@
       "license_raw": null,
       "author": "zxh",
       "source_url": null
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-figure.md",
+      "license_raw": null,
+      "author": "njzjz",
+      "source_url": "https://github.com/njzjz/nsfc-agent-skills"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-literature.md",
+      "license_raw": null,
+      "author": "njzjz",
+      "source_url": "https://github.com/njzjz/nsfc-agent-skills"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-policy.md",
+      "license_raw": null,
+      "author": "njzjz",
+      "source_url": "https://github.com/njzjz/nsfc-agent-skills"
+    },
+    {
+      "path": "knowledge/skills/grant/nsfc-write.md",
+      "license_raw": null,
+      "author": "njzjz",
+      "source_url": "https://github.com/njzjz/nsfc-agent-skills"
     },
     {
       "path": "knowledge/skills/ideation/benchling-integration.md",
